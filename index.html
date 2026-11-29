@@ -325,6 +325,38 @@ select.inp{padding-right:28px;}
 .heat .cell .v{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;}
 .heat .cell .b{font-size:10px;opacity:.85;}
 
+
+/* ---------- guided training ---------- */
+.tr-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tr-top .sp{flex:1}
+.tr-prog{display:flex;gap:4px;margin:0 0 16px}
+.tr-prog i{flex:1;height:5px;border-radius:99px;background:var(--fill-2)}
+.tr-prog i.done{background:var(--accent)}
+.tr-prog i.now{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.tr-kick{font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.tr-name{font-size:30px;font-weight:700;letter-spacing:-.035em;margin:2px 0 8px;line-height:1.1}
+.tr-how{font-size:15px;color:var(--ink2);line-height:1.5}
+.tr-why{font-size:13px;color:var(--accent-text);margin-top:8px;line-height:1.45}
+.tr-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.tr-val{text-align:center;margin:4px 0 12px}
+.tr-val b{font-size:56px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.tr-val small{display:block;font-size:12.5px;color:var(--ink3);margin-top:4px}
+.ar-scores button.tgt{border-color:var(--good)}
+.tr-foot{position:sticky;bottom:0;background:var(--sheet);margin:0 -16px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;border-top:1px solid var(--line);z-index:2}
+.tr-foot .askbtn{flex:1;justify-content:center;padding:14px 16px;font-size:15px;border-radius:14px}
+.tr-foot .btn{padding:12px 14px;border-radius:14px}
+.tr-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--fill);margin-bottom:6px;color:var(--ink)}
+.tr-item .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;display:grid;place-items:center;font-size:13px}
+.tr-item.on .bx{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tr-item:not(.on){opacity:.5}
+.tr-item .nm{font-weight:650;font-size:14px}
+.tr-item .sb{font-size:12px;color:var(--ink3);margin-top:1px}
+.tr-item .mn{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr-item .sd{width:8px;height:8px;border-radius:50%;flex:none}
+.tr-res{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr-res .sp{flex:1}
+.tr-res b{font-variant-numeric:tabular-nums}
+.tr-intro{font-size:14px;color:var(--ink2);line-height:1.5;margin:0 0 14px}
 /* ---------- drawer ---------- */
 .drawer{position:fixed;inset:0;z-index:150;display:none;}
 .drawer.on{display:block;}
@@ -889,6 +921,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-msg"><div class="box"><p id="dlg-msg"></p><div class="row"><button class="btn" id="dlg-no">Cancel</button><button class="btn pri" id="dlg-yes">OK</button></div></div></div>
 
+<div id="tr-overlay" class="ar-overlay" style="display:none"><div class="ar-modal" id="tr-modal" role="dialog" aria-modal="true" aria-label="Training session"><div class="ar-head"><div class="ar-title" id="tr-title">Start training</div><button class="ar-icon" id="tr-close" aria-label="Close">✕</button></div><div id="tr-body"></div></div></div>
   <div id="ar-overlay" class="ar-overlay" style="display:none">
    <div class="ar-modal" id="ar-modal">
     <div class="ar-head">
@@ -2708,6 +2741,7 @@ function socialsCard(){
       ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
     </div>`).join('')||'<p class="note">No social rounds yet.</p>';
 }
+
 function renderRounds(){
   const run=(n,fn)=>{try{fn();}catch(e){console.error(n,e);}};
   document.querySelectorAll('#tee-seg button').forEach(b=>b.classList.toggle('on',b.dataset.tee===activeTee));
@@ -2981,6 +3015,9 @@ const DRILLS=[
   {id:'mirror',s:'D',name:'Mirror start line',max:10,target:8,cat:'putt',how:'Mirror under the ball, 1.5 m from the hole on the mat. Before each putt check eyes over the line and shoulders square in the mirror. Score putts that start through the mirror gate and drop.'},
   {id:'streak',s:'D',name:'1 m streak',max:25,target:15,cat:'putt',how:'One putt-length from the hole on the mat. Full routine every putt. Score your longest run of makes in a row, out of 25.'},
   {id:'matpace',s:'D',name:'Full-mat pace',max:10,target:7,cat:'putt',how:'Ten putts from the far end of the 9 ft mat. Score one when it drops or stops within a putter grip past the hole. Never short.'},
+  {id:'threeputt',s:'A',name:'3-putt killer',max:6,target:6,cat:'putt',how:'Three balls from 10 m, then three from 12 m. Hole every one out. Score the balls you get down in two putts or fewer.'},
+  {id:'towel',s:'B',name:'Towel drill',max:10,target:8,cat:'arg',how:'Towel 15 cm behind the ball on the tightest lie you can find. 56 or PW, chest turning through. Score clean strikes that miss the towel and finish on the green.'},
+  {id:'landing',s:'B',name:'Landing spot',max:10,target:6,cat:'arg',how:'Pick a spot 1 m onto the green. Choose the least loft that lands there and rolls out (PW, 48, 52 or 56). Score chips that land within a club length of the spot.'},
   {id:'roughchip',s:'B',name:'Rough chip-on',max:20,target:14,cat:'arg',how:'Twenty balls from greenside rough, 10 to 25 m, new lie every ball. Score one when it finishes on the green.'},
   {id:'ud5',s:'B',name:'Up and down 5',max:5,target:3,cat:'arg',how:'Five spots around one green: fringe, rough, tight lie, downhill, short-sided. Chip and putt out. Score the up-and-downs.'},
   {id:'bunker',s:'B',name:'Splash 10',max:10,target:7,cat:'arg',how:'Draw a line in the sand 5 cm behind the ball. Open face, hit the line, full finish. Score one when it is out and on the green.'},
@@ -3030,10 +3067,106 @@ const fmtD=iso=>new Date(iso+'T00:00:00').toLocaleDateString('en-AU',{day:'numer
 function drillCfg(st,d){const r=st&&st.cfg&&st.cfg.reps&&st.cfg.reps[d.id];if(!r||r===d.max)return d;return Object.assign({},d,{max:r,target:Math.max(1,Math.round(d.target*r/d.max))});}
 function normScore(l,max){return l.max&&l.max!==max?Math.round(l.score/l.max*max*10)/10:l.score;}
 function repOptions(d){const set=new Set([d.max]);const lo=Math.max(3,Math.round(d.max/3)),hi=Math.min(60,d.max*3);for(let n=lo;n<=hi;n++)if(n<=15||n%5===0)set.add(n);return [...set].sort((a,b)=>a-b);}
+
+/* ---------- guided training: plan, one drill per screen, log as you go ---------- */
+const TR_KEY='pe_train_v1';
+const DRILL_MIN={lag:12,circle:10,gate:8,mirror:6,streak:8,matpace:6,threeputt:10,towel:10,landing:10,roughchip:15,ud5:15,bunker:12,wedge:15,face:15,strike:10,driver:12};
+const TR_WHERE={club:{name:'At the club',sub:'Range bay, then putting and chipping greens',s:['C','A','B']},short:{name:'Short game area',sub:'Putting green, chipping green and bunker',s:['A','B']},range:{name:'Range and Trackman',sub:'One bay, no greens',s:['C']},home:{name:'At home',sub:'Putting mat and mirror',s:['D']}};
+let TR=null,trTick=null;
+function trLoad(){const t=store.get(TR_KEY,null);return t&&t.date===todayIso()&&Array.isArray(t.plan)?t:null;}
+function trSaveState(){if(TR)store.set(TR_KEY,TR);else store.del(TR_KEY);}
+function trBuild(where,mins){
+  const ins=practiceInsights(),st=prState(),m=ins.m,loss=k=>{const v=m.cats[k]&&m.cats[k].v;return v==null?0:-v;};
+  const w={putt:loss('putt'),arg:loss('arg'),app:loss('app'),ott:loss('ott'),face:(loss('app')+Math.max(0,loss('ott')))/2+1.5,strike:loss('app')/2};
+  const ss=TR_WHERE[where].s,today=new Date(todayIso()+'T00:00:00');
+  const pool=DRILLS.filter(d=>ss.includes(d.s)).map(d=>{const logs=st.log.filter(l=>l.id===d.id),last=logs[logs.length-1],days=last?Math.round((today-new Date(last.date+'T00:00:00'))/864e5):30,
+    sc=logs.slice(-3).map(l=>normScore(l,drillCfg(st,d).max)),under=sc.length&&avg(sc)<drillCfg(st,d).target?1:0;
+    return{id:d.id,s:d.s,score:(w[d.cat]||0)+(ins.focus.includes(d.id)?2:0)+Math.min(days,14)/7+under};});
+  // one best drill per session first, then fill by score until the time runs out
+  // at the club the time splits in half: Trackman bay, then the greens
+  const groups=where==='club'?[{s:['C'],m:mins/2},{s:['A','B'],m:mins/2}]:[{s:ss,m:mins}],pick=[];
+  groups.forEach(g=>{const gp=pool.filter(x=>g.s.includes(x.s)),used=new Set();let t=0;
+    g.s.forEach(k=>{const b=gp.filter(x=>x.s===k).sort((a,b)=>b.score-a.score)[0];if(b&&(t+DRILL_MIN[b.id]<=g.m+5||!used.size)){pick.push(b.id);used.add(b.id);t+=DRILL_MIN[b.id];}});
+    gp.filter(x=>!used.has(x.id)).sort((a,b)=>b.score-a.score).forEach(x=>{if(t+DRILL_MIN[x.id]<=g.m+3){pick.push(x.id);t+=DRILL_MIN[x.id];}});});
+  // order: by session in the order you move, then the drill order inside a session
+  const ord=id=>{const d=DRILLS.find(x=>x.id===id);return ss.indexOf(d.s)*100+DRILLS.indexOf(d);};
+  return{plan:pool.map(x=>x.id).sort((a,b)=>ord(a)-ord(b)),on:pick,why:ins.why};
+}
+function openTraining(){
+  TR=trLoad();$id('tr-overlay').style.display='block';document.body.style.overflow='hidden';
+  if(TR&&TR.started)trRender();else trSetup();
+  clearInterval(trTick);trTick=setInterval(()=>{const c=$id('tr-clock');if(c&&TR&&TR.t0)c.textContent=trElapsed();},1000);
+}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='tr-close')closeTraining();});
+function closeTraining(){$id('tr-overlay').style.display='none';document.body.style.overflow='';clearInterval(trTick);renderPractice();}
+function trElapsed(){const s=Math.max(0,Math.floor((Date.now()-TR.t0)/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+let trPick={where:'club',mins:120};
+function trSetup(){
+  const st=prState(),b=trBuild(trPick.where,trPick.mins);let on=new Set(b.on);
+  $id('tr-title').textContent='Start training';
+  const draw=()=>{const tot=b.plan.filter(id=>on.has(id)).reduce((a,id)=>a+DRILL_MIN[id],0);
+    $id('tr-body').innerHTML=`<p class="tr-intro">Pick where you are and how long you've got. I'll build the session from where strokes gained says your shots go, plus anything you haven't hit lately.</p>
+    <div class="rs-sec"><div class="rs-lbl">Where</div><div class="ar-chips" style="justify-content:flex-start">${Object.entries(TR_WHERE).map(([k,v])=>`<button class="ar-chip ${k===trPick.where?'sel':''}" data-where="${k}">${v.name}</button>`).join('')}</div></div>
+    <div class="rs-sec"><div class="rs-lbl">Time</div><div class="seg" style="width:100%;display:grid;grid-template-columns:repeat(5,1fr)">${[20,30,60,90,120].map(n=>`<button data-mins="${n}" class="${n===trPick.mins?'on':''}">${({20:'20m',30:'30m',60:'1h',90:'1½h',120:'2h'})[n]}</button>`).join('')}</div></div>
+    <div class="rs-sec"><div class="rs-lbl">Your session <span style="font-weight:500;color:var(--ink3)">${on.size} drills · about ${tot} min</span></div>
+    ${b.plan.map(id=>{const d=drillCfg(st,DRILLS.find(x=>x.id===id)),S=SESS[d.s];return `<button class="tr-item ${on.has(id)?'on':''}" data-tog="${id}"><span class="bx">${on.has(id)?'✓':''}</span><span class="sd" style="background:${S.col}"></span><span style="min-width:0"><div class="nm">${d.name}</div><div class="sb">${S.name} · target ${d.target} of ${d.max}</div></span><span class="mn">${DRILL_MIN[id]} min</span></button>`;}).join('')}
+    <p class="note" style="margin-top:6px">Ticked drills are my pick. Tap to add or drop one.</p></div>
+    <div class="tr-foot"><button class="askbtn" id="tr-go" ${on.size?'':'disabled'}>Start · ${on.size} drills</button></div>`;
+    $id('tr-body').querySelectorAll('[data-where]').forEach(x=>x.onclick=()=>{trPick.where=x.dataset.where;if(trPick.where==='home'&&trPick.mins>30)trPick.mins=20;trSetup();});
+    $id('tr-body').querySelectorAll('[data-mins]').forEach(x=>x.onclick=()=>{trPick.mins=+x.dataset.mins;trSetup();});
+    $id('tr-body').querySelectorAll('[data-tog]').forEach(x=>x.onclick=()=>{const id=x.dataset.tog;on.has(id)?on.delete(id):on.add(id);draw();});
+    $id('tr-go').onclick=()=>{TR={date:todayIso(),started:true,t0:Date.now(),where:trPick.where,plan:b.plan.filter(id=>on.has(id)),i:0,res:{}};trSaveState();trRender();};
+  };draw();
+}
+function trUpsert(id,score){
+  const s=prState(),r=TR.res[id],d=drillCfg(s,DRILLS.find(x=>x.id===id));
+  if(r&&r.t){const i=s.log.findIndex(l=>l.t===r.t&&l.id===id);if(i>=0)s.log.splice(i,1);}
+  if(score==null){delete TR.res[id];}
+  else{const t=r&&r.t||Date.now();s.log.push({id,date:TR.date,score,max:d.max,t});TR.res[id]={score,t,max:d.max};}
+  prSave(s);trSaveState();
+}
+function trRender(){
+  if(TR.i>=TR.plan.length)return trSummary();
+  const st=prState(),id=TR.plan[TR.i],d=drillCfg(st,DRILLS.find(x=>x.id===id)),S=SESS[d.s],why=practiceInsights().why[id];
+  const logs=st.log.filter(l=>l.id===id&&!(TR.res[id]&&l.t===TR.res[id].t)),sc=logs.map(l=>normScore(l,d.max)),best=sc.length?Math.max(...sc):null,last=logs[logs.length-1];
+  let v=TR.res[id]?TR.res[id].score:null;
+  $id('tr-title').textContent=TR_WHERE[TR.where]?TR_WHERE[TR.where].name:'Training';
+  const draw=()=>{
+    $id('tr-body').innerHTML=`<div class="tr-top"><span>Drill ${TR.i+1} of ${TR.plan.length}</span><span class="sp"></span><span>⏱ <b id="tr-clock">${trElapsed()}</b></span></div>
+    <div class="tr-prog">${TR.plan.map((x,j)=>`<i class="${TR.res[x]?'done':j===TR.i?'now':''}"></i>`).join('')}</div>
+    <div class="tr-kick" style="color:${S.col}">${S.name} · about ${DRILL_MIN[id]} min</div>
+    <div class="tr-name">${d.name}</div>
+    <div class="tr-how">${d.how}</div>${why?`<div class="tr-why">${why}</div>`:''}
+    <div class="tr-meta"><span class="chip">Target ${d.target} of ${d.max}</span>${best!=null?`<span class="chip ${best>=d.target?'good':''}">Best ${best}</span>`:''}${last?`<span class="chip">Last ${last.score}/${last.max||d.max}, ${last.date===TR.date?'today':fmtD(last.date)}</span>`:'<span class="chip">First time</span>'}</div>
+    <div class="ar-card"><div class="tr-val"><b>${v==null?'–':v}</b><small>${v==null?`score out of ${d.max}`:v>=d.target?'target hit':`${d.target-v} short of target`}</small></div>
+    ${d.max<=20?`<div class="ar-scores">${[...Array(d.max+1)].map((_,n)=>`<button data-v="${n}" class="${n===v?'on':''} ${n===d.target?'tgt':''}"><b>${n}</b><small>${n===d.target?'target':n===d.max?'all':'&nbsp;'}</small></button>`).join('')}</div>`
+      :`<div class="ar-stepper"><button class="circ dim" data-step="-1" aria-label="One less">−</button><button class="circ big" data-step="1" aria-label="One more">+</button></div>`}
+    </div>
+    <div class="tr-foot"><button class="btn" id="tr-back" ${TR.i?'':'disabled'} aria-label="Previous drill">←</button><button class="btn" id="tr-skip">Skip</button><button class="askbtn" id="tr-next" ${v==null?'disabled':''}>${TR.i===TR.plan.length-1?'Finish':'Next drill'} ▸</button></div>`;
+    $id('tr-body').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=+b.dataset.v;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}draw();});
+    $id('tr-body').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{v=Math.max(0,Math.min(d.max,(v==null?0:v)+ +b.dataset.step));draw();});
+    $id('tr-back').onclick=()=>{TR.i=Math.max(0,TR.i-1);trSaveState();trRender();};
+    $id('tr-skip').onclick=()=>{if(TR.res[id])trUpsert(id,null);TR.i++;trSaveState();trRender();};
+    $id('tr-next').onclick=()=>{trUpsert(id,v);toast(`${d.name}: ${v} of ${d.max} logged`);TR.i++;trSaveState();trRender();$id('tr-modal').scrollTop=0;};
+  };draw();
+}
+function trSummary(){
+  const st=prState(),ids=TR.plan.filter(id=>TR.res[id]),hit=ids.filter(id=>TR.res[id].score>=drillCfg(st,DRILLS.find(x=>x.id===id)).target).length;
+  $id('tr-title').textContent='Session done';
+  $id('tr-body').innerHTML=`<div class="tr-top"><span>${ids.length} drills logged</span><span class="sp"></span><span>⏱ ${trElapsed()}</span></div>
+    <div class="ar-card" style="text-align:center"><div class="tr-val"><b>${hit}/${ids.length||0}</b><small>targets hit</small></div></div>
+    ${TR.plan.map(id=>{const d=drillCfg(st,DRILLS.find(x=>x.id===id)),r=TR.res[id],prev=st.log.filter(l=>l.id===id&&(!r||l.t!==r.t)).map(l=>normScore(l,d.max)),pb=prev.length?Math.max(...prev):null;
+      return `<div class="tr-res"><span class="sd" style="width:8px;height:8px;border-radius:50%;background:${SESS[d.s].col}"></span><span>${d.name}</span><span class="sp"></span>${r?`${pb!=null&&r.score>pb?'<span class="chip good">PB</span>':''}<b style="color:${r.score>=d.target?'var(--good)':'var(--ink)'}">${r.score}/${d.max}</b>`:'<span style="color:var(--ink3)">skipped</span>'}</div>`;}).join('')}
+    <p class="note" style="margin-top:12px">${hit===ids.length&&ids.length?'Every target hit. Time to raise the bar: add reps on the Practice page.':ids.length?'Scores are saved to your Practice log and synced. The misses decide what comes up first next time.':'Nothing logged this time.'}</p>
+    <div class="tr-foot"><button class="btn" id="tr-edit">← Edit</button><button class="askbtn" id="tr-done">Done</button></div>`;
+  $id('tr-edit').onclick=()=>{TR.i=Math.max(0,TR.plan.length-1);trRender();};
+  $id('tr-done').onclick=()=>{TR=null;trSaveState();closeTraining();toast('Session saved');};
+}
 function renderPractice(){
   const st=prState(),ins=practiceInsights(),today=todayIso(),done=weekCount(st),tgt=st.cfg.sessions;
   $id('nav-prac').textContent=`${done}/${tgt}`;
-  $id('pr-controls').innerHTML=`<div class="seg" id="pr-seg" aria-label="Sessions per week">${[2,3,4,5].map(n=>`<button data-n="${n}" class="${n===tgt?'on':''}">${n} a week</button>`).join('')}</div>`;
+  const live=trLoad();$id('pr-controls').innerHTML=`<button class="btn pri" id="pr-train">${live&&live.started?'Resume training':'Start training'}</button><div class="seg" id="pr-seg" aria-label="Sessions per week">${[2,3,4,5].map(n=>`<button data-n="${n}" class="${n===tgt?'on':''}">${n} a week</button>`).join('')}</div>`;
+  $id('pr-train').onclick=openTraining;
   $id('pr-seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=prState();s.cfg.sessions=+b.dataset.n;prSave(s);renderPractice();});
   const C=2*Math.PI*38,pct=Math.min(done/tgt,1),nk=ins.sessOrder.find(k=>!sessionsOn(st,today).includes(k))||ins.sessOrder[0],S=SESS[nk];
   $id('pr-week').innerHTML=`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
@@ -3041,7 +3174,7 @@ function renderPractice(){
       <div style="flex:1;min-width:240px"><div class="ch" style="margin-bottom:10px"><h3>This week</h3><span class="sub">${done>=tgt?'Target hit. Extra sessions are a bonus.':`${tgt-done} to go`}</span></div>
       <div class="week">${weekDays().map(d=>{const iso=isoDay(d),ss=sessionsOn(st,iso),h=st.habit[iso];return `<div class="day ${iso===today?'today':''}"><div class="dn">${d.toLocaleDateString('en-AU',{weekday:'short'}).slice(0,2)}</div><div class="dd">${d.getDate()}</div><div class="dots">${ss.map(k=>`<i style="background:${SESS[k].col}" title="${SESS[k].name}"></i>`).join('')}${h&&HABITS.every(x=>h[x.id])?'<i style="background:var(--good)" title="Home habits"></i>':''}</div></div>`;}).join('')}</div>
       <div class="legend" style="margin-top:10px">${Object.values(SESS).map(s=>`<span><i class="dot" style="background:${s.col}"></i>${s.name}</span>`).join('')}<span><i class="dot" style="background:var(--good)"></i>Home habits</span></div></div></div>
-    <div class="session" style="margin-top:18px"><div class="t"><span>Next up</span><b>${S.name}, ${S.mins} min</b><span>${DRILLS.filter(d=>d.s===nk).map(d=>d.name).join(', ')}</span></div><button class="btn" id="pr-jump" data-s="${nk}">Open session</button></div>
+    <div class="session" style="margin-top:18px"><div class="t"><span>Next up</span><b>${S.name}, ${S.mins} min</b><span>${DRILLS.filter(d=>d.s===nk).map(d=>d.name).join(', ')}</span></div><button class="btn" id="pr-jump" data-s="${nk}">See drills</button></div>
     <p class="note" style="margin-top:12px">Focus this week: ${ins.focus.map(id=>`<b>${DRILLS.find(d=>d.id===id).name}</b>`).join(', ')}. Picked from where strokes gained says your shots go.</p>`;
   $id('pr-jump').onclick=e=>{const t=$id('sess-'+e.currentTarget.dataset.s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};
   const th=st.habit[today]||{},streak=habitStreak(st);
