@@ -357,6 +357,14 @@ select.inp{padding-right:28px;}
 .tr-res .sp{flex:1}
 .tr-res b{font-variant-numeric:tabular-nums}
 .tr-intro{font-size:14px;color:var(--ink2);line-height:1.5;margin:0 0 14px}
+/* ---------- trackman csv import ---------- */
+.tm-impbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.tm-impbar .note{margin:0}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent-text);font:inherit;text-decoration:underline;cursor:pointer}
+.tm-map{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tm-map th{font-size:11px;font-weight:600;color:var(--ink3);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tm-map td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.tm-map select{min-height:34px}
 /* ---------- drawer ---------- */
 .drawer{position:fixed;inset:0;z-index:150;display:none;}
 .drawer.on{display:block;}
@@ -822,10 +830,6 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
       <section class="page" id="page-rounds" aria-label="Rounds">
         <div class="ph"><div><h1>Rounds</h1><p id="rd-sub"></p></div><div class="tools"><div class="seg" id="tee-seg" aria-label="Tees"><button data-tee="all" class="on">All tees</button><button data-tee="blue">Blue</button><button data-tee="white">White</button></div></div></div>
         <div class="kpis" id="rd-kpis"></div>
-        <div class="sec"><h2>All rounds</h2><div class="reskey"><span><i class="res-e"></i>Eagle</span><span><i class="res-b"></i>Birdie</span><span><i class="res-p"></i>Par</span><span><i class="res-bg"></i>Bogey</span><span><i class="res-d"></i>Double+</span></div></div>
-        <div class="rlist" id="rd-list"></div>
-        <div class="sec"><h2>Social and away rounds</h2><span class="sub">Kept out of your stats and handicap</span></div>
-        <div class="panel" id="socials"></div>
         <div class="sec"><h2>Trends</h2><span class="sub" id="trend-sub"></span></div>
         <div class="grid">
           <div class="panel s12" id="ch-score"></div>
@@ -836,6 +840,10 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
           <div class="panel s12" id="nines"></div>
           <div class="panel s12" id="birdies"></div>
         </div>
+        <div class="sec"><h2>All rounds</h2><div class="reskey"><span><i class="res-e"></i>Eagle</span><span><i class="res-b"></i>Birdie</span><span><i class="res-p"></i>Par</span><span><i class="res-bg"></i>Bogey</span><span><i class="res-d"></i>Double+</span></div></div>
+        <div class="rlist" id="rd-list"></div>
+        <div class="sec"><h2>Social and away rounds</h2><span class="sub">Kept out of your stats and handicap</span></div>
+        <div class="panel" id="socials"></div>
         <div class="sec"><h2>Your data</h2></div>
         <div class="panel" id="my-data"></div>
       </section>
@@ -886,7 +894,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
             <div class="panel s7" id="wedge-card"></div>
             <div class="panel s5" id="gap-card"></div>
             <div class="panel s12" id="tgt-card"><div class="ch"><h3>Club targets</h3><div class="sub" style="display:flex;align-items:center;gap:10px">Scratch delivery, −3° path baby draw <select class="minisel" id="tgt-sel" aria-label="Club"></select></div></div><div id="tgt-body"></div></div>
-            <div class="panel s12" id="bs-range-card"><div class="ch"><h3>Sessions</h3><div class="sub" id="bs-range-sub"></div></div><div id="bs-range"></div></div>
+            <div class="panel s12" id="bs-range-card"><div class="ch"><h3>Sessions</h3><div class="sub" id="bs-range-sub"></div></div><div class="tm-impbar"><button class="btn pri" id="tm-imp-btn">Import Trackman CSV</button><span class="note" id="tm-imp-note">From SwingSync: Shot Table → Export Session</span><input type="file" id="tm-imp-file" accept=".csv,text/csv,text/plain" hidden></div><div id="bs-range"></div></div>
           </div>
         </div>
       </section>
@@ -922,6 +930,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-msg"><div class="box"><p id="dlg-msg"></p><div class="row"><button class="btn" id="dlg-no">Cancel</button><button class="btn pri" id="dlg-yes">OK</button></div></div></div>
 
 <div id="tr-overlay" class="ar-overlay" style="display:none"><div class="ar-modal" id="tr-modal" role="dialog" aria-modal="true" aria-label="Training session"><div class="ar-head"><div class="ar-title" id="tr-title">Start training</div><button class="ar-icon" id="tr-close" aria-label="Close">✕</button></div><div id="tr-body"></div></div></div>
+<div id="tm-overlay" class="ar-overlay" style="display:none"><div class="ar-modal" role="dialog" aria-modal="true" aria-label="Import Trackman session"><div class="ar-head"><div class="ar-title" id="tm-title">Import session</div><button class="ar-icon" id="tm-close" aria-label="Close">✕</button></div><div id="tm-body"></div></div></div>
   <div id="ar-overlay" class="ar-overlay" style="display:none">
    <div class="ar-modal" id="ar-modal">
     <div class="ar-head">
@@ -1275,15 +1284,15 @@ const TEECLUB={
 };
 const RANGE=[
  {date:'30 Nov',ball:'ProV1x',device:'Trackman',units:'m/s',
-  // shot cols: cs,aa,bs,spin,carry,side(L−/R+),smash,height,path,f2p,dynLoft,faceAngle,total,launch · no side, height or total exported
+  // shot cols: cs,aa,bs,spin,carry,side(L−/R+),smash,height,path,f2p,dynLoft,faceAngle,total,launch · 8-iron side from Trackman; 4-iron side, height and total not exported
   smashMin:{'8 Iron':1.24,'4 Iron':1.30},
   shots:{
- '8 Iron':[[39.1, -1.9, 44.9, 4341, 129.5, null, 1.15, null, -4.3, 3.0, 26.4, -1.3, null, 22.1], [38.8, -1.8, 50.4, 6827, 138.8, null, 1.3, null, 0.4, 1.4, 27.6, 1.8, null, 21.5], [null, null, 41.0, 8201, 97.8, null, null, null, null, null, null, null, null, 11.6], [39.4, -1.0, 47.7, 6538, 130.2, null, 1.21, null, 1.4, -2.6, 30.2, -1.2, null, 24.1], [40.2, -1.4, 51.3, 6605, 141.8, null, 1.28, null, 1.4, -2.5, 28.2, -1.1, null, 22.4], [39.9, -1.0, 45.9, 5039, 130.4, null, 1.15, null, -2.6, 4.0, 25.9, 1.4, null, 21.0], [39.4, -0.8, 47.3, 4739, 137.2, null, 1.2, null, -3.0, 3.7, 26.3, 0.7, null, 21.8], [39.6, -2.8, 51.1, 6609, 141.8, null, 1.29, null, 0.6, -1.2, 27.7, -0.6, null, 21.9], [37.3, -0.8, 45.2, 5301, 126.7, null, 1.21, null, -1.4, 6.0, 26.7, 4.6, null, 21.5], [39.8, -3.2, 46.7, 6509, 127.7, null, 1.17, null, -1.6, -9.0, 26.2, -10.6, null, 20.2], [39.9, -0.4, 51.5, 6167, 145.0, null, 1.29, null, 0.0, 5.3, 26.5, 5.3, null, 21.2], [39.3, -1.2, 49.6, 6141, 139.0, null, 1.26, null, 0.4, 0.3, 27.4, 0.7, null, 21.8], [39.7, -1.2, 49.0, 6523, 135.0, null, 1.24, null, -1.6, -0.4, 29.0, -2.0, null, 23.0], [39.9, -0.6, 50.7, 6265, 141.7, null, 1.27, null, 0.2, 0.8, 27.5, 1.0, null, 22.0], [39.3, -2.6, 50.7, 6564, 141.0, null, 1.29, null, 0.4, -0.7, 27.2, -0.3, null, 21.4], [39.6, -2.2, 52.9, 6533, 147.5, null, 1.34, null, -0.4, 0.8, 27.2, 0.4, null, 21.6], [37.5, -2.2, 49.4, 6401, 137.6, null, 1.32, null, -2.2, 1.9, 27.1, -0.3, null, 21.3], [39.2, -0.6, 49.6, 6226, 138.2, null, 1.26, null, -2.0, -0.5, 28.2, -2.5, null, 22.5], [38.6, 0.0, 44.8, 4341, 129.2, null, 1.16, null, -1.4, 2.8, 26.6, 1.4, null, 22.3], [38.7, -0.2, 45.6, 4755, 130.6, null, 1.18, null, -1.8, 2.3, 28.0, 0.5, null, 23.3], [38.9, 1.2, 42.8, 4759, 119.8, null, 1.1, null, -0.8, -6.1, 28.6, -6.9, null, 23.7]],
+ '8 Iron':[[39.1, -1.9, 44.9, 4341, 129.5, 1.5, 1.15, null, -4.3, 3.0, 26.4, -1.3, null, 22.1], [38.8, -1.8, 50.4, 6827, 138.8, 6.9, 1.3, null, 0.4, 1.4, 27.6, 1.8, null, 21.5], [null, null, 41.0, 8201, 97.8, -50.6, null, null, null, null, null, null, null, 11.6], [39.4, -1.0, 47.7, 6538, 130.2, -6.7, 1.21, null, 1.4, -2.6, 30.2, -1.2, null, 24.1], [40.2, -1.4, 51.3, 6605, 141.8, -7.2, 1.28, null, 1.4, -2.5, 28.2, -1.1, null, 22.4], [39.9, -1.0, 45.9, 5039, 130.4, 10.0, 1.15, null, -2.6, 4.0, 25.9, 1.4, null, 21.0], [39.4, -0.8, 47.3, 4739, 137.2, 8.2, 1.2, null, -3.0, 3.7, 26.3, 0.7, null, 21.8], [39.6, -2.8, 51.1, 6609, 141.8, -3.5, 1.29, null, 0.6, -1.2, 27.7, -0.6, null, 21.9], [37.3, -0.8, 45.2, 5301, 126.7, 20.0, 1.21, null, -1.4, 6.0, 26.7, 4.6, null, 21.5], [39.8, -3.2, 46.7, 6509, 127.7, -37.2, 1.17, null, -1.6, -9.0, 26.2, -10.6, null, 20.2], [39.9, -0.4, 51.5, 6167, 145.0, 24.6, 1.29, null, 0.0, 5.3, 26.5, 5.3, null, 21.2], [39.3, -1.2, 49.6, 6141, 139.0, 2.0, 1.26, null, 0.4, 0.3, 27.4, 0.7, null, 21.8], [39.7, -1.2, 49.0, 6523, 135.0, -5.4, 1.24, null, -1.6, -0.4, 29.0, -2.0, null, 23.0], [39.9, -0.6, 50.7, 6265, 141.7, 3.9, 1.27, null, 0.2, 0.8, 27.5, 1.0, null, 22.0], [39.3, -2.6, 50.7, 6564, 141.0, -2.1, 1.29, null, 0.4, -0.7, 27.2, -0.3, null, 21.4], [39.6, -2.2, 52.9, 6533, 147.5, 2.5, 1.34, null, -0.4, 0.8, 27.2, 0.4, null, 21.6], [37.5, -2.2, 49.4, 6401, 137.6, 2.5, 1.32, null, -2.2, 1.9, 27.1, -0.3, null, 21.3], [39.2, -0.6, 49.6, 6226, 138.2, -6.7, 1.26, null, -2.0, -0.5, 28.2, -2.5, null, 22.5], [38.6, 0.0, 44.8, 4341, 129.2, 8.0, 1.16, null, -1.4, 2.8, 26.6, 1.4, null, 22.3], [38.7, -0.2, 45.6, 4755, 130.6, 4.7, 1.18, null, -1.8, 2.3, 28.0, 0.5, null, 23.3], [38.9, 1.2, 42.8, 4759, 119.8, -23.3, 1.1, null, -0.8, -6.1, 28.6, -6.9, null, 23.7]],
  '4 Iron':[[41.6, 1.0, 49.9, 4339, 147.9, null, 1.2, null, -1.2, -6.4, 22.3, -7.6, null, 18.5], [42.8, 0.6, 52.5, 2652, 163.7, null, 1.23, null, -0.8, -1.7, 17.4, -2.5, null, 15.1], [42.6, 0.6, 51.5, 2284, 154.1, null, 1.21, null, -1.6, -1.9, 16.1, -3.5, null, 14.1], [42.7, -1.0, 58.6, 4314, 181.4, null, 1.37, null, 0.4, -4.1, 18.9, -3.7, null, 15.6], [42.2, 0.0, 50.3, 2349, 147.4, null, 1.19, null, 2.8, -4.1, 16.1, -1.3, null, 14.0], [43.1, 1.4, 53.4, 2713, 168.9, null, 1.24, null, 1.0, 0.0, 17.7, 1.0, null, 15.5], [42.4, -0.8, 55.4, 4152, 169.5, null, 1.31, null, 2.8, -3.7, 17.9, -0.9, null, 14.6], [41.2, 1.4, 52.4, 3194, 162.2, null, 1.27, null, -2.4, -0.5, 17.9, -2.9, null, 15.2], [42.0, -0.2, 58.1, 4049, 181.7, null, 1.38, null, 0.6, -3.6, 18.9, -3.0, null, 15.8]]
 },
   notes:{
    '8 Iron':"Speed rock steady (39.2 ±0.7). Two groups: pure (smash 1.26–1.34) carry 141 m with 6,100–6,800 spin and attack −1.6°; poor (1.10–1.21) carry 129 m, spin 4,300–5,000, attack −0.6° and path −1.4° to −4.3°. Poor ones are high-face strikes from a low point that's too far back. Face check 13/20.",
-   '4 Iron':"Attack averaged +0.3°, hitting up on a 4-iron. Pure (4, 7, 9: smash 1.31–1.38, attack −0.2° to −1.0°) carry 170–182 m with 4,000+ spin. The rest have attack 0 to +1.4°, 16–17.7° dynamic loft and 2,300–2,700 spin: thin, knuckling, 147–169 m. Face −2.7° vs path +0.2°: a steady 3° fade, not the problem."
+   '4 Iron':"Attack averaged +0.3°, hitting up on a 4-iron. Pure (4, 7, 9: smash 1.31–1.38, attack −0.2° to −1.0°) carry 170–182 m with 4,000+ spin. The rest have attack 0 to +1.4°, 16–17.7° dynamic loft and 2,300–2,700 spin: thin, knuckling, 147–169 m. Face 3° open to path and finishing 23 m left on average (11–36 m left on 8 of 9): low point 1–3 cm behind the ball plus an open face. Strikes are heel-and-high."
   },
   summary:"Same fault through the bag: low point too far back. 8-iron attack −1.2°, 4-iron +0.3°. When attack gets to −1° or steeper the strike is pure (8i 141 m, 4i 181 m). Speed is fine; strike is costing 8–15 m. Wedge ladder 12/15: 52° full 87 m, 56° at 31.7 m/s 71 m, 50 m swing speed varied 20.4–25.2 m/s."
  },
@@ -1465,7 +1474,7 @@ function whsIndex(diffs){const b=diffs.slice().sort((a,b)=>a-b).slice(0,8);retur
 /* ===== APPROXIMATE STROKES GAINED (category-level, vs handicap benchmark) ===== */
 // Benchmark tables (Golfity / Shot Scope published data), by handicap: FW%, GIR%, U&D%, Putts/rd, and vs-scratch SG per category
 let RANGE_IDX=-1; // -1 = All sessions
-const TM_COL={'Driver':'#e66767','3 Wood':'#e07b39','5 Wood':'#c98a55','2 Iron':'#ffb347','4 Iron':'#ff8a3d','5 Iron':'#3987e5','6 Iron':'#4fb3a9','7 Iron':'#9085e9','8 Iron':'#f2c14e','9 Iron':'#2fbf71','PW':'#3987e5','56°':'#7fd4ff','60°':'#9aa8bb'};
+const TM_COL={'Driver':'#e66767','3 Wood':'#e07b39','5 Wood':'#c98a55','2 Iron':'#ffb347','4 Iron':'#ff8a3d','5 Iron':'#3987e5','6 Iron':'#4fb3a9','7 Iron':'#9085e9','8 Iron':'#f2c14e','9 Iron':'#2fbf71','PW':'#3987e5','56°':'#7fd4ff','60°':'#9aa8bb','48°':'#5dcaa5','52°':'#d4537e'};
 // Estimated roll-out (m) for TOTAL where Trackman total wasn't exported. Driver from 25 Aug (234 carry → 249 total). Others: typical firm-ish fairway roll — edit to taste.
 const ROLL={'Driver':15,'3 Wood':10,'5 Wood':8,'2 Iron':7,'4 Iron':6,'5 Iron':5,'7 Iron':4,'8 Iron':3,'9 Iron':3,'PW':2,'56°':1,'60°':1};
 function tmMed(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null;}
@@ -1473,8 +1482,8 @@ function tmMed(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);const n=a.length;retur
 function tmClassify(s){
   return Object.entries(s.shots).map(([club,sh])=>{
     const mcs=tmMed(sh.map(x=>x[0])),mbs=tmMed(sh.map(x=>x[2]));
-    return{club,shots:sh.map(x=>{const full=x[0]!=null?x[0]>=0.8*mcs:x[2]>=0.6*mbs;const solid=full&&x[6]!=null&&x[6]>=s.smashMin[club]&&!(x[13]!=null&&x[13]<7);
-      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,full,solid,date:s.date};})};
+    return{club,shots:sh.map(x=>{const full=x[14]===1?false:x[0]!=null?x[0]>=0.8*mcs:x[2]>=0.6*mbs;const solid=full&&x[6]!=null&&x[6]>=s.smashMin[club]&&!(x[13]!=null&&x[13]<7);
+      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,face:x[11]??null,launch:x[13]??null,impX:x[15]??null,impY:x[16]??null,lowPt:x[17]??null,part:x[14]===1,full,solid,date:s.date};})};
   });
 }
 function tmAgg(club,shots,extra){
@@ -1512,12 +1521,95 @@ function tmAll(){
   RANGE.forEach(s=>{if(s.shots)return;s.clubs.forEach(c=>{if(!pool[c.club]&&!rows.find(r=>r.club===c.club))rows.push(Object.assign(tmSummaryClub(c,s.date),{sessions:[s.date]}));});});
   return rows.sort((a,b)=>(b.carry??-1)-(a.carry??-1));
 }
+
+/* ---------- Trackman CSV import (SwingSync / Trackman export) ----------
+   Imported sessions live in pe_trackman_v1 (synced) and are merged into RANGE at render.
+   Shot row: cs,aa,bs,spin,carry,side(L−/R+),smash,height,path,f2p,dynLoft,face,total,launch,part,impX(toe+),impY(high+),lowPt(cm, ahead of ball +)
+   Face and path are stored in target terms (+ = right). Benny is left-handed: closed face / in-to-out path point left for a righty, right for a lefty. */
+const TM_KEY='pe_trackman_v1',TM_HAND='L';
+const TM_BAG=['Driver','3 Wood','5 Wood','4 Hybrid','2 Iron','3 Iron','4 Iron','5 Iron','6 Iron','7 Iron','8 Iron','9 Iron','PW','48°','52°','56°','60°'];
+const TM_MAP0={'Pitching Wedge':'PW','Gap Wedge':'52°','Sand Wedge':'56°','Lob Wedge':'48°','3 Hybrid':'4 Hybrid','4 Hybrid':'4 Hybrid'};
+const TM_SMASH={'Driver':1.40,'3 Wood':1.38,'5 Wood':1.37,'4 Hybrid':1.33,'2 Iron':1.30,'3 Iron':1.30,'4 Iron':1.30,'5 Iron':1.27,'6 Iron':1.25,'7 Iron':1.23,'8 Iron':1.24,'9 Iron':1.20,'PW':1.15,'48°':1.08,'52°':1.03,'56°':0.97,'60°':0.95};
+function tmImpState(){const s=store.get(TM_KEY,null)||{};return{sessions:s.sessions||[],del:s.del||[],map:s.map||{}};}
+function tmCsvRows(t){const out=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===','){row.push(cur);cur='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);out.push(row);row=[];cur='';}else cur+=c;}if(cur||row.length){row.push(cur);out.push(row);}return out.filter(r=>r.some(x=>x.trim()!==''));}
+function tmParseCsv(text){
+  const rows=tmCsvRows(text.replace(/^﻿/,''));if(rows.length<2)throw new Error('That file is empty');
+  const H=rows[0].map(h=>h.trim().toLowerCase());const hasUnits=rows[1].some(x=>/^\[.*\]$/.test(x.trim()));const U=hasUnits?rows[1].map(x=>x.trim().toLowerCase()):[];
+  const col=n=>H.indexOf(n);if(col('carry')<0||(col('club type')<0&&col('club')<0))throw new Error('No Carry / Club columns. Export the Shot Table from SwingSync');
+  const num=v=>{const m=String(v==null?'':v).match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null;};
+  const spd=i=>{const u=U[i]||'';return u.includes('mph')?0.44704:u.includes('km')?1/3.6:1;},dst=i=>{const u=U[i]||'';return u.includes('yd')?0.9144:u.includes('ft')?0.3048:1;};
+  const get=(r,n,f)=>{const i=col(n);if(i<0)return null;const v=num(r[i]);return v==null?null:f?v*f(i):v;};
+  const lr=(r,n)=>{const i=col(n);if(i<0)return null;const t=String(r[i]||'');const v=num(t);if(v==null)return null;return /\bL\b|left/i.test(t)?-Math.abs(v):Math.abs(v)*(/^-/.test(t.trim())?-1:1);};
+  const hs=TM_HAND==='L'?-1:1;
+  const face=(r,n)=>{const i=col(n);if(i<0)return null;const t=String(r[i]||'');if(/neutral|square/i.test(t))return 0;const v=num(t);if(v==null)return null;if(/closed/i.test(t))return -hs*Math.abs(v);if(/open/i.test(t))return hs*Math.abs(v);return v;};
+  const path=(r,n)=>{const i=col(n);if(i<0)return null;const t=String(r[i]||'');if(/neutral/i.test(t))return 0;const v=num(t);if(v==null)return null;if(/in-to-out/i.test(t))return hs*Math.abs(v);if(/out-to-in/i.test(t))return -hs*Math.abs(v);return v;};
+  const imp=(r,n,pos,neg)=>{const i=col(n);if(i<0)return null;const t=String(r[i]||'');const v=num(t);if(v==null)return null;return new RegExp(neg,'i').test(t)?-Math.abs(v):Math.abs(v);};
+  const low=(r)=>{const i=col('low point distance');if(i<0)return null;const t=String(r[i]||'');const v=num(t);if(v==null)return null;const cm=(U[i]||'').includes('mm')?v/10:(U[i]||'').includes('in')?v*2.54:v;return /after|behind/i.test(t)?-Math.abs(cm):Math.abs(cm);};
+  const r1=v=>v==null||isNaN(v)?null:Math.round(v*10)/10,r2=v=>v==null||isNaN(v)?null:Math.round(v*100)/100;
+  const shots=[];let first=null;
+  rows.slice(hasUnits?2:1).forEach(r=>{
+    const club=(r[col('club type')]||r[col('club')]||'').trim(),carry=get(r,'carry',dst);if(!club||carry==null)return;
+    const d=col('date')>=0?r[col('date')]:null;if(d&&!first)first=d;
+    const cs=get(r,'club speed',spd),bs=get(r,'ball speed',spd);let sm=get(r,'smash factor');if(sm==null&&cs&&bs)sm=bs/cs;
+    const fc=face(r,'face to target'),pa=path(r,'club path');let f2p=face(r,'face to path');if(f2p==null&&fc!=null&&pa!=null)f2p=fc-pa;
+    const est=/estimated/i.test(r[col('club speed source')]||'');
+    shots.push({club,x:[est?null:r1(cs),est?null:r1(get(r,'angle of attack')),r1(bs),Math.round(get(r,'backspin')??get(r,'spin rate')??0)||null,r1(carry),r1(lr(r,'offline')??lr(r,'side')),est?null:r2(sm),r1(get(r,'peak height',dst)),est?null:r1(pa),est?null:r1(f2p),est?null:r1(get(r,'dynamic loft')),est?null:r1(fc),r1(get(r,'total',dst)),r1(get(r,'vertical launch angle')??get(r,'launch angle')),0,r1(imp(r,'face impact x','toe','heel')),r1(imp(r,'face impact y','high','low')),r1(low(r))]});
+  });
+  if(!shots.length)throw new Error('No shots found in that file');
+  const when=first?new Date(first):new Date();
+  return{when,shots};
+}
+function tmBuildSession(parsed,map){
+  const byClub={};parsed.shots.forEach(s=>{const c=map[s.club];if(!c||c==='Skip')return;(byClub[c]=byClub[c]||[]).push(s.x.slice());});
+  Object.values(byClub).forEach(a=>{const sp=a.map(x=>x[0]).filter(v=>v!=null).sort((p,q)=>p-q);if(sp.length<3)return;const p75=sp[Math.floor(sp.length*0.75)];a.forEach(x=>{if(x[0]!=null&&x[0]<0.88*p75)x[14]=1;});});
+  const date=parsed.when.toLocaleDateString('en-AU',{day:'2-digit',month:'short',timeZone:'Australia/Brisbane'});
+  const smashMin={};Object.keys(byClub).forEach(c=>smashMin[c]=TM_SMASH[c]??1.2);
+  return{id:'tm_'+parsed.when.toISOString(),iso:parsed.when.toISOString(),date,ball:'ProV1x',device:'Trackman',units:'m/s',src:'SwingSync',smashMin,shots:byClub};
+}
+function tmMergeImported(){
+  if(!window.TM_BUILTIN)window.TM_BUILTIN=RANGE.slice();
+  const st=tmImpState();if(!st.sessions.length){if(RANGE.some(r=>r._imp)){RANGE.length=0;window.TM_BUILTIN.forEach(r=>RANGE.push(r));}if(RANGE_IDX>=RANGE.length)RANGE_IDX=-1;return;}
+  const base=window.TM_BUILTIN,dates=new Set(st.sessions.map(x=>x.date));
+  const key=s=>s.iso?Date.parse(s.iso):Date.parse(s.date+' 2026');
+  const imp=st.sessions.map(x=>{const b=base.find(r=>r.date===x.date);return Object.assign({},x,{_imp:true,notes:x.notes||(b&&b.notes),summary:x.summary||(b&&b.summary)});});
+  const keep=base.filter(r=>!dates.has(r.date));
+  const all=[...keep,...imp].sort((a,b)=>key(b)-key(a));
+  RANGE.length=0;all.forEach(r=>RANGE.push(r));
+  if(RANGE_IDX>=RANGE.length)RANGE_IDX=-1;
+}
+function tmOpenImport(text){
+  let parsed;try{parsed=tmParseCsv(text);}catch(e){toast(e.message);return;}
+  const st=tmImpState(),map=Object.assign({},TM_MAP0,st.map),groups={};
+  parsed.shots.forEach(s=>{(groups[s.club]=groups[s.club]||[]).push(s.x);});
+  Object.keys(groups).forEach(c=>{if(!map[c])map[c]=TM_BAG.includes(c)?c:'Skip';});
+  const date=parsed.when.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'Australia/Brisbane'}),time=parsed.when.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:'Australia/Brisbane'});
+  const ov=$id('tm-overlay');ov.style.display='block';document.body.style.overflow='hidden';
+  const close=()=>{ov.style.display='none';document.body.style.overflow='';};$id('tm-close').onclick=close;
+  const dup=st.sessions.find(x=>x.id==='tm_'+parsed.when.toISOString());
+  const draw=()=>{
+    $id('tm-body').innerHTML=`<p class="tr-intro">${parsed.shots.length} shots from ${date}, ${time}. Check each Trackman club is matched to the right club in your bag. Part swings are kept but left out of your carry numbers.</p>
+    <table class="tm-map"><thead><tr><th>Trackman</th><th>Your club</th><th>Shots</th><th>Carry</th></tr></thead><tbody>${Object.entries(groups).map(([c,a])=>{const car=a.map(x=>x[4]),mx=Math.max(...a.map(x=>x[0]||0));const full=a.filter(x=>x[0]==null||x[0]>=0.88*mx);
+      return `<tr><td>${esc(c)}</td><td><select class="minisel" data-map="${esc(c)}">${['Skip',...TM_BAG].map(o=>`<option${o===map[c]?' selected':''}>${o}</option>`).join('')}</select></td><td>${a.length}</td><td>${Math.round(Math.min(...car))}–${Math.round(Math.max(...car))}</td></tr>`;}).join('')}</tbody></table>
+    ${dup?'<p class="note" style="margin-top:10px">This session is already imported. Importing again replaces it.</p>':''}
+    <div class="tr-foot"><button class="btn" id="tm-cancel">Cancel</button><button class="askbtn" id="tm-go">Import session</button></div>`;
+    $id('tm-body').querySelectorAll('[data-map]').forEach(x=>x.onchange=()=>{map[x.dataset.map]=x.value;});
+    $id('tm-cancel').onclick=close;
+    $id('tm-go').onclick=()=>{const ses=tmBuildSession(parsed,map);const s2=tmImpState();
+      const keepMap={};Object.keys(groups).forEach(c=>keepMap[c]=map[c]);
+      s2.sessions=s2.sessions.filter(x=>x.id!==ses.id).concat(ses);s2.del=s2.del.filter(d=>d!==ses.id);s2.map=Object.assign({},s2.map,keepMap);
+      store.set(TM_KEY,s2);close();tmMergeImported();RANGE_IDX=RANGE.findIndex(r=>r.id===ses.id);refreshAll();
+      const n=Object.values(ses.shots).reduce((a,b)=>a+b.length,0);toast(`Imported ${n} shots · ${Object.keys(ses.shots).length} clubs`);};
+  };draw();
+}
+function tmRemoveImported(id){const s=tmImpState();s.sessions=s.sessions.filter(x=>x.id!==id);s.del=[...new Set(s.del.concat(id))];store.set(TM_KEY,s);RANGE_IDX=-1;tmMergeImported();refreshAll();toast('Imported session removed');}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#tm-imp-btn');if(b)$id('tm-imp-file').click();const d=e.target&&e.target.closest&&e.target.closest('[data-tm-del]');if(d)uiConfirm('Remove this imported session?','Remove',true).then(ok=>{if(ok)tmRemoveImported(d.dataset.tmDel);});});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='tm-imp-file'){const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>tmOpenImport(String(rd.result));rd.readAsText(f);e.target.value='';}});
 function bsRange(){
   const el=document.getElementById('bs-range');
   if(typeof RANGE==='undefined'||!RANGE.length){document.getElementById('bs-range-card').style.display='none';return;}
   const sub=document.getElementById('bs-range-sub');
   const all=RANGE_IDX<0,s=all?null:RANGE[RANGE_IDX];
-  sub.innerHTML=`<select class="minisel" id="bs-range-sel"><option value="-1"${all?' selected':''}>All sessions</option>${RANGE.map((r,i)=>`<option value="${i}"${i===RANGE_IDX?' selected':''}>${r.date}</option>`).join('')}</select> ${all?`${RANGE.length} sessions`:`${s.ball} · ${s.device}`}`;
+  sub.innerHTML=`<select class="minisel" id="bs-range-sel"><option value="-1"${all?' selected':''}>All sessions</option>${RANGE.map((r,i)=>`<option value="${i}"${i===RANGE_IDX?' selected':''}>${r.date}${r._imp?' · imported':''}</option>`).join('')}</select> ${all?`${RANGE.length} sessions`:`${s.ball} · ${s.device}${s._imp?` · <button class="linkbtn" data-tm-del="${s.id}">Remove</button>`:''}`}`;
   document.getElementById('bs-range-sel').onchange=e=>{RANGE_IDX=+e.target.value;bsRange();};
   const clubs=all?tmAll():tmClubs(s);
   const dg=(v,sdv)=>v==null?'—':`${v.toFixed(1)}°${sdv!=null?` <span style="color:var(--ink3)">±${sdv}</span>`:''}`;
@@ -3300,7 +3392,7 @@ $id('af-save').onclick=async()=>{
 
 /* ---------- boot ---------- */
 const RENDER={home:renderHome,rounds:renderRounds,practice:renderPractice,stats:renderStats,coach:renderCoach};
-function renderPage(p){try{chrome();}catch(e){console.error('chrome',e);}try{(RENDER[p]||renderHome)();}catch(e){console.error(p,e);}}
+function renderPage(p){try{tmMergeImported();}catch(e){console.error('tm import',e);}try{chrome();}catch(e){console.error('chrome',e);}try{(RENDER[p]||renderHome)();}catch(e){console.error(p,e);}}
 function refreshAll(){renderPage(CUR);}
 applyTheme();
 R.forEach(prepRound);R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
@@ -3317,7 +3409,7 @@ if(window.claude&&typeof window.claude.use==='function'){
    One copy of your data in Netlify Blobs, shared by every device.
    Redeploying the page never touches it.
    ===================================================================== */
-const SYNC_KEYS=['pe_rounds_v1','pe_practice_v1','pe_wedges_v1','pe_hcp','postle_layouts_v1','pe_deleted_v1'];
+const SYNC_KEYS=['pe_rounds_v1','pe_practice_v1','pe_wedges_v1','pe_hcp','postle_layouts_v1','pe_deleted_v1','pe_trackman_v1'];
 const SYNC_META='pe_sync_meta', SYNC_SECRET='pe_sync_key', SYNC_LAST='pe_sync_last';
 const SYNC={on:!!window.PE_SYNC, busy:false, err:null, applying:false, t:null};
 
@@ -3352,6 +3444,11 @@ function syncMerge(k,L,C){ /* L,C = {d:string|null,t:number} */
     const n=J(newer.d), o=J(older.d);
     if(!n||!o)return newer.d!=null?newer.d:older.d;
     return JSON.stringify(Object.assign({},o,n,{v:Object.assign({},o.v,n.v)}));
+  }
+  if(k==='pe_trackman_v1'){
+    const n=J(newer.d)||{}, o=J(older.d)||{}, del=[...new Set([...(o.del||[]),...(n.del||[])])], m=new Map();
+    [...(o.sessions||[]),...(n.sessions||[])].forEach(x=>{if(x&&x.id&&!del.includes(x.id))m.set(x.id,x);});
+    return JSON.stringify({sessions:[...m.values()],del,map:Object.assign({},o.map,n.map)});
   }
   return newer.d; /* index, layouts: last change wins */
 }
