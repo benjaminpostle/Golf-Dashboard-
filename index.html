@@ -544,6 +544,11 @@ select.inp{padding-right:28px;}
 .ar-sec:last-child{border-bottom:none;padding-bottom:4px;}
 .ar-lbl{font-size:14px;font-weight:650;color:var(--ink);margin-bottom:11px;}
 .ar-row3{display:flex;justify-content:center;gap:18px;}
+.fw7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.fwb{min-height:44px;border-radius:10px;border:1.5px solid var(--line2);background:transparent;color:var(--ink);font:600 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:-.02em;padding:0}
+.fwb.hit{font-size:18px}
+.fwb.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fw7-sub{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:4px;font-size:9.5px;color:var(--ink3);text-align:center;line-height:1.15}
 .ar-grid9{display:grid;grid-template-columns:repeat(3,50px);gap:12px;justify-content:center;margin-bottom:13px;}
 .ar-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
 .ar-chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink2);font-size:12.5px;padding:7px 11px;border-radius:999px;}
@@ -1019,11 +1024,17 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
           <div class="ar-lbl" id="ar-tee-lbl">Tee shot</div>
           <div class="ar-chips det" id="ar-clubs"></div>
           <div id="ar-fw-sec" style="margin-top:12px">
-            <div class="ar-row3">
-              <button class="circ" data-fw="left" aria-label="Missed left">←</button>
-              <button class="circ" data-fw="hit" aria-label="Fairway">✓</button>
-              <button class="circ" data-fw="right" aria-label="Missed right">→</button>
+            <div class="fw7" role="group" aria-label="Tee shot result">
+              <button class="fwb" data-fw="L3" aria-label="Way left, in the trees">LLL</button>
+              <button class="fwb" data-fw="L2" aria-label="Left rough">LL</button>
+              <button class="fwb" data-fw="L1" aria-label="Just off left">L</button>
+              <button class="fwb hit" data-fw="hit" aria-label="Fairway">✓</button>
+              <button class="fwb" data-fw="R1" aria-label="Just off right">R</button>
+              <button class="fwb" data-fw="R2" aria-label="Right rough">RR</button>
+              <button class="fwb" data-fw="R3" aria-label="Way right, in the trees">RRR</button>
             </div>
+            <div class="fw7-sub"><span>trees</span><span>rough</span><span>edge</span><span></span><span>edge</span><span>rough</span><span>trees</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px"><button class="fwb" data-fw="PL" aria-label="Out of bounds or penalty, left">← OB / pen</button><button class="fwb" data-fw="short" aria-label="Topped or didn't reach the fairway">Topped</button><button class="fwb" data-fw="PR" aria-label="Out of bounds or penalty, right">OB / pen →</button></div>
             <div class="ar-sub" id="ar-fw-total"></div>
           </div>
         </div>
@@ -1265,6 +1276,7 @@ const R=[
  {key:'r34_12nov',label:'12 Nov',tee:'blue',stableford:36,putts:35,gir:44.4,fw:58.3,ud:11.1,pen:0,threeputt:4,chips:11,strokes:[5,5,5,5,4,3,4,6,6,5,6,5,4,3,4,5,4,4],ph:[2,3,3,3,2,1,2,null,2,2,3,2,2,2,2,1,2,1],ch:[0,0,1,0,0,1,1,0,2,1,0,1,0,0,1,2,1,0],clubs:["2 Iron","2 Iron","7 Iron","3 Wood","2 Iron","7 Iron","7 Iron","Driver","Driver","2 Iron","2 Iron","Driver","3 Wood","56°","PW","4 Iron","7 Iron","Driver"],fwDir:["hit","right",null,"hit","hit",null,null,"right","right","right","hit","left","hit",null,null,"hit",null,"hit"],appr:["hit","hit","ne","hit","hit","ne","e",null,"s","e","hit","sw","hit","hit","se","s","se","hit"],sand:0,sd:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],sandSaves:0,wasted:0,chipIns:0,mizuno:true,fp:["2-4","8+","8+","4-8","2-4","1-2","2-4",null,"2-4","2-4","4-8","2-4","2-4","2-4","2-4","lt1","1-2","lt1"],sgLie:[null,null,"fringe",null,null,"rough","fringe",null,null,"fringe",null,"rough",null,null,"fringe",null,"fringe",null],sgDist:[null,null,"lt10",null,null,"10-30","lt10",null,null,"10-30",null,"lt10",null,null,"lt10","30-60","lt10",null],apDist:["100-130","130-160",null,"100-130","100-130",null,null,"100-130","160+","100-130","lt100","lt100","130-160",null,null,"lt100",null,"lt100"],layout:[{"h":"1","p":5},{"h":"2","p":4},{"h":"3","p":3},{"h":"4","p":4},{"h":"5A","p":4},{"h":"5B","p":3},{"h":"7","p":3},{"h":"8","p":4},{"h":"9","p":5},{"h":"10","p":4},{"h":"11","p":5},{"h":"12","p":4},{"h":"14","p":4},{"h":"15A","p":3},{"h":"15B","p":3},{"h":"16","p":4},{"h":"17","p":3},{"h":"18","p":5}],rating:{"cr":70,"sl":122},pu:["8"],note:"Pickups H8 (net-double). 5 putts missed the hole by a ball's width (short, long or wide). Pick up on 8 was for a lost ball, had 100 into green hit a branch and couldn’t find ball. Greens were very variable speed. Lots of rain yesterday.",date:"2026-11-12"},
  {key:'r35_19nov',label:'19 Nov',tee:'blue',stableford:29,putts:32,gir:16.7,fw:58.3,ud:15.4,pen:2,threeputt:2,chips:13,strokes:[5,5,3,6,4,4,4,6,6,5,7,5,5,5,4,4,4,7],ph:[1,2,1,2,2,2,2,3,2,3,2,2,2,null,2,2,2,null],ch:[1,1,0,2,0,1,1,1,0,0,1,1,1,2,0,0,1,0],clubs:["2 Iron","3 Wood","7 Iron","2 Iron","3 Wood","8 Iron","6 Iron","Driver","Driver","2 Iron","2 Iron","3 Wood",null,"56°","PW","Driver","6 Iron","Driver"],fwDir:["hit","hit",null,"hit","hit",null,null,"right","hit","hit","right","right","right",null,null,"left",null,"hit"],appr:["n","s","s","s","hit","e","e","se","hit","hit","se","nw","sw","n","se","hit","e","sw"],sand:4,sd:[0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2],sandSaves:1,wasted:0,chipIns:0,mizuno:true,fp:["2-4","4-8","1-2","4-8","4-8","4-8","2-4","2-4","2-4","8+","2-4","2-4","4-8",null,"2-4","2-4","4-8",null],sgLie:["rough","rough","sand","rough",null,"fringe","rough","fringe",null,null,"rough","rough","fringe","rough","sand",null,"rough","sand"],sgDist:["10-30","10-30","lt10","30-60",null,"lt10","lt10","lt10",null,null,"10-30","lt10","10-30","lt10","lt10",null,"10-30","10-30"],apDist:["100-130","130-160",null,"100-130","lt100",null,null,"130-160",null,"100-130","130-160","130-160","130-160",null,null,"lt100",null,"lt100"],layout:[{"h":"1","p":5},{"h":"2","p":4},{"h":"3","p":3},{"h":"4","p":4},{"h":"5A","p":4},{"h":"5B","p":3},{"h":"7","p":3},{"h":"8","p":4},{"h":"9","p":5},{"h":"10","p":4},{"h":"11","p":5},{"h":"12","p":4},{"h":"14","p":4},{"h":"15A","p":3},{"h":"15B","p":3},{"h":"16","p":4},{"h":"17","p":3},{"h":"18","p":5}],rating:{"cr":70,"sl":122},pu:["15A","18"],note:"Pickups H15A,H18 (net-double). 6:07 comp after a late night; fairways cored and sanded.",date:"2026-11-19"},
  {key:'r36_28nov',label:'28 Nov',tee:'red',stableford:35,putts:32,gir:44.4,fw:63.6,ud:30,pen:2,threeputt:2,chips:10,strokes:[4,3,4,4,4,3,4,4,6,6,5,5,4,3,5,6,3,6],ph:[1,1,3,2,2,2,2,1,2,3,0,2,1,2,2,2,2,2],ch:[0,0,0,0,0,0,1,1,1,1,2,1,1,0,1,1,0,0],clubs:["5 Iron","Driver","8 Iron","2 Iron","4 Iron","8 Iron","8 Iron","Driver","3 Wood","2 Iron","3 Wood","3 Wood","Driver","56°","48°","Driver","8 Iron","Driver"],fwDir:["hit","left",null,"hit","hit",null,null,"left","hit","hit","left","left","hit",null,null,null,null,"hit"],appr:["hit","hit","hit","hit","hit","hit","e","hit","ne","nw","w","hit","sw","hit","ne","hit","hit","s"],sand:2,sd:[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],sandSaves:0,wasted:0,chipIns:1,mizuno:true,fp:["2-4","2-4","8+","4-8","2-4","2-4","2-4",null,"1-2","4-8",null,"2-4","1-2","2-4","2-4","2-4","4-8","2-4"],sgLie:[null,null,null,null,null,null,"rough","fringe","rough","rough","sand","rough","fringe",null,"rough","rough",null,"sand"],sgDist:[null,null,null,null,null,null,"lt10","lt10","10-30","10-30","lt10","10-30","lt10",null,"10-30","10-30",null,"10-30"],apDist:["lt100","lt100",null,"100-130","lt100",null,null,"lt100","lt100","lt100","130-160","lt100","100-130",null,null,"lt100",null,"lt100"],penSrc:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,"tee","tee",null,null],layout:[{"h":"1","p":5},{"h":"2","p":4},{"h":"3","p":3},{"h":"4","p":4},{"h":"5A","p":4},{"h":"5B","p":3},{"h":"7","p":3},{"h":"8","p":4},{"h":"9","p":5},{"h":"10","p":4},{"h":"11","p":5},{"h":"12","p":4},{"h":"14","p":4},{"h":"15A","p":3},{"h":"15B","p":3},{"h":"16","p":4},{"h":"17","p":3},{"h":"18","p":5}],start:10,dh:9,rating:{cr:66,sl:110},gaDiff:13.4,note:"Red tees, daily handicap 9, differential 13.4. Rained a lot and windy. Course didn't feel that different off the reds. Chip-in on 11. 15B bladed and 16 topped off the tee (penalties).",date:"2026-11-28"},
+ {key:'r37_05dec',label:'05 Dec',tee:'blue',stableford:28,putts:32,gir:16.7,fw:58.3,ud:6.7,pen:3,threeputt:1,chips:17,strokes:[6,7,4,7,4,3,4,5,6,5,6,6,5,5,5,5,3,6],ph:[1,2,2,2,2,2,2,2,2,1,2,2,3,2,2,1,1,1],ch:[1,1,1,1,0,0,1,1,1,1,1,1,0,2,2,1,1,1],clubs:["2 Iron","3 Wood","7 Iron","3 Wood","2 Iron","6 Iron","6 Iron","2 Iron","2 Iron","2 Iron","2 Iron","2 Iron","Driver","5 Iron","52°","Driver","6 Iron","Driver"],fwDir:["left","left",null,"hit","hit",null,null,"hit","hit","hit","hit","left","hit",null,null,"left",null,"right"],appr:["sw","se","sw","w","hit","hit","s","e","n","sw","hit","se","hit","s","sw","hit","se","e"],sand:2,sd:[0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0],sandSaves:0,wasted:2,chipIns:0,mizuno:true,fp:[null,"2-4","2-4",null,"2-4","4-8","2-4","1-2","2-4",null,"2-4","1-2","8+",null,"2-4","4-8","2-4","1-2"],sgLie:["fringe","fringe","fringe","sand",null,null,"fringe","fringe","fringe","fringe","rough","fringe",null,"rough","rough",null,"fringe","rough"],sgDist:["lt10","10-30","lt10","10-30",null,null,"lt10","lt10","lt10","lt10","30-60","lt10",null,"10-30","30-60","30-60","10-30","10-30"],apDist:["100-130","100-130",null,"130-160","lt100",null,null,"100-130","100-130","100-130","lt100","lt100","160+",null,null,"lt100",null,"160+"],layout:[{"h":"1","p":5},{"h":"2","p":4},{"h":"3","p":3},{"h":"4","p":4},{"h":"5A","p":4},{"h":"5B","p":3},{"h":"7","p":3},{"h":"8","p":4},{"h":"9","p":5},{"h":"10","p":4},{"h":"11","p":5},{"h":"12","p":4},{"h":"14","p":4},{"h":"15A-L","p":3},{"h":"15B","p":3},{"h":"16","p":4},{"h":"17","p":3},{"h":"18","p":5}],rating:{"cr":70,"sl":122},note:'Monthly medal. 15A played off the long tee (210 m par 3). Striking week: fat and hooked irons mid low-point change; 2-iron off most tees.'},
 ];
 /* rounds saved on this device (Add round → Save round) */
 const ROUNDS_KEY='pe_rounds_v1';
@@ -1426,7 +1438,8 @@ function buildLayout(out,temps){ // out: Set of standard hole numbers removed; t
 const BUILTIN_LAYOUTS=[
   {id:'std',name:'Standard (par 72)',holes:STD_LAYOUT},
   {id:'temp-oct26',name:'Temp · H1 out, 5 split 5A/5B',holes:buildLayout(new Set([1,5]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4}])},
-  {id:'temp-oct31',name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',rating:{cr:70,sl:122},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}])}
+  {id:'temp-oct31',name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',rating:{cr:70,sl:122},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}])},
+  {id:'temp-dec05',name:'Temp · as Oct 31 but 15A long (210 m) (par 70)',rating:{cr:70,sl:122},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}])}
 ];
 
 R.forEach(r=>{
@@ -1804,7 +1817,8 @@ async function askClaude(messages,opts){
   const loadCustom=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'{}');}catch(e){return {};}};
   const saveCustom=o=>{try{localStorage.setItem(LKEY,JSON.stringify(o));}catch(e){}};
   const BUILTIN_DEF={'temp-oct26':{name:'Temp · H1 out, 5 split 5A/5B',out:[1,5],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4}],rating:{cr:71,sl:124,tees:{blue:{cr:71,sl:124},white:{cr:69,sl:123},red:{cr:67,sl:117}}}},
-    'temp-oct31':{name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:122,tees:{blue:{cr:70,sl:122},red:{cr:66,sl:110}}}}};
+    'temp-oct31':{name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:122,tees:{blue:{cr:70,sl:122},red:{cr:66,sl:110}}}},
+    'temp-dec05':{name:'Temp · 15A long tee (210 m), else as Oct 31 (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:122,tees:{blue:{cr:70,sl:122},red:{cr:66,sl:110}}}}};
   function allLayouts(){ // std + built-ins (with any saved edits) + custom
     const c=loadCustom(),list=[{id:'std',name:'Standard',out:[],temps:[],rating:null,builtin:true}];
     Object.entries(BUILTIN_DEF).forEach(([id,d])=>list.push(Object.assign({id,builtin:true},d,c[id]||{})));
@@ -2296,7 +2310,7 @@ function sgHoles(r){
     let sand=0;
     if(Array.isArray(r.sd))sand=r.sd[i]||0;
     else if(lie==='sand'&&putts!=null&&score-putts-chips-1>=(par===3?1:2))sand=1;
-    const nArg=chips+sand;
+    const nArg=chips+sand;h.nArg=nArg;
     // putting
     let endGreen=null;
     if(putts===0)endGreen=0;
@@ -2306,6 +2320,8 @@ function sgHoles(r){
       const band=dist||(lie==='fringe'?'lt10':'10-30');
       const e=SG_BASE.arg[lie]&&SG_BASE.arg[lie][band];
       if(e!=null){h.arg=+(e-endGreen-nArg).toFixed(3);h.argStart=e;h.argBand=band;h.argEst=!dist;}
+      // 30–60 m is a part-swing wedge, not a chip: it counts as approach, not around the green
+      if(h.arg!=null&&band==='30-60'){h.wedge=h.arg;h.arg=null;h.argMoved=true;}
     }else if(nArg===0)h.arg=0;
     // approach (the shot from apDist that finished on/around the green)
     const penTee=r.penSrc&&r.penSrc[i]==='tee';
@@ -2316,10 +2332,11 @@ function sgHoles(r){
       else if(nArg>0&&h.argStart!=null)end=h.argStart;
       if(end!=null){h.app=+(start-1-end).toFixed(3);h.appStart=start;}
     }
+    if(h.argMoved)h.app=h.app!=null?+(h.app+h.wedge).toFixed(3):(ap?null:h.wedge);
     // tee & everything else = remainder on fully decomposed holes
     if(h.putt!=null||putts===0){
-      if(h.arg!=null&&h.app!=null){
-        const rest=+(h.total-(h.putt||0)-h.arg-h.app).toFixed(3);
+      if((h.arg!=null||h.argMoved)&&h.app!=null){
+        const rest=+(h.total-(h.putt||0)-(h.arg||0)-h.app).toFixed(3);
         // on a par 3 the tee shot is the approach, so what's left belongs to the approach
         if(par===3){h.app=+(h.app+rest).toFixed(3);h.ott=0;}else h.ott=rest;
       }
@@ -2330,14 +2347,19 @@ function sgHoles(r){
   return out;
 }
 
+/* chip and one putt inside 30 m, every hole whatever the score (needs only chips, sand, putts and the start distance) */
+function shortGameRate(holes){
+  const hs=holes.filter(h=>h.nArg>=1&&h.putts!=null&&h.dist!=='30-60'&&!h.pickup);
+  return{n:hs.length,one:hs.filter(h=>h.nArg===1&&h.putts<=1).length,saved:hs.filter(h=>h.score<=h.par).length};
+}
 /* aggregate over rounds → strokes gained per round (vs scratch) */
 function sgMeasured(rounds){
   const rs=(rounds||R).filter(hasDetail);
   const holes=[];rs.forEach(r=>sgHoles(r).forEach(h=>holes.push(Object.assign({r},h))));
   const n=rs.length||1;
   const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-  const puttH=holes.filter(h=>h.putt!=null), argH=holes.filter(h=>h.argStart!=null), appH=holes.filter(h=>h.app!=null);
-  const argPerRound=holes.filter(h=>h.chips>0||h.argStart!=null).length/n;
+  const puttH=holes.filter(h=>h.putt!=null), argH=holes.filter(h=>h.argStart!=null&&!h.argMoved), appH=holes.filter(h=>h.app!=null);
+  const argPerRound=holes.filter(h=>(h.chips>0||h.argStart!=null)&&!h.argMoved).length/n;
   const cats={
     putt:{v:puttH.length?mean(puttH.map(h=>h.putt))*18:null,n:puttH.length},
     arg:{v:argH.length?mean(argH.map(h=>h.arg))*argPerRound:null,n:argH.length},
@@ -2350,7 +2372,7 @@ function sgMeasured(rounds){
   // holes missing the detail to split (pickups, no first-putt length) — kept out of the tee number
   cats.unsplit={v:cats.total.v!=null?cats.total.v-(cats.putt.v||0)-(cats.arg.v||0)-(cats.app.v||0)-(cats.ott.v||0):null,n:holes.filter(h=>!h.decomposed).length};
   const bands=Object.keys(SG_BASE.putt).map(b=>{const hs=puttH.filter(h=>h.fp===b);return{b,n:hs.length,putts:hs.length?mean(hs.map(h=>h.putts)):null,one:hs.filter(h=>h.putts===1).length,three:hs.filter(h=>h.putts>=3).length,exp:SG_BASE.putt[b],sg:hs.reduce((a,h)=>a+h.putt,0)};});
-  const lies=Object.keys(SG_BASE.arg).map(l=>{const hs=argH.filter(h=>h.lie===l);return{l,n:hs.length,sg:hs.reduce((a,h)=>a+h.arg,0),saved:hs.filter(h=>h.score<=h.par).length,multi:hs.filter(h=>h.chips>=2).length};});
+  const lies=Object.keys(SG_BASE.arg).map(l=>{const hs=argH.filter(h=>h.lie===l);return{l,n:hs.length,sg:hs.reduce((a,h)=>a+h.arg,0),saved:hs.filter(h=>h.score<=h.par).length,multi:hs.filter(h=>h.chips>=2).length,one:hs.filter(h=>h.nArg===1&&h.putts!=null&&h.putts<=1).length};});
   const apps=Object.keys(SG_BASE.app).map(b=>{const hs=appH.filter(h=>h.ap===b);return{b,n:hs.length,sg:hs.reduce((a,h)=>a+h.app,0),green:hs.filter(h=>h.argStart==null).length};});
   return{rounds:rs,holes,cats,bands,lies,apps};
 }
@@ -2634,6 +2656,8 @@ function planRules(){
   if(dr&&dr.side!=null&&Math.abs(dr.side)>12)rules.push(['Off the tee','Hit 2-iron',`Driver finishes ${Math.abs(dr.side).toFixed(0)} m ${dr.side>0?'right':'left'} on average on Trackman.`]);
   const ap=recent.flatMap(r=>r.appr||[]).filter(Boolean),Rt=ap.filter(a=>['e','ne','se'].includes(a)).length,Lt=ap.filter(a=>['w','nw','sw'].includes(a)).length;
   if(Rt+Lt>=8){const side=Rt>=Lt?'right':'left';rules.push(['Approach',`Aim ${side==='right'?'left':'right'} of centre`,`${Math.max(Rt,Lt)} of your last ${Rt+Lt} sideways misses went ${side}.`]);}
+  const tee=recent.flatMap(r=>(r.fwDir||[]).filter(Boolean)),tL=tee.filter(v=>fwSide(v)==='L').length,tR=tee.filter(v=>fwSide(v)==='R').length,tBig=tee.filter(v=>/3$/.test(v)).length,tPen=tee.filter(v=>v==='PL'||v==='PR').length,tShort=tee.filter(v=>v==='short').length;
+  if(tL+tR>=6){const side=tR>=tL?'right':'left';rules.push(['Off the tee',`Your miss is ${side}`,`${Math.max(tL,tR)} of your last ${tL+tR} missed fairways went ${side}${tBig?`, ${tBig} into the trees`:''}${tPen?`, ${tPen} OB or penalty`:''}${tShort?`, plus ${tShort} topped`:''}.`]);}
   const rough=m.lies.find(l=>l.l==='rough');if(rough&&rough.n>=3&&rough.multi>=2)rules.push(['Around the green','From rough, hit the fat part',`${rough.multi} of ${rough.n} chips from rough needed another chip.`]);
   const b=m.bands.find(x=>x.b==='4-8');if(b&&b.n>=4&&b.three)rules.push(['On the green','Over 5 m, think pace only',`${b.three} of ${b.n} first putts from 4 to 8 m took three.`]);
   const dbl=recent.length?avg(recent.map(r=>r.strokes.filter((s,i)=>s-parOf(r,i)>=2).length)):0;
@@ -2691,7 +2715,8 @@ function renderHome(){
    ===================================================================== */
 const FP_S={'lt1':'<1','1-2':'1–2','2-4':'2–4','4-8':'4–8','8+':'8+'};
 const AP_S={'lt100':'<100','100-130':'100','130-160':'130','160+':'160+'};
-const FW_S={hit:'✓',left:'L',right:'R'};
+const FW_S={hit:'✓',left:'L',right:'R',L1:'L',L2:'LL',L3:'LLL',R1:'R',R2:'RR',R3:'RRR',short:'T',PL:'P←',PR:'P→'};
+const fwSide=v=>v==null||v==='hit'||v==='short'?null:/^(left|L|PL)/.test(v)?'L':'R';
 let RD_ALL=false,SCORE_MODE='gross';
 
 function prepRound(r){
@@ -2958,6 +2983,7 @@ function viewSG(){
     ${wb?`<p class="note" style="margin-top:10px"><b>${FP_LABEL[wb.b]}</b> costs the most: ${Math.abs(wb.sg).toFixed(1)} shots over ${wb.n} holes. ${wb.b==='4-8'||wb.b==='8+'?'That is pace. The lag ladder in Practice targets it.':'That is the circle drill: hole everything inside 2 m.'}</p>`:''}`;
   const mxL=Math.max(1,...m.lies.map(l=>Math.abs(l.sg))),wl=m.lies.filter(l=>l.n).sort((a,b)=>a.sg-b.sg)[0];
   $id('sgm-arg').innerHTML=`<div class="ch"><h3>Around the green by lie</h3></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Lie</th><th>Chances</th><th>Par saved</th><th>2+ chips</th><th>Gained</th></tr></thead><tbody>${m.lies.map(l=>`<tr><td class="lbl">${LIE_LABEL[l.l]}</td><td>${l.n}</td><td>${l.n?`${l.saved} <span class="muted">${Math.round(l.saved/l.n*100)}%</span>`:'—'}</td><td style="color:${l.multi?'var(--loss)':'inherit'}">${l.n?l.multi:'—'}</td><td>${l.n?miniBar(l.sg,mxL):''}<span style="color:${sgCol(l.sg)};font-weight:600">${l.n?fmtS(l.sg):'—'}</span></td></tr>`).join('')}</tbody></table></div>
+    ${(()=>{const c=shortGameRate(m.holes),N=c.n,O=c.one,P=c.saved,W=m.holes.filter(h=>h.argMoved).length;return N?`<p class="note" style="margin-top:10px">Inside 30 m: chip and one putt ${O} of ${N} (${Math.round(O/N*100)}%), whatever the score. Par saved ${P} of ${N} (${Math.round(P/N*100)}%), the traditional up-and-down, which also depends on your long game.${W?` ${W} pitches from 30–60 m are counted as wedge approaches, not chips.`:''}</p>`:'';})()}
     ${wl?`<p class="note" style="margin-top:10px">${LIE_LABEL[wl.l]} costs ${Math.abs(wl.sg).toFixed(1)} shots over ${wl.n} chances${wl.multi?`, and ${wl.multi} needed another chip`:''}. ${wl.l==='rough'?'More loft, land it on the fat part and accept a 6 m putt.':wl.l==='sand'?'Splash 10 in Practice: open face, hit the sand 5 cm behind, full finish.':'Putt it from the fringe when you can.'}</p>`:''}`;
   const mxA=Math.max(1,...m.apps.map(a=>Math.abs(a.sg)));
   $id('sgm-app').innerHTML=`<div class="ch"><h3>Approach by distance</h3></div><div class="tblwrap"><table class="tbl"><thead><tr><th>From</th><th>Shots</th><th>Green hit</th><th class="hide-s">Per shot</th><th>Gained</th></tr></thead><tbody>${m.apps.map(a=>`<tr><td class="lbl">${AP_LABEL[a.b]}</td><td>${a.n}</td><td>${a.n?`${a.green} <span class="muted">${Math.round(a.green/a.n*100)}%</span>`:'—'}</td><td class="hide-s" style="color:${sgCol(a.n?a.sg/a.n:null)}">${a.n?fmtS(a.sg/a.n,2):'—'}</td><td>${a.n?miniBar(a.sg,mxA):''}<span style="color:${sgCol(a.sg)};font-weight:600">${a.n?fmtS(a.sg):'—'}</span></td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:10px">A missed fairway adds ${SG_BASE.roughPen.toFixed(1)} to what the approach should cost, so a poor drive is not blamed on the iron.</p>`;
@@ -3111,13 +3137,17 @@ const SESS={
   A:{name:'Putting',mins:30,col:'var(--s1)',where:'Practice green'},
   B:{name:'Short game',mins:40,col:'var(--violet)',where:'Chipping green and bunker'},
   C:{name:'Range and Trackman',mins:45,col:'var(--accent-text)',where:'Range bay'},
-  D:{name:'Home putting',mins:20,col:'var(--s2)',where:'Well Putt mat and putting mirror'}
+  D:{name:'Home putting',mins:20,col:'var(--s2)',where:'Well Putt mat and putting mirror'},
+  E:{name:'Home face control',mins:15,col:'var(--good)',where:'Mirror, a club and an impact bag'}
 };
 const DRILLS=[
   {id:'lag',s:'A',name:'Lag ladder',max:15,target:11,cat:'putt',how:'Five balls each from 6, 9 and 12 m. Score one for every ball that finishes inside a putter length. Pace only, don\'t read the line.'},
   {id:'circle',s:'A',name:'Circle drill',max:16,target:14,cat:'putt',how:'Eight balls in a circle at 1 m, then eight at 1.5 m. Full routine on every putt. Score the makes.'},
   {id:'gate',s:'A',name:'Start-line gate',max:10,target:9,cat:'putt',how:'Two tees just wider than a ball, 30 cm in front of it, on a straight 2 m putt. Score putts that go through the gate and in.'},
   {id:'mirror',s:'D',name:'Mirror start line',max:10,target:8,cat:'putt',how:'Mirror under the ball, 1.5 m from the hole on the mat. Before each putt check eyes over the line and shoulders square in the mirror. Score putts that start through the mirror gate and drop.'},
+  {id:'checkpt',s:'E',name:'Checkpoint swings',max:20,target:16,cat:'face',how:'Grip check first: 2 to 2.5 knuckles showing on your right (lead) hand. Then 10 slow swings back to waist height and 10 through to waist height, stopping each time to check in the mirror. Back: leading edge matches your spine angle. Through: toe up, lead-glove logo facing the target. Score the stops that are right.'},
+  {id:'impbag',s:'E',name:'Impact bag',max:10,target:8,cat:'face',how:'8-iron into an impact bag or folded pillow in a duffel. Freeze at impact and check three things: hands ahead of the clubhead, lead wrist flat (not cupped), leading edge square to the bag. Score only the reps with all three.'},
+  {id:'leadarm',s:'E',name:'Lead-arm swings',max:10,target:7,cat:'face',how:'Club in your right (lead) hand only, left hand on your chest. Slow half swings. Score the swings where the face reaches waist height through with the toe up, not rolled over and heavy.'},
   {id:'streak',s:'D',name:'1 m streak',max:25,target:15,cat:'putt',how:'One putt-length from the hole on the mat. Full routine every putt. Score your longest run of makes in a row, out of 25.'},
   {id:'matpace',s:'D',name:'Full-mat pace',max:10,target:7,cat:'putt',how:'Ten putts from the far end of the 9 ft mat. Score one when it drops or stops within a putter grip past the hole. Never short.'},
   {id:'threeputt',s:'A',name:'3-putt killer',max:6,target:6,cat:'putt',how:'Three balls from 10 m, then three from 12 m. Hole every one out. Score the balls you get down in two putts or fewer.'},
@@ -3175,8 +3205,8 @@ function repOptions(d){const set=new Set([d.max]);const lo=Math.max(3,Math.round
 
 /* ---------- guided training: plan, one drill per screen, log as you go ---------- */
 const TR_KEY='pe_train_v1';
-const DRILL_MIN={lag:12,circle:10,gate:8,mirror:6,streak:8,matpace:6,threeputt:10,towel:10,landing:10,roughchip:15,ud5:15,bunker:12,wedge:15,face:15,strike:10,driver:12};
-const TR_WHERE={club:{name:'At the club',sub:'Range bay, then putting and chipping greens',s:['C','A','B']},short:{name:'Short game area',sub:'Putting green, chipping green and bunker',s:['A','B']},range:{name:'Range and Trackman',sub:'One bay, no greens',s:['C']},home:{name:'At home',sub:'Putting mat and mirror',s:['D']}};
+const DRILL_MIN={lag:12,circle:10,gate:8,mirror:6,streak:8,matpace:6,checkpt:6,impbag:4,leadarm:4,threeputt:10,towel:10,landing:10,roughchip:15,ud5:15,bunker:12,wedge:15,face:15,strike:10,driver:12};
+const TR_WHERE={club:{name:'At the club',sub:'Range bay, then putting and chipping greens',s:['C','A','B']},short:{name:'Short game area',sub:'Putting green, chipping green and bunker',s:['A','B']},range:{name:'Range and Trackman',sub:'One bay, no greens',s:['C']},home:{name:'At home',sub:'Putting mat, mirror and impact bag',s:['D','E']}};
 let TR=null,trTick=null;
 function trLoad(){const t=store.get(TR_KEY,null);return t&&t.date===todayIso()&&Array.isArray(t.plan)?t:null;}
 function trSaveState(){if(TR)store.set(TR_KEY,TR);else store.del(TR_KEY);}
