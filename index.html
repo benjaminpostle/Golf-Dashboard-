@@ -3160,7 +3160,9 @@ const DRILLS=[
   {id:'wedge',s:'C',name:'Wedge ladder',max:15,target:9,cat:'app',how:'Five balls each to 50, 70 and 90 m using your matrix swings. Score one when the carry is within 5 m.'},
   {id:'face',s:'C',name:'Face check',max:20,target:14,cat:'face',how:'Twenty 8-irons with an alignment stick on the line. Score one when Trackman face reads −3° to +1°. Grip trainer swing between balls.'},
   {id:'strike',s:'C',name:'Strike centre',max:10,target:8,cat:'strike',how:'Foot spray on the face, ten 9-irons. Score one for a centre strike, smash 1.20 or better.'},
-  {id:'driver',s:'C',name:'Fairway finder',max:10,target:6,cat:'ott',how:'Two targets 30 m apart as your fairway. Ten drivers at 80% with full routine. Score the ones that finish inside.'}
+  {id:'driver',s:'C',name:'Fairway finder',max:10,target:6,cat:'ott',how:'Two targets 30 m apart as your fairway. Ten drivers at 80% with full routine. Score the ones that finish inside.'},
+  {id:'wedge80',s:'C',name:'80 m stock wedge',max:10,target:7,cat:'app',how:'52° or 56°, same swing every time: lead arm to 10 o\'clock and a full finish. Speed comes from the swing length, never from slowing down. Score balls that take a divot in front of the ball and land within 5 m of 80 m.'},
+  {id:'tighttee',s:'C',name:'Tight tee',max:10,target:7,cat:'ott',how:'Pick a 25 m wide fairway on the range. 2-iron or 3-wood, aimed at the left edge so your current right miss works back to the middle. Score balls that finish between the lines.'}
 ];
 const HABITS=[
   {id:'grip',name:'Grip trainer',how:'Two minutes, twenty slow half swings. Face matches your spine angle at hip height.'},
@@ -3206,21 +3208,25 @@ function repOptions(d){const set=new Set([d.max]);const lo=Math.max(3,Math.round
 
 /* ---------- guided training: plan, one drill per screen, log as you go ---------- */
 const TR_KEY='pe_train_v1';
-const DRILL_MIN={lag:12,circle:10,gate:8,mirror:6,streak:8,matpace:6,checkpt:6,impbag:4,leadarm:4,threeputt:10,towel:10,landing:10,roughchip:15,ud5:15,bunker:12,wedge:15,face:15,strike:10,driver:12};
-const TR_WHERE={club:{name:'At the club',sub:'Range bay, then putting and chipping greens',s:['C','A','B']},short:{name:'Short game area',sub:'Putting green, chipping green and bunker',s:['A','B']},range:{name:'Range and Trackman',sub:'One bay, no greens',s:['C']},home:{name:'At home',sub:'Putting mat, mirror and impact bag',s:['D','E']}};
+const DRILL_MIN={lag:12,circle:10,gate:8,mirror:6,streak:8,matpace:6,wedge80:12,tighttee:10,checkpt:6,impbag:4,leadarm:4,threeputt:10,towel:10,landing:10,roughchip:15,ud5:15,bunker:12,wedge:15,face:15,strike:10,driver:12};
+const TR_WHERE={club:{name:'At the club',sub:'Range bay first (about 60%), then putting and chipping greens',s:['C','A','B']},short:{name:'Short game area',sub:'Putting green, chipping green and bunker',s:['A','B']},range:{name:'Range and Trackman',sub:'One bay, no greens',s:['C']},home:{name:'At home',sub:'Putting mat, mirror and impact bag',s:['D','E']}};
 let TR=null,trTick=null;
 function trLoad(){const t=store.get(TR_KEY,null);return t&&t.date===todayIso()&&Array.isArray(t.plan)?t:null;}
 function trSaveState(){if(TR)store.set(TR_KEY,TR);else store.del(TR_KEY);}
 function trBuild(where,mins){
-  const ins=practiceInsights(),st=prState(),m=ins.m,loss=k=>{const v=m.cats[k]&&m.cats[k].v;return v==null?0:-v;};
-  const w={putt:loss('putt'),arg:loss('arg'),app:loss('app'),ott:loss('ott'),face:(loss('app')+Math.max(0,loss('ott')))/2+1.5,strike:loss('app')/2};
+  const ins=practiceInsights(),st=prState();
+  // weight by the last 8 rounds, not the season: the plan should follow where shots are going now
+  let m=ins.m;try{const rec=R.filter(r=>r.strokes).slice(-8);if(rec.length>=4)m=sgMeasured(rec);}catch(e){}
+  const loss=k=>{const v=m.cats[k]&&m.cats[k].v;return v==null?0:-v;};
+  // long game gets a lift: missed greens also create the chips, so better irons cut around-the-green losses too
+  const w={putt:loss('putt'),arg:loss('arg'),app:loss('app')+Math.max(0,loss('ott'))/2+1.5,ott:loss('ott')+1,face:(loss('app')+Math.max(0,loss('ott')))/2+2,strike:loss('app')/2+1.5};
   const ss=TR_WHERE[where].s,today=new Date(todayIso()+'T00:00:00');
   const pool=DRILLS.filter(d=>ss.includes(d.s)).map(d=>{const logs=st.log.filter(l=>l.id===d.id),last=logs[logs.length-1],days=last?Math.round((today-new Date(last.date+'T00:00:00'))/864e5):30,
     sc=logs.slice(-3).map(l=>normScore(l,drillCfg(st,d).max)),under=sc.length&&avg(sc)<drillCfg(st,d).target?1:0;
     return{id:d.id,s:d.s,score:(w[d.cat]||0)+(ins.focus.includes(d.id)?2:0)+Math.min(days,14)/7+under};});
   // one best drill per session first, then fill by score until the time runs out
   // at the club the time splits in half: Trackman bay, then the greens
-  const groups=where==='club'?[{s:['C'],m:mins/2},{s:['A','B'],m:mins/2}]:[{s:ss,m:mins}],pick=[];
+  const groups=where==='club'?[{s:['C'],m:mins*0.6},{s:['A','B'],m:mins*0.4}]:[{s:ss,m:mins}],pick=[];
   groups.forEach(g=>{const gp=pool.filter(x=>g.s.includes(x.s)),used=new Set();let t=0;
     g.s.forEach(k=>{const b=gp.filter(x=>x.s===k).sort((a,b)=>b.score-a.score)[0];if(b&&(t+DRILL_MIN[b.id]<=g.m+5||!used.size)){pick.push(b.id);used.add(b.id);t+=DRILL_MIN[b.id];}});
     gp.filter(x=>!used.has(x.id)).sort((a,b)=>b.score-a.score).forEach(x=>{if(t+DRILL_MIN[x.id]<=g.m+3){pick.push(x.id);t+=DRILL_MIN[x.id];}});});
