@@ -833,8 +833,9 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 
       <!-- ================= ROUNDS ================= -->
       <section class="page" id="page-rounds" aria-label="Rounds">
-        <div class="ph"><div><h1>Rounds</h1><p id="rd-sub"></p></div><div class="tools"><div class="seg" id="tee-seg" aria-label="Tees"><button data-tee="all" class="on">All tees</button><button data-tee="blue">Blue</button><button data-tee="white">White</button></div></div></div>
+        <div class="ph"><div><h1>Rounds</h1><p id="rd-sub"></p></div><div class="tools"><div class="seg" id="kind-seg" aria-label="Round type"><button data-kind="comp" class="on">Comp</button><button data-kind="social">Social</button></div><div class="seg" id="tee-seg" aria-label="Tees"><button data-tee="all" class="on">All tees</button><button data-tee="blue">Blue</button><button data-tee="white">White</button></div></div></div>
         <div class="kpis" id="rd-kpis"></div>
+        <div id="soc-view" style="display:none"></div>
         <div class="sec"><h2>Trends</h2><span class="sub" id="trend-sub"></span></div>
         <div class="grid">
           <div class="panel s12" id="ch-score"></div>
@@ -2740,7 +2741,8 @@ let RD_ALL=false,SCORE_MODE='gross';
 
 function prepRound(r){
   if(!r.strokes){r.out=r.inn=r.gross=null;r.blow=0;return r;}
-  r.out=r.strokes.slice(0,9).reduce((a,b)=>a+(b||0),0);r.inn=r.strokes.slice(9).reduce((a,b)=>a+(b||0),0);r.gross=r.out+r.inn;
+  const half=a=>a.some(v=>v!=null)?a.reduce((x,y)=>x+(y||0),0):null;
+  r.out=half(r.strokes.slice(0,9));r.inn=half(r.strokes.slice(9));r.gross=(r.out??0)+(r.inn??0);
   r.blow=r.strokes.reduce((a,s,i)=>a+Math.max(0,(s||0)-parOf(r,i)-1),0);return r;
 }
 function syncDeviceRounds(){
@@ -2900,13 +2902,54 @@ function socialsCard(){
   el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRound(b.dataset.open));
 }
 
+let ROUNDS_VIEW=(()=>{try{return localStorage.getItem('pe_rounds_view')||'comp';}catch(e){return 'comp';}})();
+/* Social view: its own 9-hole summary, built only from social rounds. Comp cards and stats never see them. */
+function socialView(){
+  const el=$id('soc-view'),rs=SOCIAL_R.slice().sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
+  const played=r=>r.strokes.map((v,i)=>v!=null?i:null).filter(i=>i!=null);
+  const rows=rs.map(r=>{const ix=played(r),g=ix.reduce((a,i)=>a+r.strokes[i],0),par=ix.reduce((a,i)=>a+parOf(r,i),0),hasP=Array.isArray(r.ph)&&ix.some(i=>r.ph[i]!=null);
+    const rel=ix.map(i=>r.strokes[i]-parOf(r,i));
+    return{r,ix,g,par,tp:g-par,n:ix.length,nine:ix.length<=9?(ix[0]>=9?'Back 9':'Front 9'):'18 holes',putts:hasP?ix.reduce((a,i)=>a+(r.ph[i]||0),0):null,one:hasP?ix.filter(i=>r.ph[i]===1).length:null,
+      bird:rel.filter(x=>x<=-1).length,pars:rel.filter(x=>x===0).length,bog:rel.filter(x=>x===1).length,dbl:rel.filter(x=>x>=2).length};});
+  $id('rd-sub').textContent=`${rows.length} social round${rows.length===1?'':'s'} logged. Kept out of your comp stats and handicap. Tap any round for the card.`;
+  if(!rows.length){$id('rd-kpis').innerHTML='';el.innerHTML='<div class="panel"><p class="note">No social rounds yet. Pick Social when you add a round.</p></div>';return;}
+  const per9=x=>x.n?x*9:0,l5=rows.slice(-5),av=(a,f)=>{const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null;};
+  const tp9=r=>r.tp*9/r.n,best=rows.reduce((m,x)=>!m||tp9(x)<tp9(m)?x:m,null),fmt=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1);
+  const k=[['Average to par per 9, last 5',fmt(av(l5,tp9)),`${l5.length} round${l5.length===1?'':'s'}`],['Best nine',`${best.g} (${best.tp>0?'+':''}${best.tp})`,`${best.r.label} · ${best.nine}`],
+    ['Putts per 9, last 5',av(l5,x=>x.putts==null?null:x.putts*9/x.n)==null?'—':av(l5,x=>x.putts==null?null:x.putts*9/x.n).toFixed(1),'15.5 or fewer is good'],['One-putts per 9',av(l5,x=>x.one==null?null:x.one*9/x.n)==null?'—':av(l5,x=>x.one==null?null:x.one*9/x.n).toFixed(1),''],
+    ['Doubles per 9, last 5',av(l5,x=>x.dbl*9/x.n).toFixed(1),'']];
+  $id('rd-kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+  const tot=rows.reduce((a,x)=>({b:a.b+x.bird,p:a.p+x.pars,o:a.o+x.bog,d:a.d+x.dbl,n:a.n+x.n}),{b:0,p:0,o:0,d:0,n:0}),pc=v=>Math.round(v/tot.n*100);
+  const fr=rows.filter(x=>x.nine==='Front 9'),bk=rows.filter(x=>x.nine==='Back 9');
+  el.innerHTML=`<div class="sec"><h2>Trends</h2><span class="sub">social rounds only</span></div><div class="grid">
+    <div class="panel s12"><div class="ch"><h3>Score to par</h3><span class="sub">per nine, line is the 5-round average</span></div><div class="chart" id="soc-ch"></div></div>
+    <div class="panel s6"><div class="ch"><h3>Scoring mix</h3><span class="sub">${tot.n} holes</span></div>
+      <div class="mixbar" style="display:flex;height:28px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 10px">${[['Birdie+',tot.b,'var(--s1)'],['Par',tot.p,'var(--fill-2)'],['Bogey',tot.o,'#7a6a3a'],['Double+',tot.d,'#b4473f']].filter(x=>x[1]).map(x=>`<div title="${x[0]}" style="flex:${x[1]};background:${x[2]};display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff">${pc(x[1])}%</div>`).join('')}</div>
+      <p class="note">Birdies ${tot.b} · pars ${tot.p} · bogeys ${tot.o} · doubles or worse ${tot.d}</p></div>
+    <div class="panel s6"><div class="ch"><h3>Front vs back</h3><span class="sub">average to par</span></div>
+      <div class="minis"><div><div class="k">Front 9</div><div class="v">${fr.length?fmt(av(fr,x=>x.tp)):'—'}</div><div class="d">${fr.length} round${fr.length===1?'':'s'}</div></div><div><div class="k">Back 9</div><div class="v">${bk.length?fmt(av(bk,x=>x.tp)):'—'}</div><div class="d">${bk.length} round${bk.length===1?'':'s'}</div></div></div></div>
+  </div>
+  <div class="sec"><h2>Social rounds</h2></div><div class="panel" id="soc-list">${rows.slice().reverse().map(x=>`<button class="soc" data-open="${esc(x.r.key)}" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer">
+      <div class="soc-h"><b>Pacific · ${x.nine}</b><span class="soc-d">${esc(x.r.label)}</span>${x.r.tee?`<span class="chip">${esc(teeName(x.r.tee))}</span>`:''}</div>
+      <div class="soc-n"><span><b>${x.g}</b> (${x.tp>0?'+':''}${x.tp})</span>${x.putts!=null?`<span>${x.putts} putts${x.one?`, ${x.one} one-putts`:''}</span>`:''}</div>
+      <div class="soc-c">${x.ix.map(i=>`<i>${x.r.strokes[i]}</i>`).join('')}</div>${x.r.note?`<p class="note">${esc(x.r.note)}</p>`:''}</button>`).join('')}</div>`;
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRound(b.dataset.open));
+  const ma=rows.map((_,i)=>{const w=rows.slice(Math.max(0,i-4),i+1);return Math.round(av(w,x=>x.tp)*10)/10;});
+  lineChart($id('soc-ch'),{labels:rows.map(x=>x.r.label),series:[{name:'To par',values:rows.map(x=>x.tp),color:'var(--ink3)',width:1.4,dots:true},{name:'5-round avg',values:ma,color:'var(--accent)',width:2.4}],ref:[{v:0,label:'par',color:'var(--good)'}],h:200,ticks:4,fmt:v=>(v>0?'+':'')+Math.round(v),aria:'Social round score to par'});
+}
 function renderRounds(){
   const run=(n,fn)=>{try{fn();}catch(e){console.error(n,e);}};
+  const soc=ROUNDS_VIEW==='social';
+  document.querySelectorAll('#kind-seg button').forEach(b=>b.classList.toggle('on',b.dataset.kind===ROUNDS_VIEW));
+  const pg=$id('page-rounds');[...pg.children].forEach(c=>{if(c.classList.contains('ph')||c.id==='rd-kpis')return;if(c.id==='soc-view'){c.style.display=soc?'':'none';return;}c.style.display=soc?'none':'';});
+  $id('tee-seg').style.display=soc?'none':'';
+  if(soc){run('social',socialView);return;}
   document.querySelectorAll('#tee-seg button').forEach(b=>b.classList.toggle('on',b.dataset.tee===activeTee));
   run('kpis',roundsKpis);run('list',roundsList);run('score',chScore);run('mix',chMix);run('dbl',chDoubles);run('fwgir',chFwGir);run('holes',chHoles);run('birdies',birdieCard);run('socials',socialsCard);run('nines',ninesCard);run('data',myData);
   $id('trend-sub').textContent=activeTee==='all'?'all tees':activeTee+' tees';
 }
 document.querySelectorAll('#tee-seg button').forEach(b=>b.onclick=()=>{activeTee=b.dataset.tee;renderRounds();});
+document.querySelectorAll('#kind-seg button').forEach(b=>b.onclick=()=>{ROUNDS_VIEW=b.dataset.kind;try{localStorage.setItem('pe_rounds_view',ROUNDS_VIEW);}catch(e){}renderRounds();});
 
 /* ---------- round drawer ---------- */
 function closeDrawer(){$id('rd-drawer').classList.remove('on');$id('rd-drawer').setAttribute('aria-hidden','true');document.body.classList.remove('lock');}
