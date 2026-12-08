@@ -365,6 +365,7 @@ select.inp{padding-right:28px;}
 .tm-map th{font-size:11px;font-weight:600;color:var(--ink3);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 .tm-map td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .tm-map select{min-height:34px}
+.grid>.panel:empty{display:none}
 /* ---------- drawer ---------- */
 .drawer{position:fixed;inset:0;z-index:150;display:none;}
 .drawer.on{display:block;}
@@ -833,7 +834,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 
       <!-- ================= ROUNDS ================= -->
       <section class="page" id="page-rounds" aria-label="Rounds">
-        <div class="ph"><div><h1>Rounds</h1><p id="rd-sub"></p></div><div class="tools"><div class="seg" id="kind-seg" aria-label="Round type"><button data-kind="comp" class="on">Comp</button><button data-kind="social">Social</button></div><div class="seg" id="tee-seg" aria-label="Tees"><button data-tee="all" class="on">All tees</button><button data-tee="blue">Blue</button><button data-tee="white">White</button></div></div></div>
+        <div class="ph"><div><h1>Rounds</h1><p id="rd-sub"></p></div><div class="tools"><div class="seg" id="kind-seg" aria-label="Round type"><button data-kind="comp" class="on">Comp</button><button data-kind="social">Social</button><button data-kind="away">Away</button></div><div class="seg" id="tee-seg" aria-label="Tees"><button data-tee="all" class="on">All tees</button><button data-tee="blue">Blue</button><button data-tee="white">White</button></div></div></div>
         <div class="kpis" id="rd-kpis"></div>
         <div id="soc-view" style="display:none"></div>
         <div class="sec"><h2>Trends</h2><span class="sub" id="trend-sub"></span></div>
@@ -964,7 +965,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
       </div>
 
       <div class="rs-sec">
-        <div class="rs-lbl">Course layout <span><button class="rs-reset" id="lay-new-btn">+ new</button> <button class="rs-reset" id="lay-edit-btn">✎ edit</button></span></div>
+        <div class="rs-lbl">Course layout <span><button class="rs-reset" id="lay-away-btn">+ away course</button> <button class="rs-reset" id="lay-new-btn">+ new</button> <button class="rs-reset" id="lay-edit-btn">✎ edit</button></span></div>
         <select class="minisel" id="lay-sel" style="width:100%;padding:9px 10px;font-size:13px"></select>
         <div class="rs-calc" id="lay-sum" style="text-align:left;margin-top:7px"></div>
         <div class="lay-order" id="lay-order"></div>
@@ -1290,7 +1291,8 @@ const R=[
 /* rounds saved on this device (Add round → Save round) */
 const ROUNDS_KEY='pe_rounds_v1';
 const SOCIAL_R=[]; // social rounds logged in the app: kept out of R, so no stats and no handicap
-try{const saved=JSON.parse(localStorage.getItem(ROUNDS_KEY)||'[]');if(Array.isArray(saved))saved.forEach(r=>{if(r&&r.key&&r.kind==='social'){r._device=true;SOCIAL_R.push(r);}else if(r&&r.key&&!R.some(x=>x.key===r.key)){r._device=true;R.push(r);}});}catch(e){}
+const AWAY_R=[]; // rounds at other courses (comp or social): kept separate as well
+try{const saved=JSON.parse(localStorage.getItem(ROUNDS_KEY)||'[]');if(Array.isArray(saved))saved.forEach(r=>{if(r&&r.key&&r.away){r._device=true;AWAY_R.push(r);}else if(r&&r.key&&r.kind==='social'){r._device=true;SOCIAL_R.push(r);}else if(r&&r.key&&!R.some(x=>x.key===r.key)){r._device=true;R.push(r);}});}catch(e){}
 const TEECLUB={
  'r20_06aug':[['Hybrid','fairway'],['Driver','fairway'],['8 Iron','miss'],['Hybrid','fairway'],['3 Wood','fairway'],['Hybrid','miss'],['6 Iron','miss'],['Driver','fairway'],['Driver','miss'],['3 Wood','miss'],['Driver','miss'],['3 Wood','fairway'],['48°','GIR'],['Driver','miss'],['3 Wood','fairway'],['4 Iron','fairway'],['6 Iron','miss'],['Driver','fairway']],
  'r19_19jul':[['2 Iron','fairway'],['Driver','fairway'],['8 Iron','miss'],['3 Wood','fairway'],['3 Wood','miss'],['2 Iron','GIR'],['7 Iron','miss'],['Driver','fairway'],['Driver','GIR'],['2 Iron','fairway'],['Driver','fairway'],['Driver','GIR'],['9 Iron','GIR'],['Driver','miss'],['2 Iron','GIR'],['2 Iron','GIR'],['7 Iron','miss'],['Driver','fairway']],
@@ -1483,7 +1485,7 @@ const TEE_RATING={blue:{cr:73,sl:129},white:{cr:71,sl:128}};
 const SI_STD=[5,17,15,7,1,11,9,3,13,4,12,14,18,2,10,16,6,8];
 function puList(r){if(Array.isArray(r.pu))return r.pu.map(x=>String(x).toUpperCase());const m=String(r.note||'').match(/pick-?ups?\b[^.]*?((?:H\d+[AB]?[\s,]*)+)/i);return m?(m[1].match(/H\d+[AB]?/gi)||[]).map(x=>x.slice(1).toUpperCase()):[];}
 function idxAt(r){const d=rDate(r);let v=HCP_HISTORY[0].hcp;HCP_HISTORY.forEach(h=>{if(h.after){const hd=rDate({label:h.after});if(d&&hd&&hd<d)v=h.hcp;}});return v;}
-function siOf(r,i){const h=holeOf(r,i),n=+h;if(String(n)===h&&parOf(r,i)===PAR[n-1])return SI_STD[n-1];return null;}
+function siOf(r,i){if(r.away){const L=Array.isArray(r.layout)&&r.layout[i];return L&&L.si?L.si:null;}const h=holeOf(r,i),n=+h;if(String(n)===h&&parOf(r,i)===PAR[n-1])return SI_STD[n-1];return null;}
 function shotsOn(dh,si){if(si==null)si=9;const base=Math.floor(dh/18),rem=dh-base*18;return base+(si<=rem?1:0);}
 function agsOf(r,t){
   if(r.ags!=null)return r.ags;
@@ -1834,16 +1836,18 @@ async function askClaude(messages,opts){
     const c=loadCustom(),list=[{id:'std',name:'Standard',out:[],temps:[],rating:null,builtin:true}];
     Object.entries(BUILTIN_DEF).forEach(([id,d])=>list.push(Object.assign({id,builtin:true},d,c[id]||{})));
     Object.entries(c).forEach(([id,d])=>{if(!BUILTIN_DEF[id])list.push(Object.assign({id},d));});
-    return list.map(x=>Object.assign(x,{holes:x.id==='std'?STD_LAYOUT:buildLayout(new Set(x.out),x.temps)}));
+    return list.map(x=>Object.assign(x,{holes:x.id==='std'?STD_LAYOUT:x.away?x.holesAway.map(h=>({h:h.h,p:h.p,...(h.si?{si:h.si}:{})})):buildLayout(new Set(x.out),x.temps)}));
   }
-  let LAYID='std',LAY=STD_LAYOUT,LRATE=null,LNAME='Standard';
-  try{const last=localStorage.getItem(LLAST);if(last){const L=allLayouts().find(x=>x.id===last);if(L){LAYID=L.id;LAY=L.holes;LRATE=L.rating;LNAME=L.name;}}}catch(e){}
+  let LAYID='std',LAY=STD_LAYOUT,LRATE=null,LNAME='Standard',LAWAY=null;
+  try{const last=localStorage.getItem(LLAST);if(last){const L=allLayouts().find(x=>x.id===last);if(L){LAYID=L.id;LAY=L.holes;LRATE=L.rating;LNAME=L.name;LAWAY=L.away?L.name:null;}}}catch(e){}
   const LP=i=>LAY[i].p, LH=i=>LAY[i].h, LPAR=()=>LAY.reduce((a,x)=>a+x.p,0);
   window.arLayoutInfo=()=>({id:LAYID,name:LNAME,par:LPAR(),rating:LRATE,temp:LAYID!=='std'});
-  function setLayout(id){const L=allLayouts().find(x=>x.id===id)||allLayouts()[0];LAYID=L.id;LAY=L.holes;LRATE=L.rating||null;LNAME=L.name;try{localStorage.setItem(LLAST,LAYID);}catch(e){}paintLayout();if(started&&mode==='holes')render();save();if(window.rsLayoutChanged)window.rsLayoutChanged();}
+  function setLayout(id){const L=allLayouts().find(x=>x.id===id)||allLayouts()[0];LAYID=L.id;LAY=L.holes;LRATE=L.rating||null;LNAME=L.name;LAWAY=L.away?L.name:null;try{localStorage.setItem(LLAST,LAYID);}catch(e){}paintLayout();if(started&&mode==='holes')render();save();if(window.rsLayoutChanged)window.rsLayoutChanged();}
   function paintLayout(){
     const sel=$('lay-sel');if(!sel)return;
-    sel.innerHTML=allLayouts().map(x=>`<option value="${x.id}"${x.id===LAYID?' selected':''}>${x.name}</option>`).join('');
+    const AL=allLayouts(),opt=x=>`<option value="${x.id}"${x.id===LAYID?' selected':''}>${esc(x.name)}</option>`;
+    sel.innerHTML=`<optgroup label="Pacific">${AL.filter(x=>!x.away).map(opt).join('')}</optgroup>`+(AL.some(x=>x.away)?`<optgroup label="Away courses">${AL.filter(x=>x.away).map(opt).join('')}</optgroup>`:'');
+    if(LAWAY){$('lay-sum').innerHTML=`<b>Away course</b> · 18 holes · par ${LPAR()}${LRATE&&LRATE.cr?` · CR ${LRATE.cr} / slope ${LRATE.sl}`:''}<br><span class="muted">Kept separate from your Pacific stats and handicap, like socials.</span>`;$('lay-order').innerHTML=LAY.map(x=>`<span class="lay-h">${x.h}<i>${x.p}</i></span>`).join('');return;}
     const out=[...Array(18).keys()].map(i=>i+1).filter(n=>!LAY.some(x=>x.h===String(n)&&x.p===PAR[n-1]));
     const temps=LAY.filter(x=>!/^\d+$/.test(x.h)||+x.h<1||+x.h>18);
     $('lay-sum').innerHTML=LAYID==='std'?'18 holes · par 72 · CR 73 / slope 129 (blue)':
@@ -1883,8 +1887,35 @@ async function askClaude(messages,opts){
       saveCustom(c);const id=ED.id;ED=null;$('lay-editor').style.display='none';setLayout(id);};
   }
   $('lay-sel').onchange=e=>setLayout(e.target.value);
-  $('lay-edit-btn').onclick=()=>{if($('lay-editor').style.display==='block'){$('lay-editor').style.display='none';ED=null;}else openEditor();};
+  $('lay-edit-btn').onclick=()=>{if($('lay-editor').style.display==='block'){$('lay-editor').style.display='none';ED=null;AED=null;}else if(LAWAY)openAway(LAYID);else openEditor();};
   $('lay-new-btn').onclick=()=>openEditor('std');
+  // away course editor: name, par and stroke index per hole, rating
+  let AED=null;
+  function openAway(id){const c=loadCustom(),d=id&&c[id];
+    AED=d?{id,name:d.name,holes:d.holesAway.map(h=>({...h})),cr:d.rating?d.rating.cr:'',sl:d.rating?d.rating.sl:''}:{id:'away-'+Date.now(),name:'',holes:[...Array(18).keys()].map(i=>({h:String(i+1),p:4,si:null})),cr:'',sl:''};
+    $('lay-editor').style.display='block';paintAway();}
+  function paintAway(){
+    const par=AED.holes.reduce((a,h)=>a+h.p,0),ok=!!AED.name.trim();
+    $('lay-ed').innerHTML=`<label class="lay-f">Course name<input id="aw-name" value="${esc(AED.name)}" placeholder="e.g. Brookwater"></label>
+      <div class="ar-mini" style="margin:10px 0 6px">Par for each hole · tap to change</div>
+      <div class="lay-grid">${AED.holes.map((h,i)=>`<button class="lay-out" data-awp="${i}">${i+1}<i>p${h.p}</i></button>`).join('')}</div>
+      <div class="ar-mini" style="margin:12px 0 6px">Stroke index (optional, for points) · from the scorecard</div>
+      <div class="lay-grid">${AED.holes.map((h,i)=>`<input data-awsi="${i}" inputmode="numeric" placeholder="${i+1}" value="${h.si??''}" aria-label="Stroke index hole ${i+1}" style="width:100%;min-height:36px;text-align:center;border-radius:8px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:inherit">`).join('')}</div>
+      <div class="ar-mini" style="margin:12px 0 6px">Course rating and slope for your tee (optional)</div>
+      <div class="lay-trow"><input id="aw-cr" inputmode="decimal" placeholder="CR e.g. 71.0" value="${AED.cr??''}"><input id="aw-sl" inputmode="numeric" placeholder="Slope e.g. 127" value="${AED.sl??''}"></div>
+      <div class="lay-tot">18 holes · par ${par}</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="askbtn" id="aw-save" ${ok?'':'disabled'} style="flex:1">Save course</button><button class="ar-chip" id="aw-cancel">Cancel</button>${loadCustom()[AED.id]?'<button class="ar-chip" id="aw-del" style="color:var(--red)">Delete</button>':''}</div>`;
+    document.querySelectorAll('[data-awp]').forEach(b=>b.onclick=()=>{const h=AED.holes[+b.dataset.awp];h.p=h.p===5?3:h.p+1;paintAway();});
+    document.querySelectorAll('[data-awsi]').forEach(el=>el.oninput=()=>{const v=parseInt(el.value);AED.holes[+el.dataset.awsi].si=v>=1&&v<=18?v:null;});
+    $('aw-name').oninput=e=>{AED.name=e.target.value;$('aw-save').disabled=!AED.name.trim();};
+    $('aw-cr').oninput=e=>{AED.cr=e.target.value;};$('aw-sl').oninput=e=>{AED.sl=e.target.value;};
+    $('aw-cancel').onclick=()=>{AED=null;$('lay-editor').style.display='none';};
+    if($('aw-del'))$('aw-del').onclick=()=>uiConfirm('Delete this course?','Delete',true).then(ok=>{if(!ok)return;const c=loadCustom();delete c[AED.id];saveCustom(c);AED=null;$('lay-editor').style.display='none';setLayout('std');});
+    $('aw-save').onclick=()=>{const c=loadCustom(),cr=parseFloat(AED.cr),sl=parseInt(AED.sl);
+      c[AED.id]={name:AED.name.trim(),away:true,holesAway:AED.holes.map(h=>({h:h.h,p:h.p,...(h.si?{si:h.si}:{})})),rating:(cr&&sl)?{cr,sl}:null};
+      saveCustom(c);if(window.syncNow)try{syncNow();}catch(e){}const id=AED.id;AED=null;$('lay-editor').style.display='none';setLayout(id);};
+  }
+  $('lay-away-btn').onclick=()=>{if(AED){AED=null;$('lay-editor').style.display='none';}else openAway();};
 
   let NEEDI=0;
   let H=Array.from({length:18},blank), cur=0, mode='holes', started=false, ptsEdited=false, step='basics', START=0, KIND='comp', NH=18;
@@ -1933,7 +1964,7 @@ async function askClaude(messages,opts){
       $('ar-start-holes').innerHTML=live?`<span>Save details</span><span class="rs-go-sub">back to ${mode==='totals'?'totals':'hole '+(cur+1)} ▸</span>`:`<span>Start round</span><span class="rs-go-sub">hole by hole ▸</span>`;
       $('ar-skip-holes').style.display=live?'none':'block';
       $('rs-discard').style.display=live?'block':'none';
-      document.querySelector('#ar-step-basics .rs-kicker').textContent=live?'Round in progress · edit details':'Pacific Golf Club · new card';
+      document.querySelector('#ar-step-basics .rs-kicker').textContent=live?'Round in progress · edit details':(LAWAY?LAWAY+' · new card':'Pacific Golf Club · new card');
       paintLayout();paintStart();paintKind();if(window.rsRefresh)window.rsRefresh();
     } else detailsChip();
   }
@@ -1968,7 +1999,7 @@ async function askClaude(messages,opts){
     const h=H[cur], par=LP(cur);
     if(!$('ar-strip').children.length||$('ar-strip').children[0].title!==`Hole ${LH(0)}`)paintStrip();
     $('ar-hole-n').textContent=LH(cur);
-    { const bg=$('ar-holebg'),art=typeof holeArtBg==='function'?holeArtBg(String(LH(cur))):'';bg.innerHTML=art;$('ar-step-holes').classList.toggle('hasart',!!art); }
+    { const bg=$('ar-holebg'),art=!LAWAY&&typeof holeArtBg==='function'?holeArtBg(String(LH(cur))):'';bg.innerHTML=art;$('ar-step-holes').classList.toggle('hasart',!!art); }
     const done=H.filter((_,i)=>played(i)).length;
     $('ar-ring').style.setProperty('--pct',(done/ORD().length*100)+'%');
     $('ar-holemeta').textContent=`PAR ${par} · ${LAYID==='std'?`HOLE ${cur+1} OF 18`:`CARD ${cur+1} OF 18 · TEMP LAYOUT`} · ${done} PLAYED`;
@@ -1990,9 +2021,9 @@ async function askClaude(messages,opts){
     $('ar-t-total').textContent=Math.round(tot);
     { // last few holes: points needed for 36, against what you usually make on those holes
       const el=$('ar-need'),dh=Math.round(hc()),left=[...Array(18).keys()].filter(i=>!played(i)),done=18-left.length;
-      const shots=i=>{const h=String(LH(i)),n=+h,si=(String(n)===h&&LP(i)===PAR[n-1])?SI_STD[n-1]:9;return shotsOn(dh,si);};
+      const shots=i=>{const h=String(LH(i)),n=+h,si=LAWAY?(LAY[i].si||9):(String(n)===h&&LP(i)===PAR[n-1])?SI_STD[n-1]:9;return shotsOn(dh,si);};
       const ptsOf=(over,i)=>Math.max(0,2+shots(i)-over);
-      if(!left.length||left.length>6||!done){el.style.display='none';}
+      if(LAWAY||!left.length||left.length>6||!done){el.style.display='none';}
       else{
         const have=[...Array(18).keys()].filter(played).reduce((a,i)=>a+(H[i].pickup?0:ptsOf(H[i].s-LP(i),i)),0),need=36-have;
         const hist=i=>{const lab=String(LH(i)),p=LP(i),xs=[];R.forEach(r=>{if(!Array.isArray(r.strokes))return;for(let k=0;k<18;k++){if(String(holeOf(r,k))===lab&&parOf(r,k)===p&&r.strokes[k]!=null){xs.push(ptsOf(r.strokes[k]-p,i));break;}}});return xs.length?{v:xs.reduce((a,b)=>a+b,0)/xs.length,n:xs.length}:{v:2,n:0};};
@@ -2005,7 +2036,7 @@ async function askClaude(messages,opts){
     }
     document.querySelectorAll('[data-putts]').forEach(b=>{const v=b.dataset.putts;b.classList.toggle('on',v==='chip'?h.chip:(!h.chip&&h.p!=null&&(v==='4'?h.p>=4:h.p===+v)));});
     const g=girAt(cur);$('ar-gir-auto').textContent=g==null?'–':(g?'✓ hit':'✗ missed');
-    const plan=TEE_PLAN[String(LH(cur))];paintClubs(par,h);
+    const plan=LAWAY?null:TEE_PLAN[String(LH(cur))];paintClubs(par,h);
     document.querySelectorAll('[data-club]').forEach(b=>{b.classList.toggle('sel',b.dataset.club===h.club);b.classList.toggle('plan',b.dataset.club===plan&&h.club!==plan);});
     $('ar-fw-sec').style.display=par>=4?'block':'none';
     $('ar-tee-lbl').textContent=par>=4?(EMODE==='quick'?'Fairway':'Tee shot'):'Tee shot';
@@ -2214,6 +2245,7 @@ async function askClaude(messages,opts){
       if(LAYID!=='std'){parts.push(`layout:${J(LAY)}`);const rt=LRATE?((LRATE.tees&&LRATE.tees[tee])||(tee==='blue'&&LRATE.cr?{cr:LRATE.cr,sl:LRATE.sl}:null)):null;if(rt)parts.push(`rating:${J({cr:rt.cr,sl:rt.sl})}`);}
       if(START)parts.push(`start:10`);
       if(KIND==='social')parts.push(`kind:'social'`,`holes:${ORD().length}`);
+      if(LAWAY)parts.push(`away:true`,`course:${J(LAWAY)}`);
       if(c.pickups.length)parts.push(`pu:${J(c.pickups)}`);
       const autoNote=c.pickups.length?`Pickups H${c.pickups.join(',H')} (net-double). `:'';
       if(autoNote||note)parts.push(`note:${J((autoNote+note).trim())}`);
@@ -2747,9 +2779,9 @@ function prepRound(r){
 }
 function syncDeviceRounds(){
   for(let i=R.length-1;i>=0;i--)if(R[i]._device)R.splice(i,1);
-  SOCIAL_R.length=0;
+  SOCIAL_R.length=0;AWAY_R.length=0;
   const saved=store.get(ROUNDS_KEY,[]);
-  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key)return;if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
+  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key)return;if(r.away){r._device=true;AWAY_R.push(prepRound(r));return;}if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
   R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
 }
 const teeName=t=>t?t[0].toUpperCase()+t.slice(1):'';
@@ -2905,23 +2937,24 @@ function socialsCard(){
 let ROUNDS_VIEW=(()=>{try{return localStorage.getItem('pe_rounds_view')||'comp';}catch(e){return 'comp';}})();
 /* Social view: its own 9-hole summary, built only from social rounds. Comp cards and stats never see them. */
 function socialView(){
-  const el=$id('soc-view'),rs=SOCIAL_R.slice().sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
+  const AW=ROUNDS_VIEW==='away',el=$id('soc-view'),rs=(AW?AWAY_R:SOCIAL_R).slice().sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
   const played=r=>r.strokes.map((v,i)=>v!=null?i:null).filter(i=>i!=null);
   const rows=rs.map(r=>{const ix=played(r),g=ix.reduce((a,i)=>a+r.strokes[i],0),par=ix.reduce((a,i)=>a+parOf(r,i),0),hasP=Array.isArray(r.ph)&&ix.some(i=>r.ph[i]!=null);
     const rel=ix.map(i=>r.strokes[i]-parOf(r,i));
-    return{r,ix,g,par,tp:g-par,n:ix.length,nine:ix.length<=9?(ix[0]>=9?'Back 9':'Front 9'):'18 holes',putts:hasP?ix.reduce((a,i)=>a+(r.ph[i]||0),0):null,one:hasP?ix.filter(i=>r.ph[i]===1).length:null,
+    return{r,ix,g,par,tp:g-par,n:ix.length,nine:ix.length<=9?(ix[0]>=9?'Back 9':'Front 9'):'18 holes',course:r.course||'Pacific',putts:hasP?ix.reduce((a,i)=>a+(r.ph[i]||0),0):null,one:hasP?ix.filter(i=>r.ph[i]===1).length:null,
       bird:rel.filter(x=>x<=-1).length,pars:rel.filter(x=>x===0).length,bog:rel.filter(x=>x===1).length,dbl:rel.filter(x=>x>=2).length};});
-  $id('rd-sub').textContent=`${rows.length} social round${rows.length===1?'':'s'} logged. Kept out of your comp stats and handicap. Tap any round for the card.`;
-  if(!rows.length){$id('rd-kpis').innerHTML='';el.innerHTML='<div class="panel"><p class="note">No social rounds yet. Pick Social when you add a round.</p></div>';return;}
+  const what=AW?'away':'social';
+  $id('rd-sub').textContent=`${rows.length} ${what} round${rows.length===1?'':'s'} logged. Kept out of your Pacific comp stats and handicap. Tap any round for the card.`;
+  if(!rows.length){$id('rd-kpis').innerHTML='';el.innerHTML=`<div class="panel"><p class="note">${AW?'No away rounds yet. When you add a round, tap “+ away course” under Course layout to set up the course, then log it as normal.':'No social rounds yet. Pick Social when you add a round.'}</p></div>`;return;}
   const per9=x=>x.n?x*9:0,l5=rows.slice(-5),av=(a,f)=>{const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null;};
   const tp9=r=>r.tp*9/r.n,best=rows.reduce((m,x)=>!m||tp9(x)<tp9(m)?x:m,null),fmt=v=>v==null?'—':(v>0?'+':'')+v.toFixed(1);
-  const k=[['Average to par per 9, last 5',fmt(av(l5,tp9)),`${l5.length} round${l5.length===1?'':'s'}`],['Best nine',`${best.g} (${best.tp>0?'+':''}${best.tp})`,`${best.r.label} · ${best.nine}`],
+  const k=[['Average to par per 9, last 5',fmt(av(l5,tp9)),`${l5.length} round${l5.length===1?'':'s'}`],[AW?'Best round':'Best nine',`${best.g} (${best.tp>0?'+':''}${best.tp})`,`${best.r.label} · ${best.nine}`],
     ['Putts per 9, last 5',av(l5,x=>x.putts==null?null:x.putts*9/x.n)==null?'—':av(l5,x=>x.putts==null?null:x.putts*9/x.n).toFixed(1),'15.5 or fewer is good'],['One-putts per 9',av(l5,x=>x.one==null?null:x.one*9/x.n)==null?'—':av(l5,x=>x.one==null?null:x.one*9/x.n).toFixed(1),''],
     ['Doubles per 9, last 5',av(l5,x=>x.dbl*9/x.n).toFixed(1),'']];
   $id('rd-kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
   const tot=rows.reduce((a,x)=>({b:a.b+x.bird,p:a.p+x.pars,o:a.o+x.bog,d:a.d+x.dbl,n:a.n+x.n}),{b:0,p:0,o:0,d:0,n:0}),pc=v=>Math.round(v/tot.n*100);
-  const fr=rows.filter(x=>x.nine==='Front 9'),bk=rows.filter(x=>x.nine==='Back 9');
-  el.innerHTML=`<div class="sec"><h2>Trends</h2><span class="sub">social rounds only</span></div><div class="grid">
+  const half=(x,lo)=>{const ix=x.ix.filter(i=>lo?i<9:i>=9);return ix.length?{tp:ix.reduce((a,i)=>a+x.r.strokes[i]-parOf(x.r,i),0)}:null;},fr=rows.map(x=>half(x,1)).filter(Boolean),bk=rows.map(x=>half(x,0)).filter(Boolean);
+  el.innerHTML=`<div class="sec"><h2>Trends</h2><span class="sub">${what} rounds only</span></div><div class="grid">
     <div class="panel s12"><div class="ch"><h3>Score to par</h3><span class="sub">per nine, line is the 5-round average</span></div><div class="chart" id="soc-ch"></div></div>
     <div class="panel s6"><div class="ch"><h3>Scoring mix</h3><span class="sub">${tot.n} holes</span></div>
       <div class="mixbar" style="display:flex;height:28px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 10px">${[['Birdie+',tot.b,'var(--s1)'],['Par',tot.p,'var(--fill-2)'],['Bogey',tot.o,'#7a6a3a'],['Double+',tot.d,'#b4473f']].filter(x=>x[1]).map(x=>`<div title="${x[0]}" style="flex:${x[1]};background:${x[2]};display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff">${pc(x[1])}%</div>`).join('')}</div>
@@ -2929,17 +2962,17 @@ function socialView(){
     <div class="panel s6"><div class="ch"><h3>Front vs back</h3><span class="sub">average to par</span></div>
       <div class="minis"><div><div class="k">Front 9</div><div class="v">${fr.length?fmt(av(fr,x=>x.tp)):'—'}</div><div class="d">${fr.length} round${fr.length===1?'':'s'}</div></div><div><div class="k">Back 9</div><div class="v">${bk.length?fmt(av(bk,x=>x.tp)):'—'}</div><div class="d">${bk.length} round${bk.length===1?'':'s'}</div></div></div></div>
   </div>
-  <div class="sec"><h2>Social rounds</h2></div><div class="panel" id="soc-list">${rows.slice().reverse().map(x=>`<button class="soc" data-open="${esc(x.r.key)}" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer">
-      <div class="soc-h"><b>Pacific · ${x.nine}</b><span class="soc-d">${esc(x.r.label)}</span>${x.r.tee?`<span class="chip">${esc(teeName(x.r.tee))}</span>`:''}</div>
+  <div class="sec"><h2>${AW?'Away rounds':'Social rounds'}</h2></div><div class="panel" id="soc-list">${rows.slice().reverse().map(x=>`<button class="soc" data-open="${esc(x.r.key)}" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer">
+      <div class="soc-h"><b>${esc(x.course)} · ${x.nine}</b><span class="soc-d">${esc(x.r.label)}</span>${AW?`<span class="chip">${x.r.kind==='social'?'Social':'Comp'}</span>`:''}${x.r.tee?`<span class="chip">${esc(teeName(x.r.tee))}</span>`:''}</div>
       <div class="soc-n"><span><b>${x.g}</b> (${x.tp>0?'+':''}${x.tp})</span>${x.putts!=null?`<span>${x.putts} putts${x.one?`, ${x.one} one-putts`:''}</span>`:''}</div>
       <div class="soc-c">${x.ix.map(i=>`<i>${x.r.strokes[i]}</i>`).join('')}</div>${x.r.note?`<p class="note">${esc(x.r.note)}</p>`:''}</button>`).join('')}</div>`;
   el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRound(b.dataset.open));
   const ma=rows.map((_,i)=>{const w=rows.slice(Math.max(0,i-4),i+1);return Math.round(av(w,x=>x.tp)*10)/10;});
-  lineChart($id('soc-ch'),{labels:rows.map(x=>x.r.label),series:[{name:'To par',values:rows.map(x=>x.tp),color:'var(--ink3)',width:1.4,dots:true},{name:'5-round avg',values:ma,color:'var(--accent)',width:2.4}],ref:[{v:0,label:'par',color:'var(--good)'}],h:200,ticks:4,fmt:v=>(v>0?'+':'')+Math.round(v),aria:'Social round score to par'});
+  lineChart($id('soc-ch'),{labels:rows.map(x=>x.r.label),series:[{name:'To par',values:rows.map(x=>x.tp),color:'var(--ink3)',width:1.4,dots:true},{name:'5-round avg',values:ma,color:'var(--accent)',width:2.4}],ref:[{v:0,label:'par',color:'var(--good)'}],h:200,ticks:4,fmt:v=>(v>0?'+':'')+(Number.isInteger(v)?v:v.toFixed(1)),aria:(AW?'Away':'Social')+' round score to par'});
 }
 function renderRounds(){
   const run=(n,fn)=>{try{fn();}catch(e){console.error(n,e);}};
-  const soc=ROUNDS_VIEW==='social';
+  const soc=ROUNDS_VIEW==='social'||ROUNDS_VIEW==='away';
   document.querySelectorAll('#kind-seg button').forEach(b=>b.classList.toggle('on',b.dataset.kind===ROUNDS_VIEW));
   const pg=$id('page-rounds');[...pg.children].forEach(c=>{if(c.classList.contains('ph')||c.id==='rd-kpis')return;if(c.id==='soc-view'){c.style.display=soc?'':'none';return;}c.style.display=soc?'none':'';});
   $id('tee-seg').style.display=soc?'none':'';
@@ -2963,7 +2996,7 @@ function copyText(text,btn){
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(fb);else fb();}catch(e){fb();}
 }
 function openRound(key){
-  const r=R.find(x=>x.key===key)||SOCIAL_R.find(x=>x.key===key);if(!r)return;
+  const r=R.find(x=>x.key===key)||SOCIAL_R.find(x=>x.key===key)||AWAY_R.find(x=>x.key===key);if(!r)return;
   const p=$id('rd-panel'),pt=r.strokes?parTot(r):PAR_TOTAL,tp=r.gross!=null?r.gross-pt:null;
   const det=hasDetail(r),hs=det?sgHoles(r):null,m=det?sgMeasured([r]):null;
   let card='';
@@ -2983,7 +3016,7 @@ function openRound(key){
     card=nine(0)+nine(9);
   }
   p.innerHTML=`<div style="display:flex;align-items:flex-start;gap:12px">
-      <div style="flex:1;min-width:0"><div class="muted" style="font-size:13px">${teeName(r.tee)} tees${isTemp(r)?', temporary layout':''}${r._device?', saved on this device':''}</div><h2>${esc(r.label)}</h2></div>
+      <div style="flex:1;min-width:0"><div class="muted" style="font-size:13px">${r.away?esc(r.course||'Away course')+' · ':''}${r.kind==='social'?'Social · ':''}${teeName(r.tee)} tees${!r.away&&isTemp(r)?', temporary layout':''}${r._device?', saved on this device':''}</div><h2>${esc(r.label)}</h2></div>
       <button class="iconbtn" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
     <div class="minis"><div><div class="k">Gross</div><div class="v">${r.gross??'—'} ${tp!=null?`<small>${tp>0?'+':''}${tp}</small>`:''}</div></div><div><div class="k">Points</div><div class="v">${r.stableford??'—'}</div></div><div><div class="k">Putts</div><div class="v">${r.putts??'—'}</div></div><div><div class="k">Greens</div><div class="v">${r.gir!=null?Math.round(r.gir)+'%':'—'}</div></div></div>
     ${m?`<div class="panel flat" style="padding:14px 16px;margin-bottom:16px"><div class="ch" style="margin-bottom:4px"><h3>Strokes gained vs scratch</h3><span class="sub">this round ${fmtS(m.cats.total.v)}</span></div><div class="compact">${sgBars([{k:'Off the tee',v:m.cats.ott.v},{k:'Approach',v:m.cats.app.v},{k:'Around the green',v:m.cats.arg.v},{k:'Putting',v:m.cats.putt.v}])}</div></div>`:''}
@@ -3517,7 +3550,10 @@ if(window.claude&&typeof window.claude.use==='function'){
    Redeploying the page never touches it.
    ===================================================================== */
 const SYNC_KEYS=['pe_rounds_v1','pe_practice_v1','pe_wedges_v1','pe_hcp','postle_layouts_v1','pe_deleted_v1','pe_trackman_v1'];
-const SYNC_META='pe_sync_meta', SYNC_SECRET='pe_sync_key', SYNC_LAST='pe_sync_last';
+const PLAYER=!!window.PE_PLAYER; // a player's own copy: signs in with a username and password, data stored under their name
+const SYNC_META='pe_sync_meta', SYNC_SECRET=PLAYER?'pe_player_token':'pe_sync_key', SYNC_LAST='pe_sync_last';
+const SYNC_URL=PLAYER?'/api/player/data':'/api/data';
+const syncHeaders=secret=>PLAYER?{'authorization':'Bearer '+secret,'content-type':'application/json'}:{'x-sync-key':secret,'content-type':'application/json'};
 const SYNC={on:!!window.PE_SYNC, busy:false, err:null, applying:false, t:null};
 
 /* stamp every local change to a synced key, then push shortly after */
@@ -3573,9 +3609,9 @@ async function syncNow(opts={}){
   if(SYNC.busy){clearTimeout(SYNC.t);SYNC.t=setTimeout(()=>syncNow(opts),1200);return false;}
   SYNC.busy=true;syncBadge();
   try{
-    const H={'x-sync-key':secret,'content-type':'application/json'};
-    const g=await fetch('/api/data',{headers:H,cache:'no-store'});
-    if(g.status===401)throw new Error('Sync key does not match Netlify');
+    const H=syncHeaders(secret);
+    const g=await fetch(SYNC_URL,{headers:H,cache:'no-store'});
+    if(g.status===401){if(PLAYER){let m='Signed out';try{m=(await g.json()).error||m;}catch(e){}store.del(SYNC_SECRET);setTimeout(()=>playerLogin(m),50);throw new Error(m);}throw new Error('Sync key does not match Netlify');}
     if(!g.ok)throw new Error('Cloud returned '+g.status);
     const cloud=(await g.json())||{}, ck=cloud.keys||{}, lk=syncLocalDoc(), out={};
     let changedLocal=false;
@@ -3588,7 +3624,7 @@ async function syncNow(opts={}){
       if(d!==L.d){changedLocal=true;SYNC.applying=true;try{d==null?localStorage.removeItem(k):localStorage.setItem(k,d);}catch(e){}SYNC.applying=false;}
     });
     SYNC.applying=true;try{localStorage.setItem(SYNC_META,JSON.stringify(Object.fromEntries(SYNC_KEYS.map(k=>[k,out[k].t]))));}catch(e){}SYNC.applying=false;
-    const p=await fetch('/api/data',{method:'PUT',headers:H,body:JSON.stringify({v:1,keys:out})});
+    const p=await fetch(SYNC_URL,{method:'PUT',headers:H,body:JSON.stringify({v:1,keys:out})});
     if(!p.ok)throw new Error('Cloud save returned '+p.status);
     SYNC.err=null;store.set(SYNC_LAST,Date.now());
     if(changedLocal){
@@ -3603,7 +3639,7 @@ async function syncNow(opts={}){
 
 function syncState(){
   if(!SYNC.on)return{k:'off',txt:'Only on the Netlify app'};
-  if(!store.raw(SYNC_SECRET))return{k:'setup',txt:'Not set up on this device'};
+  if(!store.raw(SYNC_SECRET))return{k:'setup',txt:PLAYER?'Not signed in':'Not set up on this device'};
   if(SYNC.busy)return{k:'busy',txt:'Syncing…'};
   if(SYNC.err)return{k:'err',txt:SYNC.err};
   const l=store.get(SYNC_LAST,0);
@@ -3614,13 +3650,68 @@ function syncBadge(){const el=$id('sync-state');if(el){const s=syncState();el.te
 function syncSettingsRow(){
   if(!SYNC.on)return '';
   const has=!!store.raw(SYNC_SECRET);
+  if(PLAYER)return `<div class="set-row"><div class="l">${has?`Signed in as ${esc(store.raw('pe_player_name')||'')}`:'Your account'}<small id="sync-state"></small></div>${has
+    ?`<div style="display:flex;gap:6px"><button class="btn sm pri" id="sync-go">Sync now</button><button class="btn sm" id="player-out">Sign out</button></div>`
+    :`<button class="btn sm pri" id="player-in">Sign in</button>`}</div>`;
   return `<div class="set-row"><div class="l">Cloud sync<small id="sync-state"></small></div>${has
     ?`<div style="display:flex;gap:6px"><button class="btn sm pri" id="sync-go">Sync now</button><button class="btn sm" id="sync-forget">Forget key</button></div>`
-    :`<div style="display:flex;gap:6px"><label for="sync-key" style="position:absolute;left:-9999px">Sync key</label><input class="inp" id="sync-key" type="password" autocomplete="off" placeholder="Sync key" style="width:120px"><button class="btn sm pri" id="sync-set">Connect</button></div>`}</div>`;
+    :`<div style="display:flex;gap:6px"><label for="sync-key" style="position:absolute;left:-9999px">Sync key</label><input class="inp" id="sync-key" type="password" autocomplete="off" placeholder="Sync key" style="width:120px"><button class="btn sm pri" id="sync-set">Connect</button></div>`}</div>`
+  +(has?`<div class="set-row"><div class="l">Players<small>Accounts for mates, each with their own data</small></div><button class="btn sm" id="players-manage">Manage</button></div>`:'');
+}
+/* ---- owner: manage player accounts (needs this device's sync key) ---- */
+async function playersApi(body){
+  const r=await fetch('/api/player/admin',{method:'POST',headers:{'x-sync-key':store.raw(SYNC_SECRET)||'','content-type':'application/json'},body:JSON.stringify(body)});
+  let d={};try{d=await r.json();}catch(e){}
+  if(!r.ok)throw new Error(d.error||('Error '+r.status));return d;
+}
+async function playersPanel(){
+  const ov=document.createElement('div');ov.className='ar-overlay';ov.style.display='block';ov.id='players-ov';
+  ov.innerHTML=`<div class="ar-modal" role="dialog" aria-modal="true" aria-label="Players"><div class="ar-head"><div class="ar-title">Players</div><button class="ar-icon" id="pl-close" aria-label="Close">✕</button></div><div id="pl-body"><p class="note">Loading…</p></div></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();document.body.style.overflow='';};$id('pl-close').onclick=close;
+  const draw=async(msg)=>{
+    let list=[];try{list=(await playersApi({action:'list'})).players||[];}catch(e){$id('pl-body').innerHTML=`<p class="note">${esc(e.message)}</p>`;return;}
+    $id('pl-body').innerHTML=`<p class="tr-intro">Each player signs in at <b>${esc(location.host)}/player</b> with their own username and password. Their rounds, practice and Trackman are stored under their name and never touch yours.</p>
+      ${msg?`<p class="note" style="color:var(--good)">${esc(msg)}</p>`:''}
+      ${list.length?list.map(u=>`<div class="tr-res"><span>${esc(u)}</span><span class="sp"></span><button class="btn sm" data-reset="${esc(u)}">New password</button><button class="btn sm" data-del="${esc(u)}">Remove</button></div>`).join(''):'<p class="note">No players yet.</p>'}
+      <div class="rs-sec" style="margin-top:14px"><div class="rs-lbl">Add a player</div>
+        <label class="lay-f">Username<input id="pl-u" autocomplete="off" autocapitalize="none" placeholder="e.g. jono"></label>
+        <label class="lay-f">Password (8+ characters)<input id="pl-p" type="text" autocomplete="off" autocapitalize="none" placeholder="give this to them"></label>
+        <p class="note" id="pl-err" style="color:var(--red)"></p>
+        <button class="askbtn" id="pl-add" style="width:100%;justify-content:center">Create account</button></div>`;
+    $id('pl-add').onclick=async()=>{const u=$id('pl-u').value.trim().toLowerCase(),pw=$id('pl-p').value;try{await playersApi({action:'create',username:u,password:pw});draw(`Created ${u}. Send them the link, their username and password.`);}catch(e){$id('pl-err').textContent=e.message;}};
+    $id('pl-body').querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const u=b.dataset.reset,pw=prompt(`New password for ${u} (8+ characters)`);if(!pw)return;try{await playersApi({action:'reset',username:u,password:pw});draw(`New password set for ${u}. They'll need to sign in again.`);}catch(e){toast(e.message);}});
+    $id('pl-body').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>uiConfirm(`Remove ${b.dataset.del}'s account? Their data is kept, so you can restore it by creating the account again.`,'Remove',true).then(async ok=>{if(!ok)return;try{await playersApi({action:'delete',username:b.dataset.del});draw(`Removed ${b.dataset.del}.`);}catch(e){toast(e.message);}}));
+  };draw();
+}
+/* ---- player: sign-in screen ---- */
+function playerLogin(msg){
+  if(!PLAYER||$id('login-ov'))return;
+  const ov=document.createElement('div');ov.id='login-ov';
+  ov.style.cssText='position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px';
+  ov.innerHTML=`<form id="login-f" style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px" autocomplete="on">
+    <div style="font-size:28px;font-weight:700;letter-spacing:-.02em">Postle Engine</div>
+    <p class="note" style="margin:0 0 6px">Sign in to your own dashboard. Your rounds and practice are stored under your account.</p>
+    ${msg?`<p class="note" style="color:var(--red);margin:0">${esc(msg)}</p>`:''}
+    <label class="lay-f">Username<input id="lg-u" name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label class="lay-f">Password<input id="lg-p" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="note" id="lg-err" style="color:var(--red);margin:0;min-height:1em"></p>
+    <button class="askbtn" type="submit" style="justify-content:center;min-height:48px">Sign in</button></form>`;
+  document.body.appendChild(ov);
+  $id('login-f').onsubmit=async e=>{e.preventDefault();const u=$id('lg-u').value.trim().toLowerCase(),pw=$id('lg-p').value;$id('lg-err').textContent='';
+    if(!u||!pw){$id('lg-err').textContent='Enter your username and password';return;}
+    try{const r=await fetch('/api/player/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:u,password:pw})});let d={};try{d=await r.json();}catch(x){}
+      if(!r.ok||!d.token){$id('lg-err').textContent=d.error||'Could not sign in';return;}
+      localStorage.setItem(SYNC_SECRET,d.token);localStorage.setItem('pe_player_name',d.username);ov.remove();
+      await syncNow({loud:true});if($id('settings')&&$id('settings').innerHTML)settingsCard();refreshAll();
+    }catch(x){$id('lg-err').textContent='No connection. Try again.';}};
 }
 function bindSyncSettings(){
   syncBadge();
   const go=$id('sync-go');if(go)go.onclick=()=>syncNow({loud:true});
+  const pin=$id('player-in');if(pin)pin.onclick=()=>playerLogin();
+  const pout=$id('player-out');if(pout)pout.onclick=()=>uiConfirm('Sign out on this device? Your data stays safe in your account.','Sign out').then(ok=>{if(!ok)return;syncNow({quiet:true}).finally(()=>{store.del(SYNC_SECRET);settingsCard();playerLogin();});});
+  const pm=$id('players-manage');if(pm)pm.onclick=()=>playersPanel();
   const fg=$id('sync-forget');if(fg)fg.onclick=()=>uiConfirm('Stop syncing on this device? Your data stays in the cloud and on this device.','Stop syncing').then(ok=>{if(!ok)return;store.del(SYNC_SECRET);settingsCard();});
   const st=$id('sync-set');if(st)st.onclick=async()=>{const v=$id('sync-key').value.trim();if(!v){toast('Enter the sync key from Netlify');return;}localStorage.setItem(SYNC_SECRET,v);const ok=await syncNow({loud:true});if(!ok&&SYNC.err&&/match/.test(SYNC.err))store.del(SYNC_SECRET);settingsCard();};
 }
@@ -3632,7 +3723,7 @@ if(SYNC.on){
   if($id('settings')&&$id('settings').innerHTML)settingsCard();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(SYNC.t){clearTimeout(SYNC.t);syncNow({quiet:true});}});
   window.addEventListener('pagehide',()=>{if(SYNC.t){clearTimeout(SYNC.t);syncNow({quiet:true});}});
-  syncNow({quiet:true});
+  if(PLAYER&&!store.raw(SYNC_SECRET))playerLogin();else syncNow({quiet:true});
   /* loud warning when this copy of the app is not syncing, so nothing gets logged into a dead end */
   (function syncWarn(){
     const host=location.hostname, perma=/^[0-9a-f]{20,}--/.test(host), main=host.replace(/^[0-9a-f]{20,}--/,'');
@@ -3641,7 +3732,7 @@ if(SYNC.on){
     document.body.appendChild(bar);
     const paint=()=>{
       if(perma){bar.innerHTML=`This is an old deploy link, so anything you log here won't sync. <a href="https://${main}/" style="color:#fff;text-decoration:underline;margin-left:auto;white-space:nowrap">Open the app</a>`;bar.style.display='flex';return;}
-      if(!store.raw(SYNC_SECRET)){bar.innerHTML=`Not syncing on this device. Logs stay only here. <button type="button" style="margin-left:auto;background:#fff;color:#000;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700;white-space:nowrap">Connect</button>`;bar.style.display='flex';bar.querySelector('button').onclick=()=>{setPage('coach');setTimeout(()=>{const k=$id('sync-key');if(k){k.scrollIntoView({behavior:'smooth',block:'center'});k.focus();}},120);};return;}
+      if(!store.raw(SYNC_SECRET)){bar.innerHTML=`Not syncing on this device. Logs stay only here. <button type="button" style="margin-left:auto;background:#fff;color:#000;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700;white-space:nowrap">Connect</button>`;bar.style.display='flex';bar.querySelector('button').onclick=()=>{if(PLAYER){playerLogin();return;}setPage('coach');setTimeout(()=>{const k=$id('sync-key');if(k){k.scrollIntoView({behavior:'smooth',block:'center'});k.focus();}},120);};return;}
       bar.style.display='none';
     };
     paint();const _b=syncBadge;syncBadge=function(){_b();paint();};
