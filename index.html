@@ -971,6 +971,13 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
       </div>
 
       <div class="rs-sec">
+        <div class="rs-lbl">Round type</div>
+        <div class="seg" id="rs-kind" style="width:100%;display:grid;grid-template-columns:1fr 1fr"><button type="button" data-kind="comp">Comp</button><button type="button" data-kind="social">Social</button></div>
+        <div class="seg" id="rs-nh" style="width:100%;display:none;grid-template-columns:1fr 1fr;margin-top:8px"><button type="button" data-nh="9">9 holes</button><button type="button" data-nh="18">18 holes</button></div>
+        <p class="note" id="rs-kind-note" style="display:none;margin:6px 0 0">Social rounds are kept separate: no stats, no handicap. They show under Social rounds on the Rounds page.</p>
+      </div>
+
+      <div class="rs-sec">
         <div class="rs-lbl">Starting hole</div>
         <div class="seg" id="rs-start" style="width:100%;display:grid;grid-template-columns:1fr 1fr"><button type="button" data-start="0">1st tee</button><button type="button" data-start="9">10th tee</button></div>
       </div>
@@ -1281,7 +1288,8 @@ const R=[
 ];
 /* rounds saved on this device (Add round → Save round) */
 const ROUNDS_KEY='pe_rounds_v1';
-try{const saved=JSON.parse(localStorage.getItem(ROUNDS_KEY)||'[]');if(Array.isArray(saved))saved.forEach(r=>{if(r&&r.key&&!R.some(x=>x.key===r.key)){r._device=true;R.push(r);}});}catch(e){}
+const SOCIAL_R=[]; // social rounds logged in the app: kept out of R, so no stats and no handicap
+try{const saved=JSON.parse(localStorage.getItem(ROUNDS_KEY)||'[]');if(Array.isArray(saved))saved.forEach(r=>{if(r&&r.key&&r.kind==='social'){r._device=true;SOCIAL_R.push(r);}else if(r&&r.key&&!R.some(x=>x.key===r.key)){r._device=true;R.push(r);}});}catch(e){}
 const TEECLUB={
  'r20_06aug':[['Hybrid','fairway'],['Driver','fairway'],['8 Iron','miss'],['Hybrid','fairway'],['3 Wood','fairway'],['Hybrid','miss'],['6 Iron','miss'],['Driver','fairway'],['Driver','miss'],['3 Wood','miss'],['Driver','miss'],['3 Wood','fairway'],['48°','GIR'],['Driver','miss'],['3 Wood','fairway'],['4 Iron','fairway'],['6 Iron','miss'],['Driver','fairway']],
  'r19_19jul':[['2 Iron','fairway'],['Driver','fairway'],['8 Iron','miss'],['3 Wood','fairway'],['3 Wood','miss'],['2 Iron','GIR'],['7 Iron','miss'],['Driver','fairway'],['Driver','GIR'],['2 Iron','fairway'],['Driver','fairway'],['Driver','GIR'],['9 Iron','GIR'],['Driver','miss'],['2 Iron','GIR'],['2 Iron','GIR'],['7 Iron','miss'],['Driver','fairway']],
@@ -1878,10 +1886,16 @@ async function askClaude(messages,opts){
   $('lay-new-btn').onclick=()=>openEditor('std');
 
   let NEEDI=0;
-  let H=Array.from({length:18},blank), cur=0, mode='holes', started=false, ptsEdited=false, step='basics', START=0;
-  const ORD=()=>START?[9,10,11,12,13,14,15,16,17,0,1,2,3,4,5,6,7,8]:[...Array(18).keys()],pos=()=>ORD().indexOf(cur);
+  let H=Array.from({length:18},blank), cur=0, mode='holes', started=false, ptsEdited=false, step='basics', START=0, KIND='comp', NH=18;
+  const ORD=()=>(START?[9,10,11,12,13,14,15,16,17,0,1,2,3,4,5,6,7,8]:[...Array(18).keys()]).slice(0,KIND==='social'&&NH===9?9:18),pos=()=>ORD().indexOf(cur),LASTP=()=>ORD().length-1;
   const paintStart=()=>document.querySelectorAll('#rs-start [data-start]').forEach(b=>b.classList.toggle('on',+b.dataset.start===START));
   document.querySelectorAll('#rs-start [data-start]').forEach(b=>b.onclick=()=>{START=+b.dataset.start;if(!started)cur=ORD()[0];paintStart();buzz();save();});
+  const paintKind=()=>{document.querySelectorAll('#rs-kind [data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===KIND));document.querySelectorAll('#rs-nh [data-nh]').forEach(b=>b.classList.toggle('on',+b.dataset.nh===NH));
+    const soc=KIND==='social';$('rs-nh').style.display=soc?'grid':'none';$('rs-kind-note').style.display=soc?'block':'none';
+    const lb=document.querySelector('#rs-start')&&document.querySelector('#rs-start').previousElementSibling;if(lb)lb.textContent=soc&&NH===9?'Which nine':'Starting hole';
+    document.querySelectorAll('#rs-start [data-start]').forEach(b=>b.textContent=soc&&NH===9?(+b.dataset.start?'Back 9':'Front 9'):(+b.dataset.start?'10th tee':'1st tee'));};
+  document.querySelectorAll('#rs-kind [data-kind]').forEach(b=>b.onclick=()=>{KIND=b.dataset.kind;if(KIND==='social'&&!started)NH=9;if(KIND==='comp')NH=18;if(!started||!ORD().includes(cur))cur=ORD()[0];paintKind();buzz();save();});
+  document.querySelectorAll('#rs-nh [data-nh]').forEach(b=>b.onclick=()=>{NH=+b.dataset.nh;if(!ORD().includes(cur))cur=ORD()[0];paintKind();buzz();save();});
   const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};
 
   // tee clubs that make sense for the hole: par 3s irons and wedges, par 4s and 5s woods down to 7-iron
@@ -1919,7 +1933,7 @@ async function askClaude(messages,opts){
       $('ar-skip-holes').style.display=live?'none':'block';
       $('rs-discard').style.display=live?'block':'none';
       document.querySelector('#ar-step-basics .rs-kicker').textContent=live?'Round in progress · edit details':'Pacific Golf Club · new card';
-      paintLayout();paintStart();if(window.rsRefresh)window.rsRefresh();
+      paintLayout();paintStart();paintKind();if(window.rsRefresh)window.rsRefresh();
     } else detailsChip();
   }
   function detailsChip(){
@@ -1955,7 +1969,7 @@ async function askClaude(messages,opts){
     $('ar-hole-n').textContent=LH(cur);
     { const bg=$('ar-holebg'),art=typeof holeArtBg==='function'?holeArtBg(String(LH(cur))):'';bg.innerHTML=art;$('ar-step-holes').classList.toggle('hasart',!!art); }
     const done=H.filter((_,i)=>played(i)).length;
-    $('ar-ring').style.setProperty('--pct',(done/18*100)+'%');
+    $('ar-ring').style.setProperty('--pct',(done/ORD().length*100)+'%');
     $('ar-holemeta').textContent=`PAR ${par} · ${LAYID==='std'?`HOLE ${cur+1} OF 18`:`CARD ${cur+1} OF 18 · TEMP LAYOUT`} · ${done} PLAYED`;
     $('ar-step-holes').classList.toggle('quick',EMODE==='quick');
     document.querySelectorAll('#ar-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===EMODE));
@@ -2018,7 +2032,7 @@ async function askClaude(messages,opts){
     $('ar-ps-sec').style.display=h.pen>0?'block':'none';
     document.querySelectorAll('[data-opt]').forEach(b=>{const [f,v]=b.dataset.opt.split(':');b.classList.toggle('sel',h[f]===v);});
     $('ar-prev-hole').disabled=(pos()===0);
-    $('ar-next-hole').textContent=pos()===17?'Finish ▸ Card':(START&&pos()===8?'Turn to the 1st ▸':'Next hole ▸');
+    $('ar-next-hole').textContent=pos()===LASTP()?'Finish ▸ Card':(START&&pos()===8&&ORD().length===18?'Turn to the 1st ▸':'Next hole ▸');
     document.querySelectorAll('[data-jump]').forEach(b=>{const i=+b.dataset.jump;b.style.background=resCol(i);b.classList.toggle('cur',i===cur);});
   }
   function upd(fn){fn(H[cur]);buzz();render();save();}
@@ -2034,7 +2048,7 @@ async function askClaude(messages,opts){
   document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>upd(h=>{const k=b.dataset.inc;h[k]=Math.min(9,h[k]+1);}));
   document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>upd(h=>{const k=b.dataset.dec;h[k]=Math.max(0,h[k]-1);}));
 
-  function next(){const p=pos();if(p<17){cur=ORD()[p+1];render();$('ar-modal').scrollTop=0;}else openCard();save();}
+  function next(){const p=pos();if(p<LASTP()){cur=ORD()[p+1];render();$('ar-modal').scrollTop=0;}else openCard();save();}
   function prev(){const p=pos();if(p>0){cur=ORD()[p-1];render();$('ar-modal').scrollTop=0;save();}}
   $('ar-next-hole').onclick=next;$('ar-next-top').onclick=next;
   $('ar-prev-hole').onclick=prev;$('ar-back-btn').onclick=()=>{if(pos()===0)showStep('basics');else prev();};
@@ -2052,6 +2066,7 @@ async function askClaude(messages,opts){
     let putts=0,pc=0,tp=0,gH=0,gE=0,fH=0,fE=0,uH=0,uE=0,pen=0,sand=0,ss=0,wasted=0,chipIns=0,chips=0,pts=0,thru=0;
     const strokes=[],ph=[],clubs=[],fwDir=[],appr=[],chipArr=[],fp=[],sgLie=[],sgDist=[],apDist=[],penSrc=[];
     for(let i=0;i<18;i++){
+      if(!ORD().includes(i)){[strokes,ph,clubs,fwDir,appr,chipArr,fp,sgLie,sgDist,apDist,penSrc].forEach(a=>a.push(null));continue;}
       const h=H[i];if(played(i))thru++;
       fp.push(h.fp);sgLie.push(h.sgLie);sgDist.push(h.sgDist);apDist.push(h.apDist);penSrc.push(h.pen>0?h.penSrc:null);
       strokes.push(strokesAt(i));ph.push(h.p);clubs.push(h.club);fwDir.push(LP(i)>=4?h.fw:null);appr.push(h.appr);chipArr.push(h.chips);
@@ -2150,7 +2165,7 @@ async function askClaude(messages,opts){
   const setVal=(id,v)=>{const e=$(id);if(e&&v!=null)e.value=v;};
   const TOT=['af-pts','af-putts','af-gir','af-fw','af-ud','af-pen','af-3p'];
   function save(){
-    const d={date:val('af-date'),tee:val('af-tee'),hcp:val('af-hcp'),layId:LAYID,mode,started,cur,H,start:START,ptsEdited,finalPts:val('ar-final-pts'),
+    const d={date:val('af-date'),tee:val('af-tee'),hcp:val('af-hcp'),layId:LAYID,mode,started,cur,H,start:START,kind:KIND,nh:NH,ptsEdited,finalPts:val('ar-final-pts'),
       totals:Object.fromEntries(TOT.map(id=>[id,val(id)])),note:val('af-note')};
     try{localStorage.setItem(KEY,JSON.stringify(d));$('draft-badge').style.display='inline-flex';}catch(e){}
   }
@@ -2159,7 +2174,7 @@ async function askClaude(messages,opts){
       setVal('af-date',d.date);setVal('af-tee',d.tee);setVal('af-hcp',d.hcp);
       if(d.layId){const L=allLayouts().find(x=>x.id===d.layId);if(L){LAYID=L.id;LAY=L.holes;LRATE=L.rating||null;LNAME=L.name;}}
       if(Array.isArray(d.H)&&d.H.length===18)H=d.H.map(h=>Object.assign(blank(),h));
-      mode=d.mode||'holes';started=!!d.started;START=d.start||0;cur=d.cur!=null?d.cur:ORD()[0];ptsEdited=!!d.ptsEdited;setVal('ar-final-pts',d.finalPts);
+      mode=d.mode||'holes';started=!!d.started;START=d.start||0;KIND=d.kind||'comp';NH=d.nh||18;cur=d.cur!=null?d.cur:ORD()[0];ptsEdited=!!d.ptsEdited;setVal('ar-final-pts',d.finalPts);
       if(d.totals)TOT.forEach(id=>setVal(id,d.totals[id]));setVal('af-note',d.note);
       $('draft-badge').style.display='inline-flex';
     }catch(e){}
@@ -2167,7 +2182,7 @@ async function askClaude(messages,opts){
   ['af-date','af-tee','af-hcp','af-note'].concat(TOT).forEach(id=>{const e=$(id);if(e)e.addEventListener('input',()=>{if(id==='af-hcp'&&mode==='holes'&&started)render();save();});});
 
   const resetAll=()=>{
-    H=Array.from({length:18},blank);START=0;cur=0;mode='holes';started=false;ptsEdited=false;
+    H=Array.from({length:18},blank);START=0;KIND='comp';NH=18;cur=0;mode='holes';started=false;ptsEdited=false;
     ['af-date','af-note','ar-final-pts'].concat(TOT).forEach(id=>setVal(id,''));setVal('af-hcp','');setVal('af-tee','blue');
     try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY);}catch(e){}
     $('draft-badge').style.display='none';$('af-output').style.display='none';
@@ -2175,6 +2190,7 @@ async function askClaude(messages,opts){
     showStep('basics');
   };
   window.arReset=resetAll;
+  window.arKind=()=>({KIND,NH,START,ord:ORD()});
   $('af-clear').onclick=()=>{uiConfirm('Clear this round and its saved draft?','Clear round').then(ok=>{if(ok)resetAll();});};
 
   /* ---- snippet ---- */
@@ -2196,11 +2212,12 @@ async function askClaude(messages,opts){
       [['fp',c.fp],['sgLie',c.sgLie],['sgDist',c.sgDist],['apDist',c.apDist],['penSrc',c.penSrc]].forEach(([k,a])=>{if(a.some(v=>v!=null))parts.push(`${k}:${J(a)}`);});
       if(LAYID!=='std'){parts.push(`layout:${J(LAY)}`);const rt=LRATE?((LRATE.tees&&LRATE.tees[tee])||(tee==='blue'&&LRATE.cr?{cr:LRATE.cr,sl:LRATE.sl}:null)):null;if(rt)parts.push(`rating:${J({cr:rt.cr,sl:rt.sl})}`);}
       if(START)parts.push(`start:10`);
+      if(KIND==='social')parts.push(`kind:'social'`,`holes:${ORD().length}`);
       if(c.pickups.length)parts.push(`pu:${J(c.pickups)}`);
       const autoNote=c.pickups.length?`Pickups H${c.pickups.join(',H')} (net-double). `:'';
       if(autoNote||note)parts.push(`note:${J((autoNote+note).trim())}`);
     }else{
-      parts=[`key:'${key}'`,`label:'${label}'`,`tee:'${tee}'`,...(LAYID!=='std'?[`layout:${J(LAY)}`]:[]),...(START?[`start:10`]:[]),`stableford:${J(n('af-pts'))}`,`putts:${J(n('af-putts'))}`,`gir:${J(n('af-gir'))}`,`fw:${J(n('af-fw'))}`,
+      parts=[`key:'${key}'`,`label:'${label}'`,`tee:'${tee}'`,...(LAYID!=='std'?[`layout:${J(LAY)}`]:[]),...(START?[`start:10`]:[]),...(KIND==='social'?[`kind:'social'`,`holes:${ORD().length}`]:[]),`stableford:${J(n('af-pts'))}`,`putts:${J(n('af-putts'))}`,`gir:${J(n('af-gir'))}`,`fw:${J(n('af-fw'))}`,
         `ud:${J(n('af-ud'))}`,`pen:${J(n('af-pen'))}`,`threeputt:${J(n('af-3p'))}`,`strokes:null`,`mizuno:true`];
       if(note)parts.push(`note:${J(note)}`);
     }
@@ -2728,8 +2745,9 @@ function prepRound(r){
 }
 function syncDeviceRounds(){
   for(let i=R.length-1;i>=0;i--)if(R[i]._device)R.splice(i,1);
+  SOCIAL_R.length=0;
   const saved=store.get(ROUNDS_KEY,[]);
-  if(Array.isArray(saved))saved.forEach(r=>{if(r&&r.key&&!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
+  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key)return;if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
   R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
 }
 const teeName=t=>t?t[0].toUpperCase()+t.slice(1):'';
@@ -2866,12 +2884,20 @@ function socialsCard(){
   const el=$id('socials');if(!el)return;
   const L=SOCIAL.slice().sort((a,b)=>(rDate(b)||0)-(rDate(a)||0));
   const score=s=>s.gross?`${s.gross}${s.par?` (${s.gross-s.par>0?'+':''}${s.gross-s.par})`:''}`:s.gross9&&s.gross9!=='—'?`${s.gross9} for 9`:s.holes?`${s.holes} holes`:'';
-  el.innerHTML=L.map(s=>`<div class="soc">
+  const ap=SOCIAL_R.slice().sort((a,b)=>(rDate(b)||0)-(rDate(a)||0)).map(r=>{const idx=r.strokes.map((v,i)=>v?i:null).filter(i=>i!=null),g=idx.reduce((a,i)=>a+r.strokes[i],0),par=idx.reduce((a,i)=>a+parOf(r,i),0),pu=Array.isArray(r.ph)&&idx.some(i=>r.ph[i]!=null)?idx.reduce((a,i)=>a+(r.ph[i]||0),0):null,one=Array.isArray(r.ph)?idx.filter(i=>r.ph[i]===1).length:0;
+    const nine=idx.length<=9?(idx[0]>=9?'Back 9':'Front 9'):'18 holes';
+    return `<button class="soc" data-open="${esc(r.key)}" style="display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer">
+      <div class="soc-h"><b>Pacific · ${nine}</b><span class="soc-d">${esc(r.label)}</span>${r.tee?`<span class="chip">${esc(r.tee[0].toUpperCase()+r.tee.slice(1))}</span>`:''}</div>
+      <div class="soc-n"><span><b>${g}</b> (${g-par>0?'+':''}${g-par})</span>${pu!=null?`<span>${pu} putts${one?`, ${one} one-putts`:''}</span>`:''}</div>
+      <div class="soc-c">${idx.map(i=>`<i>${r.strokes[i]}</i>`).join('')}</div>
+      ${r.note?`<p class="note">${esc(r.note)}</p>`:''}</button>`;}).join('');
+  el.innerHTML=ap+L.map(s=>`<div class="soc">
       <div class="soc-h"><b>${esc(s.course||'Pacific')}</b><span class="soc-d">${esc(s.label)}</span>${s.tee?`<span class="chip">${esc(s.tee[0].toUpperCase()+s.tee.slice(1))}${s.slope?`, slope ${s.slope}`:''}</span>`:''}</div>
       <div class="soc-n"><span><b>${score(s)}</b></span>${s.out!=null?`<span>${s.out} out, ${s.inn} in</span>`:''}${s.pts!=null?`<span><b>${s.pts}</b> pts</span>`:''}${s.putts!=null?`<span>${s.putts} putts</span>`:''}</div>
       ${Array.isArray(s.strokes)?`<div class="soc-c">${s.strokes.map((v,i)=>`<i>${v}</i>`).join('')}</div>`:''}
       ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
-    </div>`).join('')||'<p class="note">No social rounds yet.</p>';
+    </div>`).join('')+(ap||L.length?'':'<p class="note">No social rounds yet.</p>');
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRound(b.dataset.open));
 }
 
 function renderRounds(){
@@ -2894,7 +2920,7 @@ function copyText(text,btn){
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(fb);else fb();}catch(e){fb();}
 }
 function openRound(key){
-  const r=R.find(x=>x.key===key);if(!r)return;
+  const r=R.find(x=>x.key===key)||SOCIAL_R.find(x=>x.key===key);if(!r)return;
   const p=$id('rd-panel'),pt=r.strokes?parTot(r):PAR_TOTAL,tp=r.gross!=null?r.gross-pt:null;
   const det=hasDetail(r),hs=det?sgHoles(r):null,m=det?sgMeasured([r]):null;
   let card='';
@@ -3417,7 +3443,7 @@ $id('af-save').onclick=async()=>{
   $id('af-generate').click();
   const text=$id('af-snippet').textContent.trim().replace(/,$/,'');
   let obj;try{obj=Function('"use strict";return ('+text+')')();}catch(e){await uiAlert('Could not read the round. Use Show as code and send it to Claude.');return;}
-  if(obj.strokes&&obj.strokes.some(v=>v==null||v===0)&&!(await uiConfirm('Some holes have no score. Save anyway?','Save anyway')))return;
+  if(obj.strokes&&!(obj.kind==='social'&&obj.holes===9)&&obj.strokes.some(v=>v==null||v===0)&&!(await uiConfirm('Some holes have no score. Save anyway?','Save anyway')))return;
   const saved=store.get(ROUNDS_KEY,[]),used=new Set(R.filter(r=>!r._device).map(r=>r.key).concat(saved.map(r=>r.key)));
   let k=obj.key,n=2;while(used.has(k))k=obj.key+'_'+(n++);obj.key=k;obj.date=dateV;obj._savedAt=new Date().toISOString();
   saved.push(obj);
