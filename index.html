@@ -3659,6 +3659,12 @@ function syncSettingsRow(){
   +(has?`<div class="set-row"><div class="l">Players<small>Accounts for mates, each with their own data</small></div><button class="btn sm" id="players-manage">Manage</button></div>`:'');
 }
 /* ---- owner: manage player accounts (needs this device's sync key) ---- */
+function sharePlayer(u,pw){
+  const url=location.origin+'/player',nm=u.charAt(0).toUpperCase()+u.slice(1);
+  const text=`${nm}, here's your own Postle Engine golf dashboard. Sign in at ${url}\nUsername: ${u}${pw?`\nPassword: ${pw}`:'\n(I\'ll send your password separately.)'}\nTip: on your phone, use Share then Add to Home Screen so it opens like an app.`;
+  if(navigator.share){navigator.share({title:'Postle Engine',text}).catch(()=>{});}
+  else copyText(text);
+}
 async function playersApi(body){
   const r=await fetch('/api/player/admin',{method:'POST',headers:{'x-sync-key':store.raw(SYNC_SECRET)||'','content-type':'application/json'},body:JSON.stringify(body)});
   let d={};try{d=await r.json();}catch(e){}
@@ -3669,18 +3675,21 @@ async function playersPanel(){
   ov.innerHTML=`<div class="ar-modal" role="dialog" aria-modal="true" aria-label="Players"><div class="ar-head"><div class="ar-title">Players</div><button class="ar-icon" id="pl-close" aria-label="Close">✕</button></div><div id="pl-body"><p class="note">Loading…</p></div></div>`;
   document.body.appendChild(ov);document.body.style.overflow='hidden';
   const close=()=>{ov.remove();document.body.style.overflow='';};$id('pl-close').onclick=close;
-  const draw=async(msg)=>{
+  const draw=async(msg,fresh)=>{
     let list=[];try{list=(await playersApi({action:'list'})).players||[];}catch(e){$id('pl-body').innerHTML=`<p class="note">${esc(e.message)}</p>`;return;}
     $id('pl-body').innerHTML=`<p class="tr-intro">Each player signs in at <b>${esc(location.host)}/player</b> with their own username and password. Their rounds, practice and Trackman are stored under their name and never touch yours.</p>
       ${msg?`<p class="note" style="color:var(--good)">${esc(msg)}</p>`:''}
-      ${list.length?list.map(u=>`<div class="tr-res"><span>${esc(u)}</span><span class="sp"></span><button class="btn sm" data-reset="${esc(u)}">New password</button><button class="btn sm" data-del="${esc(u)}">Remove</button></div>`).join(''):'<p class="note">No players yet.</p>'}
+      ${fresh?`<button class="askbtn" id="pl-share-new" style="width:100%;justify-content:center;margin:0 0 12px">Share ${esc(fresh.u)}'s link and login</button>`:''}
+      ${list.length?list.map(u=>`<div class="tr-res"><span>${esc(u)}</span><span class="sp"></span><button class="btn sm pri" data-share="${esc(u)}">Share link</button><button class="btn sm" data-reset="${esc(u)}">New password</button><button class="btn sm" data-del="${esc(u)}">Remove</button></div>`).join(''):'<p class="note">No players yet.</p>'}
       <div class="rs-sec" style="margin-top:14px"><div class="rs-lbl">Add a player</div>
         <label class="lay-f">Username<input id="pl-u" autocomplete="off" autocapitalize="none" placeholder="e.g. jono"></label>
         <label class="lay-f">Password (8+ characters)<input id="pl-p" type="text" autocomplete="off" autocapitalize="none" placeholder="give this to them"></label>
         <p class="note" id="pl-err" style="color:var(--red)"></p>
         <button class="askbtn" id="pl-add" style="width:100%;justify-content:center">Create account</button></div>`;
-    $id('pl-add').onclick=async()=>{const u=$id('pl-u').value.trim().toLowerCase(),pw=$id('pl-p').value;try{await playersApi({action:'create',username:u,password:pw});draw(`Created ${u}. Send them the link, their username and password.`);}catch(e){$id('pl-err').textContent=e.message;}};
-    $id('pl-body').querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const u=b.dataset.reset,pw=prompt(`New password for ${u} (8+ characters)`);if(!pw)return;try{await playersApi({action:'reset',username:u,password:pw});draw(`New password set for ${u}. They'll need to sign in again.`);}catch(e){toast(e.message);}});
+    $id('pl-add').onclick=async()=>{const u=$id('pl-u').value.trim().toLowerCase(),pw=$id('pl-p').value;try{await playersApi({action:'create',username:u,password:pw});draw(`Created ${u}. Share their link and login below.`,{u,pw});}catch(e){$id('pl-err').textContent=e.message;}};
+    if(fresh&&$id('pl-share-new'))$id('pl-share-new').onclick=()=>sharePlayer(fresh.u,fresh.pw);
+    $id('pl-body').querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>sharePlayer(b.dataset.share));
+    $id('pl-body').querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{const u=b.dataset.reset,pw=prompt(`New password for ${u} (8+ characters)`);if(!pw)return;try{await playersApi({action:'reset',username:u,password:pw});draw(`New password set for ${u}. They'll need to sign in again.`,{u,pw});}catch(e){toast(e.message);}});
     $id('pl-body').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>uiConfirm(`Remove ${b.dataset.del}'s account? Their data is kept, so you can restore it by creating the account again.`,'Remove',true).then(async ok=>{if(!ok)return;try{await playersApi({action:'delete',username:b.dataset.del});draw(`Removed ${b.dataset.del}.`);}catch(e){toast(e.message);}}));
   };draw();
 }
