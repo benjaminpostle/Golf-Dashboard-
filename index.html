@@ -3670,17 +3670,23 @@ async function playersApi(body){
   let d={};try{d=await r.json();}catch(e){}
   if(!r.ok)throw new Error(d.error||('Error '+r.status));return d;
 }
+function plActivity(a){
+  if(!a||(!a.lastSync&&!a.lastEntry))return 'Not signed in yet';
+  const ago=iso=>{if(!iso)return '';const d=(Date.now()-Date.parse(iso))/864e5;return d<1?'today':d<2?'yesterday':Math.floor(d)+' days ago';};
+  const bits=[[a.rounds,'comp round'],[a.social,'social'],[a.away,'away'],[a.trackman,'Trackman session'],[a.practice,'practice log']].filter(x=>x[0]).map(x=>x[0]+' '+x[1]+(x[0]>1&&!/social|away/.test(x[1])?'s':''));
+  return (bits.length?bits.join(' · '):'Nothing logged yet')+'<br>'+(a.lastEntry?'Last entry '+ago(a.lastEntry):'No entries')+(a.lastSync?' · opened '+ago(a.lastSync):'');
+}
 async function playersPanel(){
   const ov=document.createElement('div');ov.className='ar-overlay';ov.style.display='block';ov.id='players-ov';
   ov.innerHTML=`<div class="ar-modal" role="dialog" aria-modal="true" aria-label="Players"><div class="ar-head"><div class="ar-title">Players</div><button class="ar-icon" id="pl-close" aria-label="Close">✕</button></div><div id="pl-body"><p class="note">Loading…</p></div></div>`;
   document.body.appendChild(ov);document.body.style.overflow='hidden';
   const close=()=>{ov.remove();document.body.style.overflow='';};$id('pl-close').onclick=close;
   const draw=async(msg,fresh)=>{
-    let list=[];try{list=(await playersApi({action:'list'})).players||[];}catch(e){$id('pl-body').innerHTML=`<p class="note">${esc(e.message)}</p>`;return;}
+    let list=[],act={};try{const res=await playersApi({action:'list'});list=res.players||[];act=res.activity||{};}catch(e){$id('pl-body').innerHTML=`<p class="note">${esc(e.message)}</p>`;return;}
     $id('pl-body').innerHTML=`<p class="tr-intro">Each player signs in at <b>${esc(location.host)}/player</b> with their own username and password. Their rounds, practice and Trackman are stored under their name and never touch yours.</p>
       ${msg?`<p class="note" style="color:var(--good)">${esc(msg)}</p>`:''}
       ${fresh?`<button class="askbtn" id="pl-share-new" style="width:100%;justify-content:center;margin:0 0 12px">Share ${esc(fresh.u)}'s link and login</button>`:''}
-      ${list.length?list.map(u=>`<div class="tr-res"><span>${esc(u)}</span><span class="sp"></span><button class="btn sm pri" data-share="${esc(u)}">Share link</button><button class="btn sm" data-reset="${esc(u)}">New password</button><button class="btn sm" data-del="${esc(u)}">Remove</button></div>`).join(''):'<p class="note">No players yet.</p>'}
+      ${list.length?list.map(u=>`<div class="tr-res" style="flex-wrap:wrap;gap:8px"><span style="flex:1 0 100%"><b>${esc(u)}</b><br><span class="note" style="margin:0">${plActivity(act[u])}</span></span><button class="btn sm pri" data-share="${esc(u)}">Share link</button><button class="btn sm" data-reset="${esc(u)}">New password</button><button class="btn sm" data-del="${esc(u)}">Remove</button></div>`).join(''):'<p class="note">No players yet.</p>'}
       <div class="rs-sec" style="margin-top:14px"><div class="rs-lbl">Add a player</div>
         <label class="lay-f">Username<input id="pl-u" autocomplete="off" autocapitalize="none" placeholder="e.g. jono"></label>
         <label class="lay-f">Password (8+ characters)<input id="pl-p" type="text" autocomplete="off" autocapitalize="none" placeholder="give this to them"></label>

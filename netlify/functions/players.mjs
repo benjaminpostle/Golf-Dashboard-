@@ -5,6 +5,7 @@
 // GET  /api/player/data   Authorization: Bearer <token>   -> that player's saved data
 // PUT  /api/player/data   Authorization: Bearer <token>   -> replace it (the app merges before saving)
 // POST /api/player/admin  x-sync-key: <SYNC_KEY>           {action:'create'|'reset'|'delete'|'list', username, password}
+//                                                          list also returns activity counts and dates (no scores)
 //
 // Accounts are only made by the owner (with the sync key), so nobody can sign themselves up.
 import { getStore } from "@netlify/blobs";
@@ -44,6 +45,24 @@ function readToken(tok, secret) {
   } catch { return null; }
 }
 
+function summarise(doc) {
+  const out = { rounds: 0, social: 0, away: 0, practice: 0, trackman: 0, lastEntry: null, lastSync: null };
+  if (!doc || !doc.keys) return out;
+  out.lastSync = doc.updated || null;
+  const parse = (k) => { try { const v = doc.keys[k]; return v && v.d != null ? JSON.parse(v.d) : null; } catch { return null; } };
+  const del = new Set(parse("pe_deleted_v1") || []);
+  const rounds = (parse("pe_rounds_v1") || []).filter((r) => r && r.key && !del.has(r.key));
+  out.away = rounds.filter((r) => r.away).length;
+  out.social = rounds.filter((r) => !r.away && r.kind === "social").length;
+  out.rounds = rounds.length - out.social - out.away;
+  const pr = parse("pe_practice_v1"); out.practice = pr && Array.isArray(pr.log) ? pr.log.length : 0;
+  const tm = parse("pe_trackman_v1"); out.trackman = tm && Array.isArray(tm.sessions) ? tm.sessions.length : 0;
+  let t = 0;
+  for (const [k, v] of Object.entries(doc.keys)) if (k !== "pe_deleted_v1" && v && v.d != null && v.t > t) t = v.t;
+  out.lastEntry = t ? new Date(t).toISOString() : null;
+  return out;
+}
+
 export default async (req) => {
   const syncKey = env("SYNC_KEY");
   if (!syncKey) return json({ error: "SYNC_KEY is not set in Netlify" }, 500);
@@ -59,7 +78,15 @@ export default async (req) => {
     const action = b && b.action;
     if (action === "list") {
       const { blobs } = await store.list({ prefix: "u/" });
-      return json({ players: blobs.map((x) => x.key.slice(2)) });
+      const names = blobs.map((x) => x.key.slice(2));
+      // activity summary only: counts and dates, never scores
+      const activity = {};
+      await Promise.all(names.map(async (n) => {
+        let d = null;
+        try { d = await store.get("d/" + n, { type: "json" }); } catch {}
+        activity[n] = summarise(d);
+      }));
+      return json({ players: names, activity });
     }
     const username = String((b && b.username) || "").trim().toLowerCase();
     if (!NAME_RE.test(username)) return json({ error: "Username: 3 to 30 letters, numbers, - or _" }, 400);
