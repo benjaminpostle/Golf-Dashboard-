@@ -1289,8 +1289,8 @@ function buildLayout(out,temps){ // out: Set of standard hole numbers removed; t
 const BUILTIN_LAYOUTS=[
   {id:'std',name:'Standard (par 72)',holes:STD_LAYOUT},
   {id:'temp-oct26',name:'Temp · H1 out, 5 split 5A/5B',holes:buildLayout(new Set([1,5]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4}])},
-  {id:'temp-oct31',name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',rating:{cr:70,sl:122},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}])},
-  {id:'temp-dec05',name:'Temp · as Oct 31 but 15A long (210 m) (par 70)',rating:{cr:70,sl:122},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}])}
+  {id:'temp-oct31',name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',rating:{cr:70,sl:116},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}])},
+  {id:'temp-dec05',name:'Temp · as Oct 31 but 15A long (210 m) (par 70)',rating:{cr:70,sl:116},holes:buildLayout(new Set([5,6,13,15]),[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}])}
 ];
 
 R.forEach(r=>{
@@ -1321,9 +1321,10 @@ const TEE_RATING={blue:{cr:73,sl:129},white:{cr:71,sl:128}};
 /* GA method: every hole capped at net double bogey = par + 2 + shots received (Daily Handicap, 93% allowance, Pacific stroke index).
    Pickups score the full net double. A round can carry ags (GA's adjusted gross) to use GA's figure exactly. */
 const SI_STD=[5,17,15,7,1,11,9,3,13,4,12,14,18,2,10,16,6,8];
+const TEMP_SI={}; // stroke index for temporary holes (5A, 5B, 15A, 15B) from the temp card; unknown holes count as SI 9
 function puList(r){if(Array.isArray(r.pu))return r.pu.map(x=>String(x).toUpperCase());const m=String(r.note||'').match(/pick-?ups?\b[^.]*?((?:H\d+[AB]?[\s,]*)+)/i);return m?(m[1].match(/H\d+[AB]?/gi)||[]).map(x=>x.slice(1).toUpperCase()):[];}
 function idxAt(r){const d=rDate(r);let v=HCP_HISTORY[0].hcp;HCP_HISTORY.forEach(h=>{if(h.after){const hd=rDate({label:h.after});if(d&&hd&&hd<d)v=h.hcp;}});return v;}
-function siOf(r,i){if(r.away){const L=Array.isArray(r.layout)&&r.layout[i];return L&&L.si?L.si:null;}const h=holeOf(r,i),n=+h;if(String(n)===h&&parOf(r,i)===PAR[n-1])return SI_STD[n-1];return null;}
+function siOf(r,i){if(r.away){const L=Array.isArray(r.layout)&&r.layout[i];return L&&L.si?L.si:null;}const h=holeOf(r,i),n=+h;if(String(n)===h&&parOf(r,i)===PAR[n-1])return SI_STD[n-1];return TEMP_SI[h]||null;}
 function shotsOn(dh,si){if(si==null)si=9;const base=Math.floor(dh/18),rem=dh-base*18;return base+(si<=rem?1:0);}
 function agsOf(r,t){
   if(r.ags!=null)return r.ags;
@@ -1668,8 +1669,8 @@ async function askClaude(messages,opts){
   const loadCustom=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'{}');}catch(e){return {};}};
   const saveCustom=o=>{try{localStorage.setItem(LKEY,JSON.stringify(o));}catch(e){}};
   const BUILTIN_DEF={'temp-oct26':{name:'Temp · H1 out, 5 split 5A/5B',out:[1,5],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4}],rating:{cr:71,sl:124,tees:{blue:{cr:71,sl:124},white:{cr:69,sl:123},red:{cr:67,sl:117}}}},
-    'temp-oct31':{name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:122,tees:{blue:{cr:70,sl:122},red:{cr:66,sl:110}}}},
-    'temp-dec05':{name:'Temp · 15A long tee (210 m), else as Oct 31 (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:122,tees:{blue:{cr:70,sl:122},red:{cr:66,sl:110}}}}};
+    'temp-oct31':{name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:116,tees:{blue:{cr:70,sl:116},red:{cr:66,sl:110}}}},
+    'temp-dec05':{name:'Temp · 15A long tee (210 m), else as Oct 31 (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:116,tees:{blue:{cr:70,sl:116},red:{cr:66,sl:110}}}}};
   function allLayouts(){ // std + built-ins (with any saved edits) + custom
     const c=loadCustom(),list=[{id:'std',name:'Standard',out:[],temps:[],rating:null,builtin:true}];
     Object.entries(BUILTIN_DEF).forEach(([id,d])=>list.push(Object.assign({id,builtin:true},d,c[id]||{})));
@@ -1785,7 +1786,9 @@ async function askClaude(messages,opts){
   const played=i=>H[i].pickup||H[i].s!=null;
   const toPar=i=>{const h=H[i];if(h.pickup)return 2;if(h.s==null)return null;return h.s-LP(i);};
   const strokesAt=i=>{const h=H[i];return (h.pickup||h.s==null)?LP(i)+2:h.s;};
-  const ptsAt=i=>{const h=H[i];if(h.pickup)return 0;const o=toPar(i);if(o==null)return null;return Math.max(0,2+hc()/18-o);};
+  /* shots received on a hole: whole strokes by stroke index (Golf Australia), not handicap/18 spread across every hole */
+  const siAt=i=>{const h=String(LH(i)),n=+h;return LAWAY?(LAY[i].si||9):(String(n)===h&&LP(i)===PAR[n-1])?SI_STD[n-1]:(TEMP_SI[h]||9);};
+  const ptsAt=i=>{const h=H[i];if(h.pickup)return 0;const o=toPar(i);if(o==null)return null;return Math.max(0,2+shotsOn(Math.round(hc()),siAt(i))-o);};
   const girAt=i=>{const h=H[i];if(h.pickup||h.s==null||h.p==null)return null;return (h.s-h.p)<=LP(i)-2;};
   const fmtPar=o=>o==null?'–':o===0?'E':(o>0?'+'+o:String(o));
   const resCls=i=>{const o=toPar(i);if(o==null)return 'empty';if(H[i].pickup||o>=2)return 'db';if(o===1)return 'bg';if(o<0)return 'bd';return '';};
@@ -1859,7 +1862,7 @@ async function askClaude(messages,opts){
     $('ar-t-total').textContent=Math.round(tot);
     { // last few holes: points needed for 36, against what you usually make on those holes
       const el=$('ar-need'),dh=Math.round(hc()),left=[...Array(18).keys()].filter(i=>!played(i)),done=18-left.length;
-      const shots=i=>{const h=String(LH(i)),n=+h,si=LAWAY?(LAY[i].si||9):(String(n)===h&&LP(i)===PAR[n-1])?SI_STD[n-1]:9;return shotsOn(dh,si);};
+      const shots=i=>shotsOn(dh,siAt(i));
       const ptsOf=(over,i)=>Math.max(0,2+shots(i)-over);
       if(LAWAY||!left.length||left.length>6||!done){el.style.display='none';}
       else{
