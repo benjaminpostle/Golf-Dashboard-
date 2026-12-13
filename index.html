@@ -883,10 +883,10 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-club{stroke:#C9D0D5;stroke-width:5;stroke-linecap:round}.tx-ball{fill:#F2F5F3;stroke:#9aa39e;stroke-width:1}
 .tx-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 .tx-mini span{display:block;font:600 11px var(--font);color:var(--ink3)}.tx-mini b{display:block;font:600 18px var(--mono);letter-spacing:-.02em}.tx-mini em{display:block;font:500 10.5px var(--font);color:var(--ink3);font-style:normal}
-.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-ring.lt{stroke:#c9d0d5}.tx-cross{stroke:#111;stroke-width:2.2}
+.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-ring.lt{stroke:#c9d0d5}
 .tx-tick{stroke:var(--ink2);stroke-width:1.2}
-.tx-spark{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:900px){.tx-spark{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tx-sp{padding:12px}.tx-sp .ch{margin-bottom:4px}.tx-spv{font:600 13px var(--mono)}.tx-sp .note{margin:2px 0 0;font-size:11.5px}
+.tx-spark{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:620px){.tx-spark{grid-template-columns:1fr}}
+.tx-sp{padding:14px 16px}.tx-sp .ch{margin-bottom:6px}.tx-spv{font:300 24px var(--font);letter-spacing:-.03em}.tx-sp .note{margin:2px 0 0;font-size:11.5px}
 .tx-bandt{fill:rgba(61,190,122,.12)}.tx-spl{fill:none;stroke:var(--ink2);stroke-width:1.4}.tx-spd{fill:var(--ink2)}.tx-spn{fill:var(--accent);stroke:var(--accent-ink);stroke-width:1}
 .tx-spf{display:flex;justify-content:space-between;font:500 10px var(--mono);color:var(--ink3)}
 .tx-lad{display:flex;flex-direction:column;gap:4px}
@@ -930,6 +930,13 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-arc.med{stroke-width:2.6;filter:drop-shadow(0 0 4px rgba(242,208,75,.45))}
 .tx-dot.new{filter:drop-shadow(0 0 3px rgba(242,208,75,.55))}
 .tx-rung .bar{height:12px;border-radius:6px}.tx-rung .bar i{border-radius:6px}.tx-rung .v{font:500 13px var(--font);font-variant-numeric:tabular-nums}
+.tx-ground{fill:rgba(242,245,243,.035)}.tx-ref{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 4}
+.tx-ball{fill:url(#tx-ballg);stroke:rgba(0,0,0,.25);stroke-width:.8}
+.tx-sps{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.tx-spl{stroke:rgba(242,245,243,.28)!important;stroke-width:1!important}
+.tx-strike{fill:#fff;stroke:rgba(10,12,11,.7);stroke-width:.7}
+.tx-cross{stroke:#fff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.8))}
+.tx-leg{display:flex;align-items:center;gap:8px;font:500 11.5px var(--font);color:var(--ink3);margin:4px 0 2px}.tx-leg i{flex:0 0 110px;height:7px;border-radius:4px;background:linear-gradient(90deg,#2a73f2,#36d1a1,#f4d23c,#f06a2a,#e0302a)}.tx-leg em{margin-left:auto;font-style:normal}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3470,7 +3477,7 @@ function viewShots(){
   const r1=v=>v==null?'–':(Math.round(v*10)/10).toFixed(1),r0=v=>v==null?'–':Math.round(v);
   const tile=(k,v,u,sub,cls)=>`<div class="tx-tile${cls?' '+cls:''}"><span>${k}</span><b>${v}<small>${u||''}</small></b><em>${sub||''}</em></div>`;
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
-  el.innerHTML=`
+  el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
   <div class="panel s12 tx-bar">
     <div class="tx-chips">${clubs.map(c=>`<button class="${c===st.club?'on':''}" data-club="${c}"><b>${txShort(c)}</b><small>${P.by[c].filter(x=>x.full).length}</small></button>`).join('')}</div>
     <div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
@@ -3605,7 +3612,7 @@ function txSideView(full){
   const sh=rad(l),top=[ix-Math.sin(sh)*0-16*Math.sin(sh)-4,iy-92],hs=[ix-3,iy+6];
   const shaftTop=[(ix-4-Math.tan(sh*0.35)*90).toFixed(1),(iy-96).toFixed(1)];
   const head=`M${ix-9},${iy+10}L${ix+3},${iy+10}Q${ix+6},${iy+8} ${(ix+4+Math.sin(sh)*0).toFixed(1)},${iy+2}L${(ix+1-Math.sin(sh)*34).toFixed(1)},${(iy-Math.cos(sh)*34).toFixed(1)}L${(ix-8-Math.sin(sh)*30).toFixed(1)},${(iy-Math.cos(sh)*30).toFixed(1)}Z`;
-  const g=`<line x1="8" x2="${W-8}" y1="${iy+10}" y2="${iy+10}" class="tx-gl"/>
+  const g=`<rect x="8" y="${iy+10}" width="${W-16}" height="22" class="tx-ground"/><line x1="8" x2="${W-8}" y1="${iy+10}" y2="${iy+10}" class="tx-gl"/><line x1="${ix}" x2="${W-8}" y1="${iy}" y2="${iy}" class="tx-ref"/>
    <path d="${txArc(ix,iy,62,104,a,l)}" class="tx-fan acc"/>
    <line x1="${a0x}" y1="${a0y}" x2="${a1x}" y2="${a1y}" class="tx-ln dark"/>
    <line x1="${ix}" y1="${iy}" x2="${l1x}" y2="${l1y}" class="tx-ln acc"/>
@@ -3678,8 +3685,8 @@ function txFace(full){
   if(ok){const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
     const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length),[mx,my]=P(mX,mY,k);
     heat=`<g filter="url(#tx-heat)">${f.map(x=>{const [a,b]=P(x.impX,x.impY,k);return`<circle cx="${a}" cy="${b}" r="9" fill="#000" fill-opacity="${Math.min(.5,6/f.length+.05).toFixed(2)}"/>`;}).join('')}</g>`;
-    mark=`<path d="M${mx-7},${my}h14M${mx},${my-7}v14" class="tx-cross"/>`;
-    stats=`<div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe / heel</span><b>${toe}% / ${heel}%</b><em>more than 10 mm out</em></div></div>`;}
+    mark=f.slice(0,160).map(x=>{const [a,b]=P(x.impX,x.impY,k);return`<circle cx="${a}" cy="${b}" r="2.1" class="tx-strike"/>`;}).join('')+`<path d="M${mx-8},${my}h16M${mx},${my-8}v16" class="tx-cross"/>`;
+    stats=`<div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe · heel</span><b>${toe}·${heel}%</b><em>over 10 mm out</em></div></div>`;}
   const [c0x,c0y]=P(0,0,k);
   const g=`<defs><clipPath id="tx-hc"><path d="${hd.d}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
     <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient>
@@ -3688,7 +3695,7 @@ function txFace(full){
     <g clip-path="url(#tx-hc)">${hd.gr}${heat}</g>
     <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring${metal?' lt':''}"/>${mark}
     <text x="${P(-34,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Toe</text>`;
-  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${model?model+' · ':''}${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>${stats}
+  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${model?model+' · ':''}${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>${ok?'<div class="tx-leg"><span>Fewest</span><i></i><span>Most</span><em>+ median strike</em></div>':''}${stats}
   <p class="note">${ok?'Seen from in front of the face. Red is where most strikes land; the cross is your median strike, the ring 10 mm round the centre.':'Strike location comes from imported SwingSync sessions. '+(f.length?f.length+' strikes so far.':'None in this selection yet.')}</p>`;
 }
 
@@ -3699,7 +3706,7 @@ function txLow(full,aa){
   const W=340,H=150,gy=80,bx=120,k=6,m=txMed(f.map(x=>x.lowPt)),first=Math.round(100*f.filter(x=>x.lowPt>0).length/f.length);
   const X=cm=>(bx+cm*k).toFixed(1);
   const a=(aa??-3)*Math.PI/180,arcL=`M${X(-14)},${(gy-Math.tan(-a)*14*k*0.35-2).toFixed(1)}Q${X(m)},${gy+5} ${X(m+14)},${(gy-14*k*0.08-6).toFixed(1)}`;
-  const g=`<line x1="10" x2="${W-10}" y1="${gy}" y2="${gy}" class="tx-gl"/>${f.map(x=>`<line x1="${X(x.lowPt)}" x2="${X(x.lowPt)}" y1="${gy+8}" y2="${gy+20}" class="tx-tick"/>`).join('')}
+  const g=`<rect x="10" y="${gy}" width="${W-20}" height="44" class="tx-ground"/><line x1="10" x2="${W-10}" y1="${gy}" y2="${gy}" class="tx-gl"/>${f.map(x=>`<line x1="${X(x.lowPt)}" x2="${X(x.lowPt)}" y1="${gy+8}" y2="${gy+20}" class="tx-tick"/>`).join('')}
    <path d="${arcL}" class="tx-ln dark dash"/><circle cx="${bx}" cy="${gy-9}" r="9" class="tx-ball"/>
    <line x1="${X(m)}" x2="${X(m)}" y1="${gy-30}" y2="${gy}" class="tx-ln acc"/><text x="${X(m)}" y="${gy-34}" class="tx-lb acc" text-anchor="middle">Low point</text>
    <text x="${bx}" y="${gy+34}" class="tx-ax" text-anchor="middle">Ball</text><text x="${W-12}" y="${gy+34}" class="tx-ax" text-anchor="end">Target →</text>`;
@@ -3719,12 +3726,12 @@ function txTime(all,tgt){
     ['Face to path','f2p',typeof F2P_TGT!=='undefined'?F2P_TGT:null,v=>`${Math.abs(v).toFixed(1)}° ${Math.abs(v)<.5?'square':Math.sign(v)===H_.draw?'draw':'fade'}`],
     ['Attack angle','aa',tgt?tgt.aa:null,v=>`${v>0?'+':''}${v.toFixed(1)}°`]];
   el.innerHTML=defs.map(([name,k,band,fmt])=>{const s=series(k);if(s.length<2)return'';
-    const vs=s.map(p=>p.v).concat(band||[]),lo=Math.min(...vs)-0.6,hi=Math.max(...vs)+0.6,W=220,H=86;
+    const vs=s.map(p=>p.v).concat(band||[]),lo=Math.min(...vs)-0.6,hi=Math.max(...vs)+0.6,W=320,H=96;
     const X=i=>(8+i*(W-16)/(s.length-1)).toFixed(1),Y=v=>(H-10-(v-lo)/(hi-lo)*(H-20)).toFixed(1);
     const last=s[s.length-1],inB=band?last.v>=band[0]&&last.v<=band[1]:null,drift=last.v-s[0].v;
     return`<div class="panel tx-sp"><div class="ch"><h3>${name}</h3><b class="tx-spv">${fmt(last.v)}</b></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">
       ${band?`<rect x="0" width="${W}" y="${Y(band[1])}" height="${(Y(band[0])-Y(band[1])).toFixed(1)}" class="tx-bandt"/><text x="4" y="${(+Y(band[1])+10).toFixed(1)}" class="tx-ax">Target</text>`:''}
-      <path d="M${s.map((p,i)=>X(i)+','+Y(p.v)).join('L')}" class="tx-spl"/>${s.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===s.length-1?4:2.4}" class="${i===s.length-1?'tx-spn':'tx-spd'}"/>`).join('')}</svg>
+      <path d="M${s.map((p,i)=>X(i)+','+Y(p.v)).join('L')}" class="tx-spl"/><path d="${(()=>{const sm=s.map((p,i)=>{const w=s.slice(Math.max(0,i-2),i+3).map(q=>q.v);return w.reduce((a,b)=>a+b,0)/w.length;});let d='M'+X(0)+','+Y(sm[0]);for(let i=1;i<sm.length;i++){const x0=+X(i-1),x1=+X(i),y0=+Y(sm[i-1]),y1=+Y(sm[i]),mx=(x0+x1)/2;d+=`C${mx},${y0} ${mx},${y1} ${x1},${y1}`;}return d;})()}" class="tx-sps"/>${s.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===s.length-1?4:2.4}" class="${i===s.length-1?'tx-spn':'tx-spd'}"/>`).join('')}</svg>
       <div class="tx-spf"><span>${s[0].d}</span><span>${last.d}</span></div><p class="note">${drift>=0?'+':'−'}${Math.abs(drift).toFixed(1)}° since ${s[0].d}${inB==null?'':inB?' · in the target zone':' · outside the target zone'}</p></div>`;}).join('');
 }
 
