@@ -883,7 +883,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-club{stroke:#C9D0D5;stroke-width:5;stroke-linecap:round}.tx-ball{fill:#F2F5F3;stroke:#9aa39e;stroke-width:1}
 .tx-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 .tx-mini span{display:block;font:600 11px var(--font);color:var(--ink3)}.tx-mini b{display:block;font:600 18px var(--mono);letter-spacing:-.02em}.tx-mini em{display:block;font:500 10.5px var(--font);color:var(--ink3);font-style:normal}
-.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-ring.lt{stroke:#c9d0d5}
+.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-gv.dk{stroke:rgba(255,255,255,.10)}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-ring.lt{stroke:#c9d0d5}
 .tx-tick{stroke:var(--ink2);stroke-width:1.2}
 .tx-spark{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:620px){.tx-spark{grid-template-columns:1fr}}
 .tx-sp{padding:14px 16px}.tx-sp .ch{margin-bottom:6px}.tx-spv{font:300 24px var(--font);letter-spacing:-.03em}.tx-sp .note{margin:2px 0 0;font-size:11.5px}
@@ -3353,9 +3353,9 @@ function viewShots(){
 }
 
 function txHeroHead(club){
-  const type=txHeadType(club),H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(90+sx*x*k).toFixed(1),+(70-y*k).toFixed(1)];
+  const type=txHeadType(club),H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
   const hd=txHead(type,P),metal=type==='driver'||type==='wood';
-  return`<svg class="tx-hhead" viewBox="0 0 180 150" aria-hidden="true"><defs><linearGradient id="tx-hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#aab2b8"/><stop offset="1" stop-color="#5f686f"/></linearGradient><linearGradient id="tx-hc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".6" stop-color="#1a1e21"/><stop offset="1" stop-color="#2c3136"/></linearGradient></defs><path d="${hd.hos}" fill="url(#tx-hs)"/><path d="${hd.d}" fill="url(#tx-${metal?'hc2':'hs'})" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(40,46,50,.35)" stroke-width=".8"')}</svg>`;
+  return`<svg class="tx-hhead" viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="tx-hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#aab2b8"/><stop offset="1" stop-color="#5f686f"/></linearGradient><linearGradient id="tx-hc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".6" stop-color="#1a1e21"/><stop offset="1" stop-color="#2c3136"/></linearGradient></defs>${hd.shaft}<path d="${hd.hos}" fill="url(#tx-${metal?'hc2':'hs'})"/><path d="${hd.d}" fill="url(#tx-${metal?'hc2':'hs'})" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>${hd.ins?`<path d="${hd.ins}" fill="#3e454b" opacity=".9"/>`:''}${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(40,46,50,.35)" stroke-width=".8"')}</svg>`;
 }
 /* ---- trend: last 30 full shots vs the 30 before ---- */
 function txTrend(all,club){
@@ -3495,22 +3495,28 @@ function txTopView(full){
 const CLUB_MODEL={};
 function txHeadType(c){return c==='Driver'?'driver':/Wood|Hybrid/.test(c)?'wood':/°/.test(c)?'wedge':'iron';}
 function txHead(type,P){
+  // face-on silhouettes in mm (toe +x, up +y, face centre at 0,0); generic shapes, no brand detail
   const H={
-    iron:{k:2.2,head:[[-38,-22],[30,-24],'Q',[44,-22],[46,-8],[44,16],'Q',[40,30],[22,30],[-28,24],[-40,18]],hosel:[[-40,18],[-48,62],[-38,64],[-30,24]],gr:[-30,34,-14,16,4]},
-    wedge:{k:2.2,head:[[-36,-22],[26,-24],'Q',[46,-20],[46,6],'Q',[44,32],[16,33],[-26,24],[-38,17]],hosel:[[-38,17],[-46,62],[-36,64],[-28,23]],gr:[-28,36,-16,22,3.2]},
-    wood:{k:1.9,head:[[-46,-14],'Q',[-48,12],[-32,17],[36,19],'Q',[54,16],[52,-4],'Q',[48,-19],[28,-19]],hosel:[[-44,10],[-52,44],[-43,46],[-36,14]],gr:null},
-    driver:{k:1.5,head:[[-54,-24],'Q',[-60,12],[-42,26],[40,30],'Q',[64,24],[62,-4],'Q',[58,-30],[34,-30]],hosel:[[-52,16],[-60,52],[-50,54],[-44,20]],gr:null}
+    iron:{k:2.1,head:[[-30,-18],'Q',[-32,-24],[-23,-24],[28,-25],'Q',[45,-25],[47,-7],'Q',[48,15],[38,25],'Q',[31,31],[20,28],[-23,15],'Q',[-30,13],[-32,7]],
+      hosel:[[-32,7],[-49,58],[-40,62],[-23,15]],shaft:[[-44.5,60],[-58,112]],gr:[-24,36,-18,18,3.6],insert:null},
+    wedge:{k:2.1,head:[[-28,-18],'Q',[-30,-24],[-20,-25],[24,-25],'Q',[47,-23],[47,7],'Q',[46,31],[24,34],'Q',[8,34],[-20,18],'Q',[-28,14],[-30,8]],
+      hosel:[[-30,8],[-48,58],[-39,62],[-20,18]],shaft:[[-43.5,60],[-57,112]],gr:[-22,38,-19,24,2.8],insert:null},
+    wood:{k:1.85,head:[[-48,-4],'Q',[-50,-19],[-26,-20],[34,-20],'Q',[58,-18],[57,2],'Q',[55,19],[32,21],[-20,20],'Q',[-42,18],[-48,6]],
+      hosel:[[-46,6],[-60,40],[-51,44],[-38,16]],shaft:[[-55.5,42],[-72,92]],gr:[-28,40,-12,12,4],insert:[[-30,-14],'Q',[-34,0],[-28,14],[34,15],'Q',[46,0],[36,-14]]},
+    driver:{k:1.45,head:[[-56,-6],'Q',[-58,-30],[-24,-32],[40,-32],'Q',[70,-28],[68,2],'Q',[66,30],[34,33],[-24,31],'Q',[-50,27],[-56,10]],
+      hosel:[[-54,10],[-68,46],[-59,50],[-46,22]],shaft:[[-63.5,48],[-82,104]],gr:[-34,46,-16,18,5],insert:[[-36,-24],'Q',[-42,0],[-34,24],[42,26],'Q',[58,0],[44,-24]]}
   }[type];
-  let d='',i=0;const pt=t=>P(t[0],t[1],H.k).join(',');
-  while(i<H.head.length){const t=H.head[i];if(t==='Q'){d+='Q'+pt(H.head[i+1])+' '+pt(H.head[i+2]);i+=3;}else{d+=(d?'L':'M')+pt(t);i++;}}
-  d+='Z';
-  const hos='M'+H.hosel.map(t=>P(t[0],t[1],H.k).join(',')).join('L')+'Z';
-  let gr='';if(H.gr){const [x0,x1,y0,y1,st]=H.gr;for(let y=y0;y<=y1;y+=st)gr+=`<line x1="${P(x0,y,H.k)[0]}" x2="${P(x1,y,H.k)[0]}" y1="${P(0,y,H.k)[1]}" y2="${P(0,y,H.k)[1]}" class="tx-gv"/>`;}
-  return{d,hos,gr,k:H.k};
+  const pt=t=>P(t[0],t[1],H.k).join(',');
+  const path=arr=>{let d='',i=0;while(i<arr.length){const t=arr[i];if(t==='Q'){d+='Q'+pt(arr[i+1])+' '+pt(arr[i+2]);i+=3;}else{d+=(d?'L':'M')+pt(t);i++;}}return d+'Z';};
+  const d=path(H.head),hos='M'+H.hosel.map(pt).join('L')+'Z',ins=H.insert?path(H.insert):'';
+  const [s0,s1]=H.shaft.map(t=>P(t[0],t[1],H.k));
+  const shaft=`<line x1="${s0[0]}" y1="${s0[1]}" x2="${s1[0]}" y2="${s1[1]}" stroke="#2b3034" stroke-width="${(6*H.k/2).toFixed(1)}" stroke-linecap="round"/><line x1="${s0[0]}" y1="${s0[1]}" x2="${((s0[0]*3+s1[0])/4).toFixed(1)}" y2="${((s0[1]*3+s1[1])/4).toFixed(1)}" stroke="#0e1012" stroke-width="${(7.5*H.k/2).toFixed(1)}" stroke-linecap="round"/>`;
+  let gr='';if(H.gr){const [x0,x1,y0,y1,st]=H.gr;for(let y=y0;y<=y1;y+=st)gr+=`<line x1="${P(x0,y,H.k)[0]}" x2="${P(x1,y,H.k)[0]}" y1="${P(0,y,H.k)[1]}" y2="${P(0,y,H.k)[1]}" class="tx-gv${type==='wood'||type==='driver'?' dk':''}"/>`;}
+  return{d,hos,gr,k:H.k,shaft,ins};
 }
 function txFace(full){
   const el=$id('tx-face'),club=txState().club||'',type=txHeadType(club),f=full.filter(x=>x.impX!=null&&x.impY!=null);
-  const H_=txHand(),W=340,H=230,cx=172,cy=112;
+  const H_=txHand(),W=340,H=250,cx=182,cy=140;
   // seen from in front of the face: a right-hander's toe is on the right, a left-hander's on the left
   const sx=H_.L?-1:1,P=(x,y,k)=>[+(cx+sx*x*k).toFixed(1),+(cy-y*k).toFixed(1)];
   const hd=txHead(type,P),k=hd.k,metal=type==='driver'||type==='wood';
@@ -3525,8 +3531,9 @@ function txFace(full){
   const [c0x,c0y]=P(0,0,k);
   const g=`<defs><clipPath id="tx-hc"><path d="${hd.d}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
     <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient>
-    <linearGradient id="tx-carbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4046"/><stop offset=".55" stop-color="#1d2125"/><stop offset="1" stop-color="#2b3035"/></linearGradient></defs>
-    <path d="${hd.hos}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1"/><path d="${hd.d}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#8a939a':'#5d656c'}" stroke-width="1.2"/>
+    <linearGradient id="tx-carbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".35" stop-color="#22272b"/><stop offset="1" stop-color="#15181b"/></linearGradient>
+    <linearGradient id="tx-face2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d767d"/><stop offset=".6" stop-color="#454c52"/><stop offset="1" stop-color="#30363b"/></linearGradient></defs>
+    ${hd.shaft}<path d="${hd.hos}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#6b7379':'#5d656c'}" stroke-width="1"/><path d="${hd.d}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#9aa3aa':'#5d656c'}" stroke-width="1.3"/>${hd.ins?`<path d="${hd.ins}" fill="url(#tx-face2)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>`:''}
     <g clip-path="url(#tx-hc)">${hd.gr}${heat}</g>
     <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring${metal?' lt':''}"/>${mark}
     <text x="${P(-34,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Toe</text>`;
