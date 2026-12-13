@@ -966,12 +966,12 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 #ar-modal .ar-sub,#ar-modal .ar-hint,#ar-modal .rs-hint{font-size:11px;color:var(--ink3)}
 /* score buttons: outlined chips, mono numbers; selected = lime outline + tint */
 #ar-scores button{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--ink)!important}
-#ar-scores button b,#ar-scores button{font-family:var(--mono)}
+
 #ar-scores button.on,#ar-scores button.sel,#ar-scores button[aria-pressed="true"]{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
 .ar-sv{font:600 30px var(--mono)!important;letter-spacing:-.05em}
 .ar-sum{font:500 11px var(--mono)!important;color:var(--ink3)}.ar-sum b{color:var(--ink);font-weight:600}
 /* chips and fairway / putt buttons */
-#ar-modal .ar-chip,#ar-modal .fwb,#ar-putts button,#ar-modal .rs-quick .ar-chip{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:9px!important;color:var(--ink2)!important;font-family:var(--mono)!important;box-shadow:none!important}
+#ar-modal .ar-chip,#ar-modal .fwb,#ar-putts button,#ar-modal .rs-quick .ar-chip{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:9px!important;color:var(--ink2)!important;font-family:var(--font)!important;box-shadow:none!important}
 #ar-modal .ar-chip.on,#ar-modal .ar-chip.sel,#ar-modal .fwb.on,#ar-modal .fwb.sel,#ar-putts button.on,#ar-putts button.sel{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
 #ar-modal .fwb.hit{border-color:var(--accent-line)!important}
 #ar-modal .circ{background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}
@@ -989,6 +989,22 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .rs-go{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:12px!important}
 #ar-modal .seg{background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #ar-modal .seg button.on{background:var(--panel3);color:var(--ink)}
+/* type rule: Space Grotesk = titles · IBM Plex Mono = numbers and small uppercase labels · Inter = every word */
+#ar-modal{font-family:var(--font)}
+#ar-scores button b{font:600 24px/1.1 var(--mono)!important;letter-spacing:-.03em}
+#ar-scores button small{font:500 11px var(--font)!important;letter-spacing:0;text-transform:none}
+#ar-modal .fwb{font:600 13px var(--font)!important;letter-spacing:.02em}
+#ar-putts button{font:600 22px var(--mono)!important}
+#ar-putts button[data-putts="chip"]{font:600 11.5px/1.2 var(--font)!important}
+#ar-modal .ar-sum{font:500 12px var(--font)!important}#ar-modal .ar-sum b{font:600 14px var(--mono)!important}
+#ar-modal .ar-tag{font:600 11.5px var(--font)!important;letter-spacing:0;text-transform:none}
+#ar-modal .ar-tag b{font-family:var(--mono)!important;font-weight:600!important}
+#ar-modal .ar-mini{font:600 10px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+#ar-modal .ar-num{font:600 24px var(--mono)!important}
+#ar-modal summary{font:600 13.5px var(--font)}
+#ar-modal .rs-detchip b{font-weight:600}
+/* app-wide: big numbers use the number font (DESIGN.md type rule) */
+.big,.num,.fv,.dd,div.v,div.m,.cm-holes b,.ar-sv,.nines .nk b,.cm-k .kpi b,.pr-habit .c b,div.c>div>b{font-family:var(--mono)!important;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
