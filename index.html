@@ -810,6 +810,18 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .cm-ld{stroke:rgba(10,30,15,.55);stroke-width:.5;fill:#fff}.cm-ld.fw,.cm-ld.green,.cm-ld.fringe{fill:var(--accent)}.cm-ld.sand{fill:#e7c983}.cm-ld.water,.cm-ld.trees{fill:#ff5a4f}
 .cm-flg line{stroke:#10231a;stroke-width:1.1}.cm-flg path{fill:var(--accent);stroke:#10231a;stroke-width:.5}.cm-flg circle{fill:#10231a}
 .cm-stage.art .cm-tee{fill:#a8d97a;stroke:#d4f0b0;stroke-width:.9}.cm-stage.art .cm-tee.on{fill:#c2e79a;stroke:#f5d64e;stroke-width:1.6;filter:none}
+.cm-stage.art{position:relative}
+.cm-hd{position:absolute;left:12px;top:12px;z-index:2;display:flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:14px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 6px 18px rgba(20,40,20,.16),inset 0 0 0 1px rgba(255,255,255,.7);color:#10231a}
+.cm-hd b{font-size:30px;line-height:1;font-weight:800;letter-spacing:-.04em}.cm-hd span{font-size:11.5px;line-height:1.25;font-weight:650;color:#3d5142}
+.cm-hx{position:absolute;right:12px;top:12px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;padding:6px 11px;border-radius:14px;background:rgba(16,35,26,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:0 6px 18px rgba(20,40,20,.2)}
+.cm-hx b{font-size:20px;line-height:1.1;color:#f5d64e;font-weight:800}.cm-hx small{font-size:10.5px;opacity:.75;font-weight:600}
+.cm-nav{position:absolute;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#10231a;font:700 24px/1 var(--font);box-shadow:0 4px 14px rgba(20,40,20,.18);cursor:pointer}.cm-nav.p{left:12px}.cm-nav.n{right:12px}
+.cm-tip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;font-size:11.5px;font-weight:650;color:#10231a;background:rgba(255,255,255,.66);padding:5px 10px;border-radius:99px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cm-fly{fill:none;stroke:#fff6b8;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cmfly .9s .15s cubic-bezier(.3,.6,.3,1) forwards;filter:drop-shadow(0 0 2px rgba(245,214,78,.9))}
+@keyframes cmfly{70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.cm-ld{opacity:0;animation:cmpop .35s forwards;transform-box:fill-box;transform-origin:center}@keyframes cmpop{from{opacity:0;transform:scale(.2)}to{opacity:1}}
+.cm-ms{fill:none;stroke:#fff;stroke-width:1.4;stroke-dasharray:3 2.5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}.cm-mp{fill:#fff;stroke:#10231a;stroke-width:1.4}
+@media (prefers-reduced-motion:reduce){.cm-fly{display:none}.cm-ld{animation:none;opacity:1}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -4030,7 +4042,7 @@ function crsArtSvg(h,tee,top,st,clubs){
   const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
   const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  const x0=Math.min(...xs,-46)-34,x1=Math.max(...xs,46)+34,y0=Math.min(...ys)-30,y1=Math.max(...ys)+(st.d3?64:34);
+  const x0=Math.min(...xs,-46)-34,x1=Math.max(...xs,46)+34,y0=Math.min(...ys)-62,y1=Math.max(...ys)+(st.d3?84:58);
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
@@ -4044,7 +4056,7 @@ function crsArtSvg(h,tee,top,st,clubs){
   let g=`<defs>
     <mask id="cm-m"><g fill="#fff" stroke="#fff">${body}</g></mask>
     <pattern id="cm-rgh" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3d7a36"/><circle cx="1.2" cy="1.6" r=".55" fill="#4a8b40"/><circle cx="4.4" cy="4.6" r=".5" fill="#33692f"/><circle cx="4.8" cy="1" r=".4" fill="#4f9145"/><circle cx="2" cy="4.8" r=".45" fill="#30652d"/></pattern>
-    <pattern id="cm-str" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="12" height="12" fill="#86c25a"/><rect width="6" height="12" fill="#93cb66"/></pattern>
+    <pattern id="cm-str" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#84c158"/><rect width="7" height="7" fill="#94cc68"/><rect x="7" y="7" width="7" height="7" fill="#94cc68"/></pattern>
     <pattern id="cm-gstr" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.4" height="3.4" fill="#a3d872"/><rect width="1.7" height="3.4" fill="#afe07e"/></pattern>
     <radialGradient id="cm-tr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#7fb565"/><stop offset=".5" stop-color="#44803c"/><stop offset="1" stop-color="#265229"/></radialGradient>
     <radialGradient id="cm-tr2" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#6aa45c"/><stop offset=".55" stop-color="#346d36"/><stop offset="1" stop-color="#1c4223"/></radialGradient>
@@ -4054,6 +4066,9 @@ function crsArtSvg(h,tee,top,st,clubs){
     <filter id="cm-ds" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2a3a20" flood-opacity=".38"/></filter>
     <filter id="cm-tsh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
     <filter id="cm-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".5" dy="1" stdDeviation=".7" flood-color="#173016" flood-opacity=".35"/></filter>
+    <filter id="cm-heat" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.2"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 1 1 1"/><feFuncG type="table" tableValues="0 .85 .55 .25"/><feFuncB type="table" tableValues="0 .2 .1 .1"/><feFuncA type="table" tableValues="0 .5 .72 .85"/></feComponentTransfer></filter>
+    <filter id="cm-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+    <linearGradient id="cm-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".30"/><stop offset=".45" stop-color="#fff6d8" stop-opacity="0"/><stop offset=".7" stop-color="#0b2410" stop-opacity="0"/><stop offset="1" stop-color="#0b2410" stop-opacity=".28"/></linearGradient>
   </defs>`;
   // shadow + darker rim, then the rough
   g+=`<g filter="url(#cm-ds)"><g fill="#2c5c2b" stroke="#2c5c2b" transform="translate(0,.8)">${body}</g></g>`;
@@ -4080,8 +4095,10 @@ function crsArtSvg(h,tee,top,st,clubs){
   // trees, back to front, with a soft cast shadow
   const trees=crsTrees(h,line).map(t=>{const [x,y]=S(t);return[x,y,t[2]];}).sort((a,b)=>a[1]-b[1]);
   g+=`<g filter="url(#cm-tsh)" opacity=".42">${trees.map(([x,y,r])=>`<circle cx="${(x+r*.45).toFixed(1)}" cy="${(y+r*.6).toFixed(1)}" r="${(r*1.02).toFixed(1)}" fill="#0f2a12"/>`).join('')}</g>`;
-  g+=trees.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="url(#cm-tr${i%3?'':'2'})" stroke="#1f4524" stroke-width=".35"/><circle cx="${(x-r*.28).toFixed(1)}" cy="${(y-r*.32).toFixed(1)}" r="${(r*.42).toFixed(1)}" fill="#a8d488" opacity=".22"/>`).join('');
-  g+=`</g>`;
+  const trnd=crsRand(+h.n*131);
+  g+=trees.map(([x,y,r],i)=>{const f=`url(#cm-tr${i%3?'':'2'})`;let o='';const k=r>4.6?3:2;for(let j=0;j<k;j++){const a=trnd()*6.283,d=r*.42,rr=r*(.55+trnd()*.15);o+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" fill="${f}"/>`;}
+    return o+`<circle cx="${x}" cy="${y}" r="${(r*.78).toFixed(1)}" fill="${f}"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.34).toFixed(1)}" r="${(r*.36).toFixed(1)}" fill="#b6dc92" opacity=".26"/>`;}).join('');
+  g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="url(#cm-sun)" style="mix-blend-mode:soft-light"/><rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" filter="url(#cm-grain)" opacity=".09"/></g>`;
   let LND=null;if(top){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),sd=top.m.sMean*sp*0.6+A.drift;LND=S([tee[0]+dx/L*(A.carry+A.roll)+dy/L*sd,tee[1]+dy/L*(A.carry+A.roll)-dx/L*sd]);}
   // distances to the middle of the green
   [100,150,200,250].forEach(d=>{const s=len-d;if(s<30)return;const [x,y]=S(crsAlong(line,s));if(LND&&Math.hypot(x-LND[0],y-LND[1])<16)return;g+=lbl(x-5,y+3.4,d,'',"end")+`<circle class="cm-mk" cx="${x}" cy="${y}" r="2.4"/>`;});
@@ -4091,8 +4108,10 @@ function crsArtSvg(h,tee,top,st,clubs){
     const sd=top.m.sMean*sp*0.6+A.drift,land=[tee[0]+ux*(A.carry+A.roll)+uy*sd,tee[1]+uy*(A.carry+A.roll)-ux*sd],[lx,ly]=S(land);
     const mean=[tee[0]+ux*A.carry+uy*sd,tee[1]+uy*A.carry-ux*sd],[ex,ey]=S(mean),rot=(Math.atan2(dx,dy)-ang)*180/Math.PI;
     g+=`<ellipse cx="${ex}" cy="${ey}" rx="${(2*top.m.sSD*sp).toFixed(1)}" ry="${(2*top.m.cSD*sp*.9).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${ex} ${ey})" fill="url(#cm-eg)"/>`;
-    g+=`<path class="cm-tsh" d="M${tS[0]},${tS[1]}L${lx},${ly}"/>`;
-    g+=sim.pts.filter((_,i)=>i%3===0).map(({p,lie})=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.75"/>`;}).join('');
+    g+=`<g filter="url(#cm-heat)">${sim.pts.map(({p})=>{const [x,y]=S(p);return`<circle cx="${x}" cy="${y}" r="3.2" fill="#000" fill-opacity=".09"/>`;}).join('')}</g>`;
+    const bend=Math.max(-14,Math.min(14,-(top.m.sMean||0)*0.6-6)),cxq=(tS[0]+lx)/2+bend,cyq=(tS[1]+ly)/2;
+    g+=`<path class="cm-tsh" d="M${tS[0]},${tS[1]}Q${cxq.toFixed(1)},${cyq.toFixed(1)} ${lx},${ly}"/><path class="cm-fly" pathLength="1" d="M${tS[0]},${tS[1]}Q${cxq.toFixed(1)},${cyq.toFixed(1)} ${lx},${ly}"/>`;
+    g+=sim.pts.filter((_,i)=>i%4===0).map(({p,lie},i)=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" style="animation-delay:${(0.55+i*0.006).toFixed(3)}s" cx="${x}" cy="${y}" r="1.6"/>`;}).join('');
     g+=`<circle class="cm-ring" cx="${lx}" cy="${ly}" r="6.5"/><circle cx="${lx}" cy="${ly}" r="1.6" fill="#fff"/>`;
     g+=lbl(lx+10,ly+3.6,`${sh(top.m.club)} ${Math.round(A.carry)}`,'big');
     const left=Math.round(Math.hypot(gc[0]-land[0],gc[1]-land[1]));
@@ -4107,7 +4126,15 @@ function crsArtSvg(h,tee,top,st,clubs){
   h.water.concat(h.bunkers).forEach(B=>{const c=CRS.cen(B);if(crsPolyD(c,h.green)<22)return;const far=Math.round(Math.max(...B.map(p=>Math.hypot(p[0]-tee[0],p[1]-tee[1]))));if(far<70)return;
     const xsB=B.map(p=>S(p)[0]),[cx,cy]=S(c);const right=cx>W/2;g+=lbl(right?Math.max(...xsB)+3:Math.min(...xsB)-3,cy+3,far,'hz',right?'start':'end');});
   g+=`<g transform="translate(${gS[0]},${gS[1]})" class="cm-flg"><ellipse cx="2" cy=".6" rx="3" ry="1" fill="#173016" opacity=".3"/><line y2="-18"/><path d="M0,-18L11,-14.2L0,-10.4Z"/><circle r="1.5"/></g>`;
-  return `<div class="cm-stage art${st.d3?' d3':''}"><svg class="cm-svg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+  g+=`<g id="cm-meas"></g>`;
+  const head=`<div class="cm-hd"><b>${h.n}</b><span>Par ${h.par}<br>${Math.round(len)} m</span></div>${top?`<div class="cm-hx"><small>Plan</small><b>${sh(top.m.club)}</b><small>exp ${top.exp.toFixed(2)}</small></div>`:''}<button class="cm-nav p" data-step="-1" aria-label="Previous hole">‹</button><button class="cm-nav n" data-step="1" aria-label="Next hole">›</button><div class="cm-tip">Tap the map to measure</div>`;
+  return `<div class="cm-stage art${st.d3?' d3':''}">${head}<svg class="cm-svg" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+}
+function crsMeasure(svg,ev){
+  const [ca,sa,x0,y1,tx,ty,gx,gy]=svg.dataset.geo.split(',').map(Number);const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
+  const qx=q.x+x0,qy=y1-q.y,w=[tx+ca*qx+sa*qy,ty-sa*qx+ca*qy];const dT=Math.round(Math.hypot(w[0]-tx,w[1]-ty)),dG=Math.round(Math.hypot(w[0]-gx,w[1]-gy));
+  const S=(X,Y)=>{const x=X-tx,y=Y-ty;return[(x*ca-y*sa-x0).toFixed(1),(y1-(x*sa+y*ca)).toFixed(1)];};const [a,b]=S(tx,ty),[c,d]=S(gx,gy);
+  svg.querySelector('#cm-meas').innerHTML=`<path class="cm-ms" d="M${a},${b}L${q.x.toFixed(1)},${q.y.toFixed(1)}L${c},${d}"/><circle class="cm-mp" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="4"/><text class="cm-lbl big" x="${(q.x+7).toFixed(1)}" y="${(q.y-2).toFixed(1)}">${dT} m</text><text class="cm-lbl" x="${(q.x+7).toFixed(1)}" y="${(q.y+9).toFixed(1)}">${dG} to pin</text>`;
 }
 function crsHazards(h,tee){
   const gc=h.gc,dx=gc[0]-tee[0],dy=gc[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
@@ -4186,6 +4213,8 @@ function renderCourse(){
   // wiring
   pg.querySelectorAll('#cm-holes button').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-vt button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='d3'||v==='top')st.d3=v==='d3';else st.sat=v==='sat';crsSave(st);renderCourse();});
+  pg.querySelectorAll('.cm-stage.art .cm-svg').forEach(sv=>sv.addEventListener('click',e=>{if(e.target.closest('.cm-tee'))return;crsMeasure(sv,e);const t=pg.querySelector('.cm-tip');if(t)t.remove();}));
+  pg.querySelectorAll('.cm-nav').forEach(b=>b.onclick=()=>{const i=ids.indexOf(st.hole);st.hole=ids[(i+(+b.dataset.step)+ids.length)%ids.length];crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-tee').forEach(t=>t.onclick=()=>{st.tee[st.hole]=+t.dataset.tee;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-bag button').forEach(b=>b.onclick=()=>{const c=b.dataset.club;st.off=(st.off||[]).includes(c)?st.off.filter(x=>x!==c):(st.off||[]).concat(c);crsSave(st);renderCourse();});
   const sl=(id,k,lab,fmt)=>{const i=$id(id);i.oninput=()=>{$id(lab).textContent=fmt(+i.value);};i.onchange=()=>{st[k]=+i.value;crsSave(st);renderCourse();};};
