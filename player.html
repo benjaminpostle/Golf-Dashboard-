@@ -3431,7 +3431,7 @@ function viewShots(){
 
 function txHeroHead(club){
   const t0=txHeadType(club);if(typeof CLUB_PHOTO!=='undefined'&&CLUB_PHOTO[t0])return`<img class="tx-hhead tx-hphoto" src="${CLUB_PHOTO[t0].src}" alt="">`;
-  const type=t0,H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
+  const type=t0,H_=txHand(),sx=H_.L?1:-1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
   const hd=txHead(type,P),metal=type==='driver'||type==='wood';
   const art=txHeadArt(type,hd,P,'txh');
   return`<svg class="tx-hhead" viewBox="0 0 190 190" aria-hidden="true"><defs>${art.defs}</defs>${art.body}</svg>`;
@@ -3572,7 +3572,7 @@ function txTopView(full){
 /* ---- impact on the face: heat map on a head drawn for the club type ---- */
 // the player's own clubs, shown as a plain caption (no logos or brand artwork)
 const CLUB_MODEL={};
-// generic unbranded club renders (made in ChatGPT), cut out and mirrored for a lefty; cx/cy = face centre in px, ppm = px per mm
+// generic unbranded club renders (made in ChatGPT), cut out; shown as a lefty sees them face-on; cx/cy = face centre in px, ppm = px per mm
 const CLUB_PHOTO={};
 function txHeadType(c){return c==='Driver'?'driver':/Wood|Hybrid/.test(c)?'wood':/°/.test(c)?'wedge':'iron';}
 function txHead(type,P){
@@ -3646,8 +3646,8 @@ function txHeatImg(f,P,W,H,k){
 }
 function txFacePhoto(el,club,type,f,model){
   const ph=CLUB_PHOTO[type],W=340,s=Math.min(W/ph.w,250/ph.h),H=Math.round(ph.h*s)+34,ox=(W-ph.w*s)/2,oy=4;
-  // images are mirrored for a lefty: toe on the left, so toe (+impX) maps to the left
-  const P=(x,y)=>[+(ox+(ph.cx-x*ph.ppm)*s).toFixed(1),+(oy+(ph.cy-y*ph.ppm)*s).toFixed(1)],k=ph.ppm*s;
+  // a lefty's club seen face-on has the hosel on the left and the toe on the right, so toe (+impX) maps right
+  const P=(x,y)=>[+(ox+(ph.cx+x*ph.ppm)*s).toFixed(1),+(oy+(ph.cy-y*ph.ppm)*s).toFixed(1)],k=ph.ppm*s;
   const ok=f.length>=5;let heat='',mark='',stats='';
   if(ok){const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
     const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length),[mx,my]=P(mX,mY);
@@ -3667,7 +3667,7 @@ function txFace(full){
   if(typeof CLUB_PHOTO!=='undefined'&&CLUB_PHOTO[type]){const model=CLUB_MODEL[club]||(type==='iron'?CLUB_MODEL.IRONS:'')||'';return txFacePhoto(el,club,type,f,model);}
   const H_=txHand(),W=340,H=250,cx=182,cy=140;
   // seen from in front of the face: a right-hander's toe is on the right, a left-hander's on the left
-  const sx=H_.L?-1:1,P=(x,y,k)=>[+(cx+sx*x*k).toFixed(1),+(cy-y*k).toFixed(1)];
+  const sx=H_.L?1:-1,P=(x,y,k)=>[+(cx+sx*x*k).toFixed(1),+(cy-y*k).toFixed(1)];
   const hd=txHead(type,P),k=hd.k,metal=type==='driver'||type==='wood';
   const model=CLUB_MODEL[club]||(type==='iron'&&!/Hybrid/.test(club)?CLUB_MODEL.IRONS:'')||'';
   const ok=f.length>=5;
