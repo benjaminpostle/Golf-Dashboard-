@@ -799,10 +799,22 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .cm-flag line{stroke:#fff;stroke-width:1.2}.cm-flag path{fill:#ff4d4d}.cm-flag circle{fill:#fff}.cm-flag{filter:url(#cm-sh)}
 .cm-vig{pointer-events:none}
 .cm-n circle{fill:rgba(8,14,11,.55);stroke:rgba(255,255,255,.3);stroke-width:.6}.cm-n path{fill:#fff}
+.cm-stage.art{background:none;overflow:visible;margin:0}
+.cm-stage.art.d3{overflow:hidden}
+.cm-lbl{font:700 8.6px var(--font);fill:#10231a;stroke:#fff;stroke-width:2.8px;paint-order:stroke;stroke-linejoin:round;font-variant-numeric:tabular-nums;pointer-events:none}
+.cm-lbl.big{font-size:11px}.cm-lbl.hz{font-size:7.6px;fill:#5b4413}
+.cm-mk{fill:#fff;stroke:#10231a;stroke-width:1}
+.cm-tsh{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 3.5;fill:none;stroke-linecap:round}
+.cm-nsh{stroke:#fff;stroke-width:1.5;stroke-dasharray:1.2 3.2;fill:none;stroke-linecap:round}
+.cm-ring{fill:none;stroke:var(--accent);stroke-width:1.8}
+.cm-ld{stroke:rgba(10,30,15,.55);stroke-width:.5;fill:#fff}.cm-ld.fw,.cm-ld.green,.cm-ld.fringe{fill:var(--accent)}.cm-ld.sand{fill:#e7c983}.cm-ld.water,.cm-ld.trees{fill:#ff5a4f}
+.cm-flg line{stroke:#10231a;stroke-width:1.1}.cm-flg path{fill:var(--accent);stroke:#10231a;stroke-width:.5}.cm-flg circle{fill:#10231a}
+.cm-stage.art .cm-tee{fill:#a5d673;stroke:#c9ec9e;stroke-width:.8}.cm-stage.art .cm-tee.on{fill:var(--accent);stroke:#fff;filter:none}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
 .cm-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cm-key .k-g,.cm-key .k-r,.cm-key .k-s,.cm-key .k-t{border-radius:50%;width:8px;height:8px;border:1px solid rgba(0,0,0,.35)}.cm-key .k-g{background:var(--accent)}.cm-key .k-r{background:#fff}.cm-key .k-s{background:#e7c983}.cm-key .k-t{background:#ff5a4f}
 .cm-key .k-fw{background:#ff5c52;border-radius:50%;width:7px;height:7px}.cm-key .k-dot{background:var(--ink);border-radius:50%;width:7px;height:7px}.cm-key .k-ell{border:1.5px dashed var(--accent)}
 .cm-k{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:700px){.cm-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cm-k .kpi{display:flex;flex-direction:column;gap:2px;padding:12px 14px}.cm-k .kpi span{font-size:12px;color:var(--ink3)}.cm-k .kpi b{font-size:22px;font-weight:650;letter-spacing:-.02em}.cm-k .kpi small{font-size:11.5px;color:var(--ink3)}
@@ -3811,7 +3823,7 @@ function crsClubs(){
 
 /* ---- settings ---- */
 const CRS_KEY='pe_course_v1';
-function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:true,sat:true};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
+function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:true,sat:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
 function crsSave(s){try{localStorage.setItem(CRS_KEY,JSON.stringify(s));}catch(e){}}
 
 /* ---- shot model ---- */
@@ -3882,8 +3894,8 @@ function crsHoleSvg(h,tee,top,st,clubs){
   const R=p=>{const x=p[0]-tee[0],y=p[1]-tee[1];return[x*ca-y*sa,x*sa+y*ca];};
   const all=[tee,...h.line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat(),...h.tees.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  const pad=34,x0=Math.min(...xs,-55)-pad,x1=Math.max(...xs,55)+pad,y0=Math.min(...ys)-pad*0.8,y1=Math.max(...ys)+pad*(st.d3!==false?3:1.4);
-  const W=x1-x0,H=y1-y0,sat=st.sat!==false;
+  const pad=34,x0=Math.min(...xs,-55)-pad,x1=Math.max(...xs,55)+pad,y0=Math.min(...ys)-pad*0.8,y1=Math.max(...ys)+pad*(st.d3?3:1.4);
+  const W=x1-x0,H=y1-y0,sat=true;
   const S=p=>{const q=R(p);return[(q[0]-x0).toFixed(1),(y1-q[1]).toFixed(1)];};
   const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
   const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
@@ -3931,7 +3943,105 @@ function crsHoleSvg(h,tee,top,st,clubs){
   g+=chip(+gx,+gy+(gd.front>0?gd.front+16:18),`${mid-gd.front} · ${mid} · ${mid+gd.back}`,'grn');
   g+=`<rect class="cm-vig" width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="url(#cm-vg)"/><rect class="cm-vig" width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="url(#cm-vr)"/>`;
   const na=-ang;g+=`<g transform="translate(${(W-18).toFixed(0)},20) rotate(${(na*180/Math.PI).toFixed(1)})" class="cm-n"><circle r="10"/><path d="M0,-7L3.2,3.5L0,1.5L-3.2,3.5Z"/></g>`;
-  return `<div class="cm-stage${st.d3!==false?' d3':''}"><svg class="cm-svg${sat?' sat':''}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+  return `<div class="cm-stage${st.d3?' d3':''}"><svg class="cm-svg${sat?' sat':''}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+}
+// illustrated hole: textured rough, striped fairway, shaded trees, bunker lips, outlined labels
+function crsRand(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function crsTrees(h,line){
+  const rnd=crsRand(+h.n*7919),out=[];const len=crsLen(line);
+  const others=Object.values(CRS.H).filter(o=>o!==h);
+  const bad=p=>{
+    if(CRS.lineD(p,line)<17)return true;
+    if(h.fw.some(P=>crsPolyD(p,P)<4))return true;
+    if(crsPolyD(p,h.green)<9)return true;
+    if(h.bunkers.some(P=>crsPolyD(p,P)<4)||h.water.some(P=>crsPolyD(p,P)<4))return true;
+    if(h.tees.some(P=>crsPolyD(p,P.length>2?P:[P[0],P[0],P[0]])<6))return true;
+    if(others.some(o=>CRS.lineD(p,o.line)<14))return true;
+    return out.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<(t[2]+4.2)*0.82);
+  };
+  for(let s=-10;s<=len+22;s+=5.6){
+    const a=crsAlong(line,Math.max(0,Math.min(len,s))),b=crsAlong(line,Math.max(0,Math.min(len,s+1)));
+    let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+    [-1,1].forEach(side=>{for(let k=0;k<2;k++){if(rnd()<0.35)continue;
+      const r=4+rnd()*3.2,off=side*(23+rnd()*(19-r)),along=(rnd()-0.5)*5;
+      const p=[a[0]+dy*off+dx*along,a[1]-dx*off+dy*along];if(!bad(p))out.push([p[0],p[1],r]);}});
+  }
+  return out;
+}
+function crsArtSvg(h,tee,top,st,clubs){
+  const gc=h.gc,ang=Math.atan2(gc[0]-tee[0],gc[1]-tee[1]),ca=Math.cos(ang),sa=Math.sin(ang);
+  const R=p=>{const x=p[0]-tee[0],y=p[1]-tee[1];return[x*ca-y*sa,x*sa+y*ca];};
+  const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
+  const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat()].map(R);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const x0=Math.min(...xs,-50)-38,x1=Math.max(...xs,50)+38,y0=Math.min(...ys)-38,y1=Math.max(...ys)+(st.d3?70:40);
+  const W=x1-x0,H=y1-y0;
+  const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
+  const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
+  const pl=L=>'M'+L.map(S).map(q=>q.join(',')).join('L');
+  const lbl=(x,y,t,cls,anchor)=>`<text class="cm-lbl ${cls||''}" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${anchor?` text-anchor="${anchor}"`:''}>${t}</text>`;
+  const sh=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','PW':'PW'}[t]||t.replace(' Iron','i'));
+  let g=`<defs>
+    <pattern id="cm-str" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="9" height="9" fill="#8fc75c"/><rect width="4.5" height="9" fill="#9dd168"/></pattern>
+    <pattern id="cm-gstr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3" height="3" fill="#a7da72"/><rect width="1.5" height="3" fill="#b3e17f"/></pattern>
+    <pattern id="cm-rgh" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#3f7d3a"/><circle cx="1.5" cy="2" r=".7" fill="#4a8c41"/><circle cx="5" cy="5.5" r=".6" fill="#376f33"/><circle cx="5.5" cy="1" r=".5" fill="#4d9044"/><circle cx="2.5" cy="5.8" r=".5" fill="#356b31"/></pattern>
+    <radialGradient id="cm-tree" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#76ad5c"/><stop offset=".55" stop-color="#3f7a3a"/><stop offset="1" stop-color="#22492a"/></radialGradient><radialGradient id="cm-tree2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5f9a57"/><stop offset=".6" stop-color="#2f6634"/><stop offset="1" stop-color="#1a3d22"/></radialGradient>
+    <radialGradient id="cm-grn" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cm-wat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea8d8"/><stop offset="1" stop-color="#2f6f9e"/></linearGradient>
+    <radialGradient id="cm-eg"><stop offset="0" stop-color="var(--accent)" stop-opacity=".38"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+    <filter id="cm-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${h.n}"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="cm-ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#0b1f10" flood-opacity=".35"/></filter>
+    <filter id="cm-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1.2" stdDeviation=".8" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>`;
+  // hole body: wide organic rough, then fairway, hazards, green, trees
+  const body=line.concat([crsAlong(line,len)]),gS=S(gc);
+  g+=`<g filter="url(#cm-ds)"><g filter="url(#cm-edge)"><path d="${pl(body)}" stroke="url(#cm-rgh)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${gS[0]}" cy="${gS[1]}" r="52" fill="url(#cm-rgh)"/>${h.water.map(P=>`<path d="${poly(P)}" fill="#3f7d3a" stroke="#3f7d3a" stroke-width="20" stroke-linejoin="round"/>`).join('')}</g></g>`;
+  // semi-rough band
+  g+=`<path d="${pl(line)}" stroke="#4c8f43" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  // fairway
+  const fwPath=h.fw.length?h.fw.map(P=>poly(P)).join(''):(h.par>3?pl([crsAlong(line,Math.min(len*0.32,150))].concat(line.slice(1).filter(p=>Math.hypot(p[0]-gc[0],p[1]-gc[1])>1)).concat([crsAlong(line,len-22)])):'');
+  if(fwPath){if(h.fw.length)g+=`<path d="${fwPath}" fill="url(#cm-str)" stroke="#b5df84" stroke-width="1.6" filter="url(#cm-soft)"/>`;
+    else g+=`<path d="${fwPath}" stroke="#b5df84" stroke-width="33" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${fwPath}" stroke="url(#cm-str)" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  // tees
+  g+=h.tees.map((P,i)=>{const Q=P.length>2?P:[[P[0][0]-3,P[0][1]-3],[P[0][0]+3,P[0][1]-3],[P[0][0]+3,P[0][1]+3],[P[0][0]-3,P[0][1]+3]];return`<path class="cm-tee${P===tee._P?' on':''}" data-tee="${i}" d="${poly(Q)}"/>`;}).join('');
+  // water
+  g+=h.water.map(P=>`<path d="${poly(P)}" fill="url(#cm-wat)" stroke="#d6efff" stroke-width="1.2" stroke-opacity=".7"/>`).join('');
+  // green: collar then putting surface
+  g+=`<path d="${poly(h.green)}" fill="#9ccf68" stroke="#9ccf68" stroke-width="7" stroke-linejoin="round" filter="url(#cm-soft)"/><path d="${poly(h.green)}" fill="url(#cm-gstr)"/><path d="${poly(h.green)}" fill="url(#cm-grn)"/>`;
+  // bunkers with a lip and inner shade
+  g+=h.bunkers.map(P=>`<path d="${poly(P)}" fill="#f1e2b8" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" filter="url(#cm-soft)"/><path d="${poly(P)}" fill="none" stroke="#d9c08a" stroke-width="1.6" transform="translate(.5,.9)" opacity=".8"/>`).join('');
+  // trees
+  const trees=crsTrees(h,line).map(t=>{const [x,y]=S(t);return[x,y,t[2]];}).sort((a,b)=>a[1]-b[1]);
+  g+=`<g>${trees.map(([x,y,r])=>`<circle cx="${(x+r*.35).toFixed(1)}" cy="${(y+r*.45).toFixed(1)}" r="${r.toFixed(1)}" fill="#12301a" opacity=".38"/>`).join('')}${trees.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="url(#cm-tree${i%3?'':'2'})"/><circle cx="${(x-r*.28).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.38).toFixed(1)}" fill="#9ccb7c" opacity=".28"/>`).join('')}</g>`;
+  // distance markers to the middle of the green, on the line
+  [100,150,200,250].forEach(d=>{const s=len-d;if(s<25)return;const p=crsAlong(line,s);const [x,y]=S(p);g+=`<circle class="cm-mk" cx="${x}" cy="${y}" r="2.3"/>`+lbl(x-5,y+3.2,d,'',"end");});
+  // shot plan
+  if(top){
+    const sim=crsSim(h,tee,top.m,top.aim,st,true);
+    const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const sd=top.m.sMean*sp*0.6+A.drift,land=[tee[0]+ux*(A.carry+A.roll)+uy*sd,tee[1]+uy*(A.carry+A.roll)-ux*sd];
+    const [tx,ty]=S(tee),[lx,ly]=S(land);
+    const rot=(Math.atan2(dx,dy)-ang)*180/Math.PI;
+    const mean=[tee[0]+ux*A.carry+uy*sd,tee[1]+uy*A.carry-ux*sd],[ex,ey]=S(mean);
+    g+=`<ellipse cx="${ex}" cy="${ey}" rx="${(2*top.m.sSD*sp).toFixed(1)}" ry="${(2*top.m.cSD*sp*.9).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${ex} ${ey})" fill="url(#cm-eg)"/>`;
+    g+=`<path class="cm-tsh" d="M${tx},${ty}L${lx},${ly}"/>`;
+    g+=sim.pts.slice(0,140).map(({p,lie})=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.7"/>`;}).join('');
+    g+=`<circle class="cm-ring" cx="${lx}" cy="${ly}" r="6"/>`;
+    g+=lbl(lx+Math.max(9,1.3*top.m.sSD*sp+4),ly+3.5,`${sh(top.m.club)} ${Math.round(A.carry)}`,'big');
+    const left=Math.round(Math.hypot(gc[0]-land[0],gc[1]-land[1]));
+    if(h.par>3&&left>15){
+      g+=`<path class="cm-nsh" d="M${lx},${ly}L${gS[0]},${gS[1]}"/>`;
+      const mid=[(lx+gS[0])/2,(ly+gS[1])/2];
+      if(left>235)g+=lbl(mid[0]+8,mid[1],`${left} m · 2 more`,'');
+      else{const ap=crsApproach(left,clubs,st);g+=lbl(mid[0]+8,mid[1],`${left} m · ${ap?sh(ap.club):''}`,'');}
+    }
+  }
+  // flag
+  g+=`<g transform="translate(${gS[0]},${gS[1]})" class="cm-flg"><line y2="-17"/><path d="M0,-17L10,-13.5L0,-10Z"/><circle r="1.6"/></g>`;
+  // hazard carries beside each hazard
+  h.water.concat(h.bunkers).forEach(P=>{const c=CRS.cen(P);if(crsPolyD(c,h.green)<22)return;const far=Math.round(Math.max(...P.map(p=>Math.hypot(p[0]-tee[0],p[1]-tee[1]))));if(far<60)return;
+    const xsP=P.map(p=>S(p)[0]),[cx,cy]=S(c);const right=cx>W/2;g+=lbl(right?Math.min(...xsP)-3:Math.max(...xsP)+3,cy+3,far,'hz',right?'end':'start');});
+  return `<div class="cm-stage art${st.d3?' d3':''}"><svg class="cm-svg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
 }
 function crsHazards(h,tee){
   const gc=h.gc,dx=gc[0]-tee[0],dy=gc[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
@@ -3968,10 +4078,10 @@ function renderCourse(){
   <div class="ph"><div><h1>Course</h1><p>Pacific hole maps from OpenStreetMap, played with your Trackman spread. Pick a tee box on the map.</p></div></div>
   <div class="cm-holes" id="cm-holes">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>P${CRS.H[n].par}</small></button>`).join('')}</div>
   <div class="grid">
-    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3><span class="cm-vt"><button data-v="d3" class="${st.d3!==false?'on':''}">3D</button><button data-v="top" class="${st.d3===false?'on':''}">Top</button></span><span class="cm-vt"><button data-v="sat" class="${st.sat!==false?'on':''}">Satellite</button><button data-v="plan" class="${st.sat===false?'on':''}">Plan</button></span></div>
-      <div style="position:relative">${crsHoleSvg(h,tee,top,st,clubs)}${st.sat!==false?'<span class="cm-attr">Imagery Esri, Maxar · map © OpenStreetMap</span>':''}</div>
+    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3><span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span><span class="cm-vt"><button data-v="plan" class="${st.sat?'':'on'}">Map</button><button data-v="sat" class="${st.sat?'on':''}">Satellite</button></span></div>
+      <div style="position:relative">${st.sat?crsHoleSvg(h,tee,top,st,clubs):crsArtSvg(h,tee,top,st,clubs)}${st.sat?'<span class="cm-attr">Imagery Esri, Maxar · map © OpenStreetMap</span>':''}</div>
       <p class="note" style="margin-top:6px">Tee ${ti+1} of ${h.tees.length}: tap a tee box to change it. Green chip shows front · middle · back.</p>
-      <div class="cm-key"><span><i class="k-dot"></i>Where ${top?top.m.club:'it'} finishes</span><span><i class="k-fw"></i>Trouble or water</span><span><i class="k-ell"></i>2σ landing</span></div>
+      <div class="cm-key"><span>Where ${top?top.m.club:'it'} finishes:</span><span><i class="k-g"></i>fairway or green</span><span><i class="k-r"></i>rough</span><span><i class="k-s"></i>sand</span><span><i class="k-t"></i>trees or water</span></div>
     </div>
     <div class="panel s7"><div class="ch"><h3>Game plan</h3><span class="sub">${st.wind?`${st.wind>0?'into':'down'} wind ${Math.abs(st.wind)} km/h · `:''}${st.cross?`cross ${Math.abs(st.cross)} km/h ${st.cross>0?'L→R':'R→L'} · `:''}spread ×${st.spread.toFixed(2)}</span></div>
       ${top?`<div class="kpis cm-k">
