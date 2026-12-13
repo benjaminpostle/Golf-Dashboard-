@@ -9,13 +9,14 @@
 <meta name="apple-mobile-web-app-title" content="Postle">
 <title>Postle Engine</title>
 <script>try{var t=localStorage.getItem('pe_theme')||'dark';if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..700&display=swap">
 <style>
 /* Postle Engine v6 · dark-first, Daylight theme for the course.
    Layout: sidebar + content on desktop; top bar + tab bar on phone. */
 :root{
   color-scheme:dark;
   --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --bg:#0A0C0B; --bg2:#0D100E; --panel:#121614; --panel2:#181D1A; --panel3:#1F2522;
   --bd:#1C2320; --line:#26302B; --line2:#33403A;
   --ink:#F2F5F3; --ink2:#AEB9B2; --ink3:#7C8881;
@@ -841,6 +842,60 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .ph-key{right:10px;bottom:10px;padding:9px 12px;border-radius:12px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600}.ph-key em{display:inline-block;width:14px;height:0;border-top:2px solid #f5d64e;margin-right:7px;vertical-align:3px}.ph-key em.k2{border-top:2px dashed #fff}
 .ph-stage .cm-nav{background:rgba(14,16,15,.6);color:#fff}
 .cm-mapwrap .cm-attr{bottom:-16px;right:4px;color:var(--ink3)}
+/* ===== Shots (Stats → Trackman) · see DESIGN.md ===== */
+.tx-grid12{gap:12px}
+.tx-bar{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.tx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}.tx-chips::-webkit-scrollbar{display:none}
+.tx-chips button{flex:none;min-width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;padding:0 8px}
+.tx-chips button b{font:600 13px var(--font)}.tx-chips button small{font:500 10.5px var(--mono);color:var(--ink3)}
+.tx-chips button.on{background:var(--accent);border-color:var(--accent)}.tx-chips button.on b,.tx-chips button.on small{color:var(--accent-ink)}
+.tx-ctl{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.tx-hero{padding:2px 2px 0}.tx-hero h2{font:700 32px/1.05 var(--font);letter-spacing:-.025em;margin:2px 0 6px}.tx-hero p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}.tx-hero p b{color:var(--ink);font-weight:600}
+.tx-meta{font:500 11.5px var(--font);color:var(--ink3)}
+.tx-tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.tx-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tx-tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tx-tile.ok{box-shadow:inset 2px 0 0 var(--good)}.tx-tile.warn{box-shadow:inset 2px 0 0 var(--warn)}
+.tx-tile span{font:600 11.5px var(--font);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-tile b{font:600 24px/1.1 var(--mono);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.tx-tile b small{font:500 12px var(--mono);color:var(--ink3);margin-left:2px}
+.tx-tile em{font:500 11px/1.3 var(--font);color:var(--ink3);font-style:normal}
+@media (max-width:420px){.tx-tile{padding:8px 8px}.tx-tile b{font-size:20px}.tx-tile span,.tx-tile em{font-size:10.5px}}
+.tx-big{font:600 16px/1.4 var(--font);margin:0 0 10px;color:var(--ink)}
+.tx-trg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}@media (max-width:700px){.tx-trg{grid-template-columns:1fr}}
+.tx-tr{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 0;border-top:1px solid var(--line)}.tx-tr span{font-size:13px;color:var(--ink2)}.tx-tr b{font:600 13px var(--mono);text-align:right}.tx-tr em{grid-column:1;font:600 11.5px var(--font);font-style:normal;color:var(--ink3)}
+.tx-tr em.better{color:var(--good)}.tx-tr em.worse{color:var(--loss)}
+.tx-sec{display:flex;align-items:baseline;justify-content:space-between;padding:10px 2px 0}.tx-sec h2{font:700 18px var(--font);margin:0;letter-spacing:-.015em}
+.tx-svg{width:100%;height:auto;display:block}
+.tx-band{fill:var(--fill)}.tx-vl{stroke:var(--line);stroke-width:1}.tx-vl.z{stroke:var(--line2);stroke-dasharray:3 3}
+.tx-ax{font:500 10px var(--mono);fill:var(--ink3)}.tx-lb{font:600 11px var(--font);fill:var(--ink2)}.tx-lb.acc{fill:var(--accent)}
+.tx-ell{fill:rgba(242,245,243,.05);stroke:var(--ink3);stroke-dasharray:4 3}
+.tx-trace{fill:none;stroke:rgba(242,245,243,.16);stroke-width:1}.tx-trace.new{stroke:rgba(242,208,75,.55)}
+.tx-dot{fill:rgba(242,245,243,.65);stroke:var(--panel);stroke-width:1}.tx-dot.miss{fill:none;stroke:rgba(242,245,243,.45);stroke-width:1.2}.tx-dot.new{fill:var(--accent);stroke:var(--accent-ink)}.tx-dot.new.miss{fill:none;stroke:var(--accent)}
+.tx-teebox{fill:var(--accent)}
+.tx-gl{stroke:var(--line2);stroke-width:1.2}.tx-tl{stroke:var(--line2);stroke-width:1;stroke-dasharray:4 4}
+.tx-arc{fill:none;stroke:rgba(242,245,243,.14);stroke-width:1}.tx-arc.med{stroke:var(--accent);stroke-width:2.2}
+.tx-grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;align-items:stretch}
+.tx-grid .h{font:600 11px var(--font);color:var(--ink3);text-align:center;padding-bottom:2px}.tx-grid .r{font:600 11px var(--font);color:var(--ink3);align-self:center;padding-right:4px}
+.tx-cell{border-radius:10px;padding:7px 8px;background:rgba(242,245,243,calc(var(--a)*.16));border:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.tx-cell b{font:600 16px var(--mono)}.tx-cell small{font:500 10.5px var(--font);color:var(--ink2)}.tx-cell.top{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tx-ln{stroke-width:2}.tx-ln.dark{stroke:var(--ink2)}.tx-ln.acc{stroke:var(--accent)}.tx-ln.dash{stroke-dasharray:4 3;fill:none}
+.tx-ahd{fill:var(--ink2)}.tx-aha{fill:var(--accent)}.tx-sl{fill:none;stroke:var(--ink3);stroke-width:1.2}
+.tx-club{stroke:#C9D0D5;stroke-width:5;stroke-linecap:round}.tx-ball{fill:#F2F5F3;stroke:#9aa39e;stroke-width:1}
+.tx-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.tx-mini span{display:block;font:600 11px var(--font);color:var(--ink3)}.tx-mini b{display:block;font:600 18px var(--mono);letter-spacing:-.02em}.tx-mini em{display:block;font:500 10.5px var(--font);color:var(--ink3);font-style:normal}
+.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-cross{stroke:#111;stroke-width:2.2}
+.tx-tick{stroke:var(--ink2);stroke-width:1.2}
+.tx-spark{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:900px){.tx-spark{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tx-sp{padding:12px}.tx-sp .ch{margin-bottom:4px}.tx-spv{font:600 13px var(--mono)}.tx-sp .note{margin:2px 0 0;font-size:11.5px}
+.tx-bandt{fill:rgba(61,190,122,.12)}.tx-spl{fill:none;stroke:var(--ink2);stroke-width:1.4}.tx-spd{fill:var(--ink2)}.tx-spn{fill:var(--accent);stroke:var(--accent-ink);stroke-width:1}
+.tx-spf{display:flex;justify-content:space-between;font:500 10px var(--mono);color:var(--ink3)}
+.tx-lad{display:flex;flex-direction:column;gap:4px}
+.tx-rung{display:grid;grid-template-columns:34px 1fr 74px 34px;gap:8px;align-items:center;background:none;border:0;border-radius:8px;padding:4px 4px;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.tx-rung.on{background:var(--accent-soft)}.tx-rung .c{font:600 12px var(--font)}.tx-rung .bar{position:relative;height:10px;background:var(--fill);border-radius:5px;overflow:hidden}
+.tx-rung .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.tx-rung .bar .t{background:rgba(242,245,243,.16)}.tx-rung .bar .k{background:var(--ink2)}.tx-rung.on .bar .k{background:var(--accent)}
+.tx-rung .v{font:600 12.5px var(--mono);text-align:right}.tx-rung .v small{color:var(--ink3);font-weight:500}.tx-rung .g{font:500 11.5px var(--mono);color:var(--ink3);text-align:right}.tx-rung .g.tight,.tx-rung .g.wide{color:var(--warn)}
+@media (max-width:760px){#tx-root .s6{grid-column:span 12}}
+
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -989,11 +1044,9 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
         </div>
 
         <div class="view" id="view-trackman">
-          <div class="grid">
-            <div class="panel s12" id="face-card"></div>
-            <div class="panel s7" id="wedge-card"></div>
-            <div class="panel s5" id="gap-card"></div>
-            <div class="panel s12" id="tgt-card"><div class="ch"><h3>Club targets</h3><div class="sub" style="display:flex;align-items:center;gap:10px">Scratch delivery, −3° path baby draw <select class="minisel" id="tgt-sel" aria-label="Club"></select></div></div><div id="tgt-body"></div></div>
+          <div class="grid tx-grid12" id="tx-root"></div>
+          <div class="grid" style="margin-top:12px">
+            <div class="panel s12" id="wedge-card"></div>
             <div class="panel s12" id="bs-range-card"><div class="ch"><h3>Sessions</h3><div class="sub" id="bs-range-sub"></div></div><div class="tm-impbar"><button class="btn pri" id="tm-imp-btn">Import Trackman CSV</button><span class="note" id="tm-imp-note">From SwingSync: Shot Table → Export Session</span><input type="file" id="tm-imp-file" accept=".csv,text/csv,text/plain" hidden></div><div id="bs-range"></div></div>
           </div>
         </div>
@@ -3333,10 +3386,306 @@ function gapping(){
     ${g.map((c,i)=>{const nx=g[i+1],gap=nx?c.carry-nx.carry:null,flag=gap!=null&&(gap<8||gap>20);return `<div class="gaprow"><span class="c">${esc(shortClub(c.club))}</span><span class="bar"><i style="width:${c.carry/mx*100}%;background:${c.src==='you'?'var(--violet)':'var(--s1)'}"></i></span><b>${c.carry}</b></div>${gap!=null?`<div class="gapnote ${flag?'flag':''}">↕ ${gap} m${gap<8?', overlap':gap>20?', gap in the bag':''}</div>`:''}`;}).join('')}
     <p class="note" style="margin-top:10px">${flags.length?`${flags.length} gap${flags.length>1?'s':''} outside 8 to 20 m. Clubs you have not hit on Trackman are missing, so some close once you log them.`:'Every gap sits between 8 and 20 m.'}</p>`;
 }
+/* =====================================================================
+   SHOTS · per-club Trackman view (Stats → Trackman)
+   Data: RANGE (built-in + imported SwingSync sessions), tmClassify for full/solid flags.
+   Angles are in target terms (+ = right). TM_HAND decides which side is push/pull, draw/fade, toe/heel.
+   ===================================================================== */
+const TX_KEY='pe_shots_v1';
+function txState(){const d={club:null,sess:'all',y:'carry'};try{return Object.assign(d,JSON.parse(localStorage.getItem(TX_KEY)||'{}'));}catch(e){return d;}}
+function txSave(s){try{localStorage.setItem(TX_KEY,JSON.stringify(s));}catch(e){}}
+const txKey=s=>s.iso?Date.parse(s.iso):Date.parse(s.date+' 2026');
+const txMed=a=>tmMed(a.filter(v=>v!=null&&!isNaN(v)));
+const txQ=(a,q)=>{a=a.filter(v=>v!=null&&!isNaN(v)).sort((x,y)=>x-y);if(!a.length)return null;const i=(a.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};
+const txSD=a=>{a=a.filter(v=>v!=null&&!isNaN(v));return a.length>1?sd(a):null;};
+const txShort=c=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','2 Iron':'2i','3 Iron':'3i','4 Iron':'4i','5 Iron':'5i','6 Iron':'6i','7 Iron':'7i','8 Iron':'8i','9 Iron':'9i'}[c]||c);
+const txLR=v=>v==null?'–':Math.abs(v)<0.5?'on line':`${Math.abs(v).toFixed(0)} m ${v<0?'left':'right'}`;
+// every shot, every session, newest session first; each shot tagged with its session
+function txPool(){
+  const ss=RANGE.filter(s=>s.shots).map((s,i)=>({s,i})).sort((a,b)=>txKey(b.s)-txKey(a.s));
+  const by={};
+  ss.forEach(({s,i},rank)=>tmClassify(s).forEach(({club,shots})=>{(by[club]=by[club]||[]).push(...shots.map((x,j)=>Object.assign({},x,{si:i,rank,ord:j,sdate:s.date})));}));
+  return{by,sessions:ss.map(({s,i})=>({i,date:s.date}))};
+}
+function txHand(){const L=typeof TM_HAND!=='undefined'&&TM_HAND==='L';return{L,push:L?-1:1,draw:L?1:-1};}
+// start line ≈ mostly face; curve from face to path
+const txStart=x=>x.face==null?null:x.face*0.85+(x.path??0)*0.15;
+function txShape(x){const H=txHand(),st=txStart(x);if(st==null||x.f2p==null)return null;
+  const sCol=st<-1.5?0:st>1.5?2:1,cRow=x.f2p<-1.5?0:x.f2p>1.5?2:1;return{sCol,cRow};}
+function txShapeName(sCol,cRow){const H=txHand();
+  const start=sCol===1?'':((sCol===0?-1:1)===H.push?'Push':'Pull');
+  const curve=cRow===1?'':((cRow===0?-1:1)===H.draw?'draw':'fade');
+  if(!start&&!curve)return'Straight';if(!start)return curve[0].toUpperCase()+curve.slice(1);if(!curve)return start;return start+' '+curve;}
+
+function viewShots(){
+  const el=$id('tx-root');if(!el)return;
+  const st=txState(),P=txPool(),clubs=TM_BAG.filter(c=>P.by[c]&&P.by[c].length).concat(Object.keys(P.by).filter(c=>!TM_BAG.includes(c)));
+  if(!clubs.length){el.innerHTML='<div class="panel s12"><p class="note">No Trackman shots yet. Import a SwingSync CSV below.</p></div>';return;}
+  if(!st.club||!clubs.includes(st.club))st.club=clubs.includes('7 Iron')?'7 Iron':clubs[0];
+  const allShots=P.by[st.club];
+  const sessForClub=[...new Set(allShots.map(x=>x.rank))].sort((a,b)=>a-b).map(r=>P.sessions[r]);
+  if(st.sess!=='all'&&!sessForClub.some(s=>String(s.i)===String(st.sess)))st.sess='all';
+  const shots=st.sess==='all'?allShots:allShots.filter(x=>String(x.si)===String(st.sess));
+  const full=shots.filter(x=>x.full&&x.carry!=null),out=shots.length-full.length;
+  const newest=Math.min(...shots.map(x=>x.rank));
+  const tgt=(typeof CLUB_TGT!=='undefined'&&CLUB_TGT[st.club])||null;
+  const ySel=st.y==='total'&&full.some(x=>x.total!=null)?'total':'carry';
+  const M=k=>txMed(full.map(x=>x[k])),SDk=k=>txSD(full.map(x=>x[k]));
+  const carry=M('carry'),total=M('total'),side=M('side'),sideSD=SDk('side'),bs=M('bs'),cs=M('cs'),smash=M('smash'),launchM=M('launch'),launchE=launchM==null&&M('dl')!=null?M('dl')*0.82:null,launch=launchM??launchE,spin=M('spin'),ht=M('ht'),aa=M('aa');
+  const q1=txQ(full.map(x=>x.carry),.25),q3=txQ(full.map(x=>x.carry),.75);
+  const r1=v=>v==null?'–':(Math.round(v*10)/10).toFixed(1),r0=v=>v==null?'–':Math.round(v);
+  const tile=(k,v,u,sub,cls)=>`<div class="tx-tile${cls?' '+cls:''}"><span>${k}</span><b>${v}<small>${u||''}</small></b><em>${sub||''}</em></div>`;
+  const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
+  el.innerHTML=`
+  <div class="panel s12 tx-bar">
+    <div class="tx-chips">${clubs.map(c=>`<button class="${c===st.club?'on':''}" data-club="${c}"><b>${txShort(c)}</b><small>${P.by[c].filter(x=>x.full).length}</small></button>`).join('')}</div>
+    <div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
+    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
+  </div>
+  <div class="s12 tx-hero"><div class="tx-meta">${sessName} · ${full.length} full shots${out?` · ${out} left out (partials)`:''}</div><h2>${st.club}</h2>
+    <p>${carry!=null?`Median carry <b>${r0(carry)} m</b>, landing ${txLR(side)}${sideSD!=null?` with a spread of <b>±${r0(sideSD)} m</b> side to side`:''}.`:''} ${st.sess==='all'?'Your newest session is in gold.':''}</p></div>
+  <div class="s12 tx-tiles">
+    ${tile('Carry',r0(carry),'m',q1!=null?`Middle half ${r0(q1)}–${r0(q3)}`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
+    ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
+    ${tile('Side spread',sideSD!=null?'±'+r0(sideSD):'–','m','1 SD at carry',tgt&&sideSD!=null?(sideSD<=tgt.side?'ok':'warn'):'')}
+    ${tile('Ball speed',r1(bs),'m/s',cs!=null?`Club ${r1(cs)} m/s`:'',tgt&&bs!=null?(bs>=tgt.tbs-1?'ok':''):'')}
+    ${tile('Smash',smash!=null?smash.toFixed(2):'–','',tgt?`Target ${tgt.smash.toFixed(2)}`:'',tgt&&smash!=null?(smash>=tgt.smash-0.02?'ok':'warn'):'')}
+    ${tile('Launch',(launchE!=null?'≈':'')+r1(launch),'°',spin!=null?`Spin ${Math.round(spin).toLocaleString()}`:'')}
+    ${tile('Peak height',r0(ht),'m','')}
+    ${tile('Attack angle',aa!=null?(aa>0?'+':'')+r1(aa):'–','°',tgt?`Target ${tgt.aa[0]} to ${tgt.aa[1]}°`:'',tgt&&aa!=null?(aa>=tgt.aa[0]&&aa<=tgt.aa[1]?'ok':'warn'):'')}
+  </div>
+  <div class="panel s12" id="tx-trend"></div>
+  <div class="panel s6" id="tx-disp"></div>
+  <div class="panel s6"><div class="ch"><h3>Ball flight from the side</h3><span class="sub">Median shot in gold</span></div><div id="tx-flight"></div><div class="ch" style="margin-top:16px"><h3>Start line and curve</h3><span class="sub" id="tx-grid-n"></span></div><div id="tx-grid"></div></div>
+  <div class="s12 tx-sec"><h2>Club delivery</h2><span class="sub">Medians of full shots</span></div>
+  <div class="panel s6" id="tx-side"></div>
+  <div class="panel s6" id="tx-top"></div>
+  <div class="panel s6" id="tx-face"></div>
+  <div class="panel s6" id="tx-low"></div>
+  <div class="s12 tx-sec"><h2>Delivery over time</h2><span class="sub">Median per session, newest in gold</span></div>
+  <div class="s12 tx-spark" id="tx-time"></div>
+  <div class="panel s6" id="tx-cmp"></div>
+  <div class="panel s6" id="tx-gap"></div>`;
+  const run=(n,f)=>{try{f();}catch(e){console.error('shots '+n,e);}};
+  run('trend',()=>txTrend(allShots,st.club));run('disp',()=>txDisp(full,ySel,newest,st.sess==='all'));run('flight',()=>txFlight(full));run('grid',()=>txGrid(full));
+  run('side',()=>txSideView(full));run('top',()=>txTopView(full));run('face',()=>txFace(full));run('low',()=>txLow(full,aa));
+  run('time',()=>txTime(allShots,tgt));run('cmp',()=>txCompare(allShots,P));run('gap',()=>txGapping(st.club));
+  // wiring
+  el.querySelectorAll('.tx-chips button,[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
+  $id('tx-sess').onchange=e=>{st.sess=e.target.value;txSave(st);viewShots();};
+  el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{st.y=b.dataset.y;txSave(st);viewShots();});
+}
+
+/* ---- trend: last 30 full shots vs the 30 before ---- */
+function txTrend(all,club){
+  const el=$id('tx-trend'),f=all.filter(x=>x.full&&x.carry!=null).sort((a,b)=>a.rank-b.rank||b.ord-a.ord);
+  if(f.length<16){el.innerHTML=`<div class="ch"><h3>How your ${txShort(club)} is trending</h3></div><p class="note">Needs at least 16 full shots across sessions.</p>`;return;}
+  const n=Math.min(30,Math.floor(f.length/2)),A=f.slice(0,n),B=f.slice(n,2*n);
+  const cen=a=>{const v=a.filter(x=>x.impX!=null&&x.impY!=null);return v.length>=5?100*v.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/v.length:null;};
+  const rows=[
+    ['Carry',txMed(B.map(x=>x.carry)),txMed(A.map(x=>x.carry)),v=>Math.round(v)+' m',1,2],
+    ['Side spread',txSD(B.map(x=>x.side)),txSD(A.map(x=>x.side)),v=>'±'+Math.round(v)+' m',-1,1],
+    ['Face angle spread',txSD(B.map(x=>x.face)),txSD(A.map(x=>x.face)),v=>'±'+v.toFixed(1)+'°',-1,.3],
+    ['Face to path',txMed(B.map(x=>x.f2p)),txMed(A.map(x=>x.f2p)),v=>(v>0?'+':'')+v.toFixed(1)+'°',0,.4],
+    ['Centre strike',cen(B),cen(A),v=>Math.round(v)+'%',1,4],
+    ['Smash',txMed(B.map(x=>x.smash)),txMed(A.map(x=>x.smash)),v=>v.toFixed(2),1,.01]
+  ].filter(r=>r[1]!=null&&r[2]!=null);
+  const f2pMid=(typeof F2P_TGT!=='undefined'?(F2P_TGT[0]+F2P_TGT[1])/2:0);
+  let better=0,worse=0;
+  const cells=rows.map(([k,b,a,fmt,dir,tol])=>{let d=a-b,v;if(dir===0)d=Math.abs(b-f2pMid)-Math.abs(a-f2pMid);else d*=dir;v=Math.abs(d)<tol?'Steady':d>0?'Better':'Worse';if(v==='Better')better++;if(v==='Worse')worse++;
+    return`<div class="tx-tr"><span>${k}</span><b>${fmt(b)} → ${fmt(a)}</b><em class="${v.toLowerCase()}">${v}</em></div>`;}).join('');
+  const dc=txMed(A.map(x=>x.carry))-txMed(B.map(x=>x.carry));
+  const head=better>worse+1?'Improving':worse>better+1?'Slipping':'Holding steady';
+  el.innerHTML=`<div class="ch"><h3>How your ${txShort(club)} is trending</h3><span class="sub">Last ${n} full shots vs the ${n} before</span></div>
+    <p class="tx-big">${head}: ${better} of ${rows.length} measures better, ${worse} worse.${Math.abs(dc)>=2?` Carry is ${dc>0?'up':'down'} ${Math.abs(Math.round(dc))} m.`:''}</p><div class="tx-trg">${cells}</div>`;
+}
+
+/* ---- dispersion: landing spots from behind the tee ---- */
+function txDisp(full,ySel,newest,hl){
+  const el=$id('tx-disp'),pts=full.filter(x=>x[ySel]!=null&&x.side!=null);
+  if(!pts.length){el.innerHTML='<div class="ch"><h3>Dispersion</h3></div><p class="note">No side data.</p>';return;}
+  const ymax=Math.ceil(Math.max(...pts.map(x=>x[ySel]))*1.08/25)*25,xm=Math.max(20,Math.ceil(Math.max(...pts.map(x=>Math.abs(x.side)))*1.15/10)*10);
+  const W=340,pad=26,sc=(W-2*pad)/(2*xm),H=Math.min(560,Math.max(300,ymax*sc+40)),sy=(H-40)/ymax;
+  const X=v=>(W/2+v*sc).toFixed(1),Y=v=>(H-24-v*sy).toFixed(1);
+  let g='';
+  for(let d=50;d<=ymax;d+=50)g+=`<rect x="${pad}" y="${Y(d)}" width="${W-2*pad}" height="${(25*sy).toFixed(1)}" class="tx-band"/><text x="${pad-4}" y="${(+Y(d)+4).toFixed(1)}" class="tx-ax" text-anchor="end">${d}</text>`;
+  for(let s=-xm;s<=xm;s+=10)g+=`<line x1="${X(s)}" x2="${X(s)}" y1="${Y(ymax)}" y2="${Y(0)}" class="tx-vl${s===0?' z':''}"/>`;
+  [-xm,-xm/2,xm/2,xm].forEach(s=>g+=`<text x="${X(s)}" y="${H-8}" class="tx-ax" text-anchor="middle">${Math.abs(s)}${s<0?'L':'R'}</text>`);
+  const mx=txMed(pts.map(x=>x.side)),my=txMed(pts.map(x=>x[ySel])),sx=txSD(pts.map(x=>x.side))||3,syy=txSD(pts.map(x=>x[ySel]))||3;
+  g+=`<ellipse cx="${X(mx)}" cy="${Y(my)}" rx="${(sx*sc).toFixed(1)}" ry="${(syy*sy).toFixed(1)}" class="tx-ell"/>`;
+  // flight lines for the newest 40
+  const recent=pts.slice().sort((a,b)=>a.rank-b.rank||b.ord-a.ord).slice(0,40);
+  g+=recent.map(x=>{const s0=txStart(x)??0,yy=x[ySel],cx=Math.tan(s0*Math.PI/180)*yy*0.5;return`<path d="M${X(0)},${Y(0)}Q${X(cx)},${Y(yy*0.5)} ${X(x.side)},${Y(yy)}" class="tx-trace${hl&&x.rank===newest?' new':''}"/>`;}).join('');
+  g+=pts.map(x=>`<circle cx="${X(x.side)}" cy="${Y(x[ySel])}" r="3.4" class="tx-dot${hl&&x.rank===newest?' new':''}${x.solid?'':' miss'}"/>`).join('');
+  g+=`<rect x="${(+X(0)-4).toFixed(1)}" y="${(+Y(0)-2).toFixed(1)}" width="8" height="5" class="tx-teebox"/>`;
+  el.innerHTML=`<div class="ch"><h3>Dispersion</h3><span class="sub">Where it ${ySel==='total'?'finished':'landed'}</span></div><svg viewBox="0 0 ${W} ${H.toFixed(0)}" class="tx-svg">${g}</svg>
+  <p class="note">Tee at the bottom, same scale both ways. Lines trace your last 40 shots; the shaded oval holds about two-thirds of them. Hollow dots weren't solid strikes. ${txHand().L?'Right is your hook side.':'Left is your hook side.'}</p>`;
+}
+
+/* ---- ball flight from the side ---- */
+function txFlight(full){
+  const el=$id('tx-flight'),est=full.some(x=>x.launch==null&&x.dl!=null),f=full.map(x=>x.launch==null&&x.dl!=null?Object.assign({},x,{launch:x.dl*0.82}):x).filter(x=>x.launch!=null&&x.ht!=null&&x.carry!=null);
+  if(f.length<3){el.innerHTML='<p class="note">Needs launch and height data.</p>';return;}
+  const cmax=Math.max(...f.map(x=>x.carry))*1.05,hmax=Math.max(...f.map(x=>x.ht))*1.25,W=340,H=170,p=18;
+  const X=v=>(p+v/cmax*(W-2*p)).toFixed(1),Y=v=>(H-20-v/hmax*(H-40)).toFixed(1);
+  const arc=x=>{const ax=x.carry*0.56,c1=Math.min(ax*0.75,x.ht/Math.tan(Math.max(4,x.launch)*Math.PI/180));return`M${X(0)},${Y(0)}Q${X(c1)},${Y(x.ht)} ${X(ax)},${Y(x.ht)}Q${X(ax+(x.carry-ax)*0.62)},${Y(x.ht)} ${X(x.carry)},${Y(0)}`;};
+  const m={carry:txMed(f.map(x=>x.carry)),ht:txMed(f.map(x=>x.ht)),launch:txMed(f.map(x=>x.launch))};
+  let g=`<line x1="${p}" x2="${W-p}" y1="${Y(0)}" y2="${Y(0)}" class="tx-gl"/>`;
+  for(let d=50;d<cmax;d+=50)g+=`<text x="${X(d)}" y="${H-5}" class="tx-ax" text-anchor="middle">${d} m</text>`;
+  g+=f.slice(0,60).map(x=>`<path d="${arc(x)}" class="tx-arc"/>`).join('')+`<path d="${arc(m)}" class="tx-arc med"/>`;
+  g+=`<text x="${X(m.carry*0.56)}" y="${(+Y(m.ht)-6).toFixed(1)}" class="tx-lb" text-anchor="middle">Peak ${Math.round(m.ht)} m</text><text x="${X(0)}" y="${(+Y(0)-6).toFixed(1)}" class="tx-lb">Launch ${m.launch.toFixed(1)}°</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg><p class="note">Height is stretched against distance so the shapes read.${est?' Launch is estimated from dynamic loft where the export left it out.':''}</p>`;
+}
+
+/* ---- start line × curve grid ---- */
+function txGrid(full){
+  const el=$id('tx-grid'),c=[[0,0,0],[0,0,0],[0,0,0]];let n=0;
+  full.forEach(x=>{const s=txShape(x);if(!s)return;c[s.cRow][s.sCol]++;n++;});
+  $id('tx-grid-n').textContent=n?`${n} shots`:'';
+  if(!n){el.innerHTML='<p class="note">Needs face and face-to-path data.</p>';return;}
+  let best=[0,0];c.forEach((r,i)=>r.forEach((v,j)=>{if(v>c[best[0]][best[1]])best=[i,j];}));
+  const hdr=['Starts left','On line','Starts right'],rows=['Curves left','Straight','Curves right'];
+  const mx=Math.max(...c.flat());
+  el.innerHTML=`<div class="tx-grid"><i></i>${hdr.map(h=>`<span class="h">${h}</span>`).join('')}${c.map((r,i)=>`<span class="r">${rows[i]}</span>${r.map((v,j)=>{const p=Math.round(100*v/n);return`<div class="tx-cell${i===best[0]&&j===best[1]?' top':''}" style="--a:${(0.12+0.88*v/mx).toFixed(2)}"><b>${p}%</b><small>${txShapeName(j,i)}</small></div>`;}).join('')}`).join('')}</div>
+  <p class="note">Start line is read mostly from face angle, curve from face to path. Straight is ${Math.round(100*c[1][1]/n)}% of shots; most common is ${txShapeName(best[1],best[0]).toLowerCase()}, ${Math.round(100*c[best[0]][best[1]]/n)}%.</p>`;
+}
+
+/* ---- delivery drawings ---- */
+function txSideView(full){
+  const el=$id('tx-side'),aa=txMed(full.map(x=>x.aa)),dl=txMed(full.map(x=>x.dl));
+  if(aa==null&&dl==null){el.innerHTML='<div class="ch"><h3>From the side</h3></div><p class="note">No attack or loft data.</p>';return;}
+  const W=340,H=210,bx=150,by=150,R=11,a=aa??0,l=dl??(a+20),sl=l-a,rad=d=>d*Math.PI/180,L=150;
+  const ray=(ang,len)=>[bx+Math.cos(rad(ang))*len,by-Math.sin(rad(ang))*len];
+  const [ax,ay]=ray(a,L),[lx,ly]=ray(l,L*0.9),[bx0,by0]=ray(a+180,95);
+  // clubface leaning back by the dynamic loft
+  const fh=56,fx=bx-R-2,f1=[fx-Math.sin(rad(l))*0,by+R],f2=[fx-Math.sin(rad(l))*fh,by+R-Math.cos(rad(l))*fh];
+  const arcR=44,[s1x,s1y]=ray(a,arcR),[s2x,s2y]=ray(l,arcR);
+  const g=`<line x1="10" x2="${W-10}" y1="${by+R}" y2="${by+R}" class="tx-gl"/>
+   <line x1="${bx0.toFixed(1)}" y1="${by0.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" class="tx-ln dark" marker-end="url(#tx-ah)"/>
+   <line x1="${bx}" y1="${by}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" class="tx-ln acc" marker-end="url(#tx-ah2)"/>
+   <path d="M${s1x.toFixed(1)},${s1y.toFixed(1)}A${arcR},${arcR} 0 0 0 ${s2x.toFixed(1)},${s2y.toFixed(1)}" class="tx-sl"/>
+   <line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${f2[0].toFixed(1)}" y2="${f2[1].toFixed(1)}" class="tx-club"/>
+   <circle cx="${bx}" cy="${by}" r="${R}" class="tx-ball"/>
+   <text x="${(lx-4).toFixed(1)}" y="${(ly-6).toFixed(1)}" class="tx-lb acc" text-anchor="end">Dynamic loft</text>
+   <text x="${(ax-4).toFixed(1)}" y="${(ay+(a<0?16:-6)).toFixed(1)}" class="tx-lb" text-anchor="end">Attack angle</text>
+   <text x="${(bx+arcR+6).toFixed(1)}" y="${(by-Math.sin(rad((a+l)/2))*arcR+4).toFixed(1)}" class="tx-lb">Spin loft</text>`;
+  const sp=txMed(full.map(x=>x.spin));
+  el.innerHTML=`<div class="ch"><h3>From the side</h3><span class="sub">Loft, attack and spin loft</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg"><defs><marker id="tx-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-ahd"/></marker><marker id="tx-ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-aha"/></marker></defs>${g}<text x="${W-12}" y="${by+R+30}" class="tx-ax" text-anchor="end">Target →</text></svg>
+  <div class="tx-mini"><div><span>Dynamic loft</span><b>${dl!=null?dl.toFixed(1)+'°':'–'}</b></div><div><span>Attack angle</span><b>${aa!=null?(aa>0?'+':'')+aa.toFixed(1)+'°':'–'}</b><em>${aa==null?'':aa<0?'Downward':'Upward'}</em></div><div><span>Spin loft</span><b>${dl!=null&&aa!=null?sl.toFixed(1)+'°':'–'}</b></div><div><span>Spin</span><b>${sp!=null?Math.round(sp).toLocaleString():'–'}</b><em>rpm</em></div></div>`;
+}
+function txTopView(full){
+  const el=$id('tx-top'),face=txMed(full.map(x=>x.face)),path=txMed(full.map(x=>x.path)),f2p=txMed(full.map(x=>x.f2p));
+  if(face==null&&path==null){el.innerHTML='<div class="ch"><h3>From above</h3></div><p class="note">No face or path data.</p>';return;}
+  const H_=txHand(),W=340,H=210,bx=120,by=105,R=10,rad=d=>d*Math.PI/180,L=170;
+  // + angles (right of target) point down the screen when the target is to the right
+  const ray=(ang,len,x0=bx,y0=by)=>[x0+Math.cos(rad(ang))*len,y0+Math.sin(rad(ang))*len];
+  const [px,py]=ray(path??0,L),[p0x,p0y]=ray((path??0)+180,90),[fx,fy]=ray(face??0,L*0.82);
+  const fa=rad(face??0),c=[bx-R-3,by],hl=40,cl=[c[0]+Math.sin(fa)*hl,c[1]-Math.cos(fa)*hl],cr=[c[0]-Math.sin(fa)*hl,c[1]+Math.cos(fa)*hl];
+  const stand=H_.L?H-14:18;
+  const g=`<line x1="10" x2="${W-10}" y1="${by}" y2="${by}" class="tx-tl"/><text x="${W-12}" y="${by-6}" class="tx-ax" text-anchor="end">Target</text>
+   <line x1="${p0x.toFixed(1)}" y1="${p0y.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" class="tx-ln dark" marker-end="url(#tx-bh)"/>
+   <line x1="${bx}" y1="${by}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" class="tx-ln acc" marker-end="url(#tx-bh2)"/>
+   <line x1="${cl[0].toFixed(1)}" y1="${cl[1].toFixed(1)}" x2="${cr[0].toFixed(1)}" y2="${cr[1].toFixed(1)}" class="tx-club"/>
+   <circle cx="${bx}" cy="${by}" r="${R}" class="tx-ball"/>
+   <text x="${(fx-2).toFixed(1)}" y="${(fy+16).toFixed(1)}" class="tx-lb acc" text-anchor="end">Face</text>
+   <text x="${(px-2).toFixed(1)}" y="${(py-9).toFixed(1)}" class="tx-lb" text-anchor="end">Path</text>
+   <text x="${bx}" y="${stand}" class="tx-ax" text-anchor="middle">You stand this side</text>`;
+  const word=(v,a,b)=>v==null?'':Math.abs(v)<0.5?'Neutral':v>0?a:b;
+  // in target terms: face right = open for a right-hander, closed for a left-hander; path right = in-to-out for a right-hander
+  const fW=word(face,H_.L?'Closed':'Open',H_.L?'Open':'Closed'),pW=word(path,H_.L?'Out-to-in':'In-to-out',H_.L?'In-to-out':'Out-to-in');
+  const curve=f2p==null?'':Math.abs(f2p)<1?'Straight':(Math.sign(f2p)===H_.draw?'Draws':'Fades');
+  el.innerHTML=`<div class="ch"><h3>From above</h3><span class="sub">Face and path at true angles</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg"><defs><marker id="tx-bh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-ahd"/></marker><marker id="tx-bh2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-aha"/></marker></defs>${g}</svg>
+  <div class="tx-mini"><div><span>Face angle</span><b>${face!=null?Math.abs(face).toFixed(1)+'°':'–'}</b><em>${fW}</em></div><div><span>Club path</span><b>${path!=null?Math.abs(path).toFixed(1)+'°':'–'}</b><em>${pW}</em></div><div><span>Face to path</span><b>${f2p!=null?Math.abs(f2p).toFixed(1)+'°':'–'}</b><em>${curve}</em></div><div><span>Face spread</span><b>${txSD(full.map(x=>x.face))!=null?'±'+txSD(full.map(x=>x.face)).toFixed(1)+'°':'–'}</b><em>1 SD</em></div></div>`;
+}
+
+/* ---- impact on the face: heat map on an iron head ---- */
+function txFace(full){
+  const el=$id('tx-face'),f=full.filter(x=>x.impX!=null&&x.impY!=null);
+  if(f.length<5){el.innerHTML=`<div class="ch"><h3>Impact on the face</h3></div><p class="note">Strike location comes from imported SwingSync sessions. ${f.length?f.length+' strikes so far.':'None in this selection yet.'}</p>`;return;}
+  const H_=txHand(),W=340,H=230,cx=170,cy=120,k=2.2; // 1 mm = 2.2 units; face centre at (cx,cy)
+  // seen from in front of the face: a right-hander's toe is on the right, a left-hander's on the left
+  const sx=H_.L?-1:1,P=(x,y)=>[(cx+sx*x*k).toFixed(1),(cy-y*k).toFixed(1)];
+  const head=`M${P(-38,-22)}L${P(30,-24)}Q${P(44,-22)} ${P(46,-8)}L${P(44,16)}Q${P(40,30)} ${P(22,30)}L${P(-28,24)}L${P(-40,18)}Z`;
+  const hosel=`M${P(-40,18)}L${P(-48,62)}L${P(-38,64)}L${P(-30,24)}Z`;
+  let grooves='';for(let y=-14;y<=16;y+=4)grooves+=`<line x1="${P(-30,y)[0]}" x2="${P(34,y)[0]}" y1="${P(0,y)[1]}" y2="${P(0,y)[1]}" class="tx-gv"/>`;
+  const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
+  const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length);
+  const [mx,my]=P(mX,mY),[c0x,c0y]=P(0,0);
+  const g=`<defs><clipPath id="tx-hc"><path d="${head}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
+    <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient></defs>
+    <path d="${hosel}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1"/><path d="${head}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1.2"/>
+    <g clip-path="url(#tx-hc)">${grooves}<g filter="url(#tx-heat)">${f.map(x=>{const [a,b]=P(x.impX,x.impY);return`<circle cx="${a}" cy="${b}" r="9" fill="#000" fill-opacity="${Math.min(.5,6/f.length+.05).toFixed(2)}"/>`;}).join('')}</g></g>
+    <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring"/><path d="M${mx-7},${my}h14M${mx},${my-7}v14" class="tx-cross"/>
+    <text x="${P(-34,0)[0]}" y="${H-18}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0)[0]}" y="${H-18}" class="tx-lb" text-anchor="middle">Toe</text>`;
+  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>
+  <div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe / heel</span><b>${toe}% / ${heel}%</b><em>more than 10 mm out</em></div></div>
+  <p class="note">Seen from in front of the face. Red is where most strikes land; the cross is your median strike, the ring 10 mm round the centre.</p>`;
+}
+
+/* ---- low point ---- */
+function txLow(full,aa){
+  const el=$id('tx-low'),f=full.filter(x=>x.lowPt!=null);
+  if(f.length<3){el.innerHTML=`<div class="ch"><h3>Low point</h3></div><p class="note">Low point comes from imported SwingSync sessions. ${f.length?f.length+' readings so far.':'None in this selection yet.'}</p>`;return;}
+  const W=340,H=150,gy=80,bx=120,k=6,m=txMed(f.map(x=>x.lowPt)),first=Math.round(100*f.filter(x=>x.lowPt>0).length/f.length);
+  const X=cm=>(bx+cm*k).toFixed(1);
+  const a=(aa??-3)*Math.PI/180,arcL=`M${X(-14)},${(gy-Math.tan(-a)*14*k*0.35-2).toFixed(1)}Q${X(m)},${gy+5} ${X(m+14)},${(gy-14*k*0.08-6).toFixed(1)}`;
+  const g=`<line x1="10" x2="${W-10}" y1="${gy}" y2="${gy}" class="tx-gl"/>${f.map(x=>`<line x1="${X(x.lowPt)}" x2="${X(x.lowPt)}" y1="${gy+8}" y2="${gy+20}" class="tx-tick"/>`).join('')}
+   <path d="${arcL}" class="tx-ln dark dash"/><circle cx="${bx}" cy="${gy-9}" r="9" class="tx-ball"/>
+   <line x1="${X(m)}" x2="${X(m)}" y1="${gy-30}" y2="${gy}" class="tx-ln acc"/><text x="${X(m)}" y="${gy-34}" class="tx-lb acc" text-anchor="middle">Low point</text>
+   <text x="${bx}" y="${gy+34}" class="tx-ax" text-anchor="middle">Ball</text><text x="${W-12}" y="${gy+34}" class="tx-ax" text-anchor="end">Target →</text>`;
+  el.innerHTML=`<div class="ch"><h3>Low point and attack angle</h3><span class="sub">${first}% ball first</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>
+  <p class="note">Median low point ${Math.abs(m).toFixed(1)} cm ${m>=0?'ahead of':'behind'} the ball. Each tick is one shot. For irons you want it a few centimetres ahead, with a downward strike.</p>`;
+}
+
+/* ---- delivery over time ---- */
+function txTime(all,tgt){
+  const el=$id('tx-time'),f=all.filter(x=>x.full);
+  const ranks=[...new Set(f.map(x=>x.rank))].sort((a,b)=>b-a); // oldest → newest
+  if(ranks.length<2){el.innerHTML='<div class="panel"><p class="note">Needs two or more sessions with this club.</p></div>';return;}
+  const series=(k)=>ranks.map(r=>({r,v:txMed(f.filter(x=>x.rank===r).map(x=>x[k])),d:f.find(x=>x.rank===r).sdate})).filter(p=>p.v!=null);
+  const H_=txHand();
+  const defs=[['Face angle','face',typeof FACE_TGT!=='undefined'?FACE_TGT:null,v=>`${Math.abs(v).toFixed(1)}° ${Math.abs(v)<.5?'square':(v>0)===(H_.L)?'closed':'open'}`],
+    ['Club path','path',typeof PATH_TGT!=='undefined'?PATH_TGT:null,v=>`${Math.abs(v).toFixed(1)}° ${Math.abs(v)<.5?'neutral':(v>0)===(!H_.L)?'in-to-out':'out-to-in'}`],
+    ['Face to path','f2p',typeof F2P_TGT!=='undefined'?F2P_TGT:null,v=>`${Math.abs(v).toFixed(1)}° ${Math.abs(v)<.5?'square':Math.sign(v)===H_.draw?'draw':'fade'}`],
+    ['Attack angle','aa',tgt?tgt.aa:null,v=>`${v>0?'+':''}${v.toFixed(1)}°`]];
+  el.innerHTML=defs.map(([name,k,band,fmt])=>{const s=series(k);if(s.length<2)return'';
+    const vs=s.map(p=>p.v).concat(band||[]),lo=Math.min(...vs)-0.6,hi=Math.max(...vs)+0.6,W=220,H=86;
+    const X=i=>(8+i*(W-16)/(s.length-1)).toFixed(1),Y=v=>(H-10-(v-lo)/(hi-lo)*(H-20)).toFixed(1);
+    const last=s[s.length-1],inB=band?last.v>=band[0]&&last.v<=band[1]:null,drift=last.v-s[0].v;
+    return`<div class="panel tx-sp"><div class="ch"><h3>${name}</h3><b class="tx-spv">${fmt(last.v)}</b></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">
+      ${band?`<rect x="0" width="${W}" y="${Y(band[1])}" height="${(Y(band[0])-Y(band[1])).toFixed(1)}" class="tx-bandt"/><text x="4" y="${(+Y(band[1])+10).toFixed(1)}" class="tx-ax">Target</text>`:''}
+      <path d="M${s.map((p,i)=>X(i)+','+Y(p.v)).join('L')}" class="tx-spl"/>${s.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===s.length-1?4:2.4}" class="${i===s.length-1?'tx-spn':'tx-spd'}"/>`).join('')}</svg>
+      <div class="tx-spf"><span>${s[0].d}</span><span>${last.d}</span></div><p class="note">${drift>=0?'+':'−'}${Math.abs(drift).toFixed(1)}° since ${s[0].d}${inB==null?'':inB?' · in the target zone':' · outside the target zone'}</p></div>`;}).join('');
+}
+
+/* ---- newest session vs the one before ---- */
+function txCompare(all){
+  const el=$id('tx-cmp'),f=all.filter(x=>x.full&&x.carry!=null);
+  const ranks=[...new Set(f.map(x=>x.rank))].sort((a,b)=>a-b).filter(r=>f.filter(x=>x.rank===r).length>=5);
+  if(ranks.length<2){el.innerHTML='<div class="ch"><h3>Session vs session</h3></div><p class="note">Needs two sessions with 5+ full shots of this club.</p>';return;}
+  const A=f.filter(x=>x.rank===ranks[0]),B=f.filter(x=>x.rank===ranks[1]);
+  const cen=a=>{const v=a.filter(x=>x.impX!=null);return v.length>=5?100*v.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/v.length:null;};
+  const rows=[['Carry',a=>txMed(a.map(x=>x.carry)),0,'m',1],['Side spread',a=>txSD(a.map(x=>x.side)),0,'m',-1],['Ball speed',a=>txMed(a.map(x=>x.bs)),1,'m/s',1],['Smash',a=>txMed(a.map(x=>x.smash)),2,'',1],
+    ['Face spread',a=>txSD(a.map(x=>x.face)),1,'°',-1],['Face to path',a=>txMed(a.map(x=>x.f2p)),1,'°',0],['Attack angle',a=>txMed(a.map(x=>x.aa)),1,'°',0],['Centre strike',cen,0,'%',1]];
+  el.innerHTML=`<div class="ch"><h3>Session vs session</h3><span class="sub">${A[0].sdate} against ${B[0].sdate}</span></div><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>${B[0].sdate}</th><th>${A[0].sdate}</th><th>Change</th></tr></thead><tbody>
+  ${rows.map(([k,fn,dp,u,dir])=>{const b=fn(B),a=fn(A);if(a==null||b==null)return'';const d=a-b,good=dir===0?null:d*dir>0;const fx=v=>v.toFixed(dp)+(u?' '+u:'');
+    return`<tr><td class="lbl">${k}</td><td>${fx(b)}</td><td><b>${fx(a)}</b></td><td class="${good==null||Math.abs(d)<Math.pow(10,-dp)?'':good?'good':'bad'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(dp)}</td></tr>`;}).join('')}</tbody></table></div>`;
+}
+
+/* ---- gapping ladder ---- */
+function txGapping(sel){
+  const el=$id('tx-gap'),rows=tmAll().filter(r=>r.carry!=null).sort((a,b)=>b.carry-a.carry);
+  if(!rows.length){el.innerHTML='';return;}
+  const mx=Math.max(...rows.map(r=>r.total||r.carry));
+  el.innerHTML=`<div class="ch"><h3>Gapping ladder</h3><span class="sub">Playing carry and total</span></div><div class="tx-lad">${rows.map((r,i)=>{const nx=rows[i+1],gap=nx?r.carry-nx.carry:null,flag=gap==null?'':gap<7?'tight':gap>20?'wide':'';
+    return`<button class="tx-rung${r.club===sel?' on':''}" data-gclub="${r.club}"><span class="c">${txShort(r.club)}</span><span class="bar"><i class="t" style="width:${(100*(r.total||r.carry)/mx).toFixed(1)}%"></i><i class="k" style="width:${(100*r.carry/mx).toFixed(1)}%"></i></span><span class="v">${r.carry}<small>${r.total?' / '+(r.totalEst?'≈':'')+r.total:''}</small></span><span class="g ${flag}">${gap!=null?gap:''}</span></button>`;}).join('')}</div>
+  <p class="note">Solid bar is carry, the lighter end is total. The right column is the carry gap to the next club down; amber is tighter than 7 m or wider than 20 m.</p>`;
+}
+
 function viewTrackman(){
   $id('stats-sub').textContent=`${RANGE.length} Trackman sessions, ${RANGE.filter(s=>s.shots).reduce((a,s)=>a+Object.values(s.shots).reduce((x,y)=>x+y.length,0),0)} shots. Face first: path sits near neutral.`;
   const run=(n,f)=>{try{f();}catch(e){console.error(n,e);}};
-  run('face',faceTracker);run('wedge',wedgeMatrix);run('gap',gapping);run('tgt',clubTargets);run('range',bsRange);
+  run('shots',viewShots);run('wedge',wedgeMatrix);run('range',bsRange);
 }
 function renderStats(){
   document.querySelectorAll('#page-stats .view').forEach(v=>v.classList.toggle('on',v.id==='view-'+STATS_VIEW));
