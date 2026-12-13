@@ -3355,7 +3355,8 @@ function viewShots(){
 function txHeroHead(club){
   const type=txHeadType(club),H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
   const hd=txHead(type,P),metal=type==='driver'||type==='wood';
-  return`<svg class="tx-hhead" viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="tx-hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#aab2b8"/><stop offset="1" stop-color="#5f686f"/></linearGradient><linearGradient id="tx-hc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".6" stop-color="#1a1e21"/><stop offset="1" stop-color="#2c3136"/></linearGradient></defs>${hd.shaft}<path d="${hd.hos}" fill="url(#tx-${metal?'hc2':'hs'})"/><path d="${hd.d}" fill="url(#tx-${metal?'hc2':'hs'})" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>${hd.ins?`<path d="${hd.ins}" fill="#3e454b" opacity=".9"/>`:''}${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(40,46,50,.35)" stroke-width=".8"')}</svg>`;
+  const art=txHeadArt(type,hd,P,'txh');
+  return`<svg class="tx-hhead" viewBox="0 0 190 190" aria-hidden="true"><defs>${art.defs}</defs>${art.body}</svg>`;
 }
 /* ---- trend: last 30 full shots vs the 30 before ---- */
 function txTrend(all,club){
@@ -3501,10 +3502,10 @@ function txHead(type,P){
       hosel:[[-32,7],[-49,58],[-40,62],[-23,15]],shaft:[[-44.5,60],[-58,112]],gr:[-24,36,-18,18,3.6],insert:null},
     wedge:{k:2.1,head:[[-28,-18],'Q',[-30,-24],[-20,-25],[24,-25],'Q',[47,-23],[47,7],'Q',[46,31],[24,34],'Q',[8,34],[-20,18],'Q',[-28,14],[-30,8]],
       hosel:[[-30,8],[-48,58],[-39,62],[-20,18]],shaft:[[-43.5,60],[-57,112]],gr:[-22,38,-19,24,2.8],insert:null},
-    wood:{k:1.85,head:[[-48,-4],'Q',[-50,-19],[-26,-20],[34,-20],'Q',[58,-18],[57,2],'Q',[55,19],[32,21],[-20,20],'Q',[-42,18],[-48,6]],
-      hosel:[[-46,6],[-60,40],[-51,44],[-38,16]],shaft:[[-55.5,42],[-72,92]],gr:[-28,40,-12,12,4],insert:[[-30,-14],'Q',[-34,0],[-28,14],[34,15],'Q',[46,0],[36,-14]]},
-    driver:{k:1.45,head:[[-56,-6],'Q',[-58,-30],[-24,-32],[40,-32],'Q',[70,-28],[68,2],'Q',[66,30],[34,33],[-24,31],'Q',[-50,27],[-56,10]],
-      hosel:[[-54,10],[-68,46],[-59,50],[-46,22]],shaft:[[-63.5,48],[-82,104]],gr:[-34,46,-16,18,5],insert:[[-36,-24],'Q',[-42,0],[-34,24],[42,26],'Q',[58,0],[44,-24]]}
+    wood:{k:1.85,head:[[-48,2],'Q',[-52,-20],[-18,-21],[30,-21],'Q',[60,-21],[60,0],'Q',[60,22],[30,24],'Q',[0,27],[-30,19],'Q',[-46,14],[-48,2]],
+      hosel:[[-46,6],[-60,40],[-51,44],[-38,16]],shaft:[[-55.5,42],[-72,92]],gr:[-28,40,-12,12,4],insert:[[-30,-13],'Q',[-36,2],[-24,13],'Q',[6,18],[36,15],'Q',[50,0],[36,-14]]},
+    driver:{k:1.45,head:[[-56,2],'Q',[-60,-30],[-20,-31],[36,-31],'Q',[72,-31],[72,2],'Q',[72,34],[36,37],'Q',[0,41],[-32,30],'Q',[-54,22],[-56,2]],
+      hosel:[[-54,10],[-68,46],[-59,50],[-46,22]],shaft:[[-63.5,48],[-82,104]],gr:[-34,46,-16,18,5],insert:[[-36,-23],'Q',[-44,2],[-30,22],'Q',[6,30],[46,26],'Q',[62,2],[46,-23]]}
   }[type];
   const pt=t=>P(t[0],t[1],H.k).join(',');
   const path=arr=>{let d='',i=0;while(i<arr.length){const t=arr[i];if(t==='Q'){d+='Q'+pt(arr[i+1])+' '+pt(arr[i+2]);i+=3;}else{d+=(d?'L':'M')+pt(t);i++;}}return d+'Z';};
@@ -3512,7 +3513,43 @@ function txHead(type,P){
   const [s0,s1]=H.shaft.map(t=>P(t[0],t[1],H.k));
   const shaft=`<line x1="${s0[0]}" y1="${s0[1]}" x2="${s1[0]}" y2="${s1[1]}" stroke="#2b3034" stroke-width="${(6*H.k/2).toFixed(1)}" stroke-linecap="round"/><line x1="${s0[0]}" y1="${s0[1]}" x2="${((s0[0]*3+s1[0])/4).toFixed(1)}" y2="${((s0[1]*3+s1[1])/4).toFixed(1)}" stroke="#0e1012" stroke-width="${(7.5*H.k/2).toFixed(1)}" stroke-linecap="round"/>`;
   let gr='';if(H.gr){const [x0,x1,y0,y1,st]=H.gr;for(let y=y0;y<=y1;y+=st)gr+=`<line x1="${P(x0,y,H.k)[0]}" x2="${P(x1,y,H.k)[0]}" y1="${P(0,y,H.k)[1]}" y2="${P(0,y,H.k)[1]}" class="tx-gv${type==='wood'||type==='driver'?' dk':''}"/>`;}
-  return{d,hos,gr,k:H.k,shaft,ins};
+  return{d,hos,gr,k:H.k,shaft,ins,shaftPts:[s0,s1]};
+}
+function txHeadArt(type,hd,P,id){
+  const metal=type==='driver'||type==='wood',k=hd.k;
+  const bb=hd.d.match(/-?\d+(\.\d+)?/g).map(Number),xs=bb.filter((_,i)=>i%2===0),ys=bb.filter((_,i)=>i%2===1);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const defs=`<linearGradient id="${id}ch" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".18" stop-color="#d9dee2"/><stop offset=".34" stop-color="#9ea6ad"/><stop offset=".46" stop-color="#eef1f3"/><stop offset=".62" stop-color="#b3bac0"/><stop offset=".82" stop-color="#7b848b"/><stop offset="1" stop-color="#c7cdd1"/></linearGradient>
+    <linearGradient id="${id}bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3e6"/><stop offset="1" stop-color="#b9c0c5"/></linearGradient>
+    <filter id="${id}nz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <linearGradient id="${id}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b636a"/><stop offset=".12" stop-color="#1c2024"/><stop offset=".7" stop-color="#0d0f11"/><stop offset="1" stop-color="#25292d"/></linearGradient>
+    <radialGradient id="${id}fi" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#7c858c"/><stop offset=".55" stop-color="#4b5258"/><stop offset="1" stop-color="#2c3237"/></radialGradient>
+    <linearGradient id="${id}sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f777d"/><stop offset=".45" stop-color="#e4e8eb"/><stop offset=".6" stop-color="#9aa2a8"/><stop offset="1" stop-color="#596167"/></linearGradient>
+    <linearGradient id="${id}rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="${id}ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="${(4*k).toFixed(1)}" stdDeviation="${(4*k).toFixed(1)}" flood-color="#000" flood-opacity=".45"/></filter>
+    <clipPath id="${id}cp"><path d="${hd.d}"/></clipPath>`;
+  const [s0,s1]=(hd.shaftPts||[]);
+  // shaft: graphite for woods, chrome steel for irons, black ferrule at the hosel
+  const shaft=s0?`<line x1="${s0[0]}" y1="${s0[1]}" x2="${s1[0]}" y2="${s1[1]}" stroke="${metal?'#1f2327':`url(#${id}sh)`}" stroke-width="${(2.8*k).toFixed(1)}" stroke-linecap="round"/><line x1="${s0[0]}" y1="${s0[1]}" x2="${((s0[0]*4+s1[0])/5).toFixed(1)}" y2="${((s0[1]*4+s1[1])/5).toFixed(1)}" stroke="#0b0c0d" stroke-width="${(3.6*k).toFixed(1)}" stroke-linecap="round"/>`:'';
+  let body;
+  if(!metal){
+    // chrome body, matte blasted hitting area, embossed grooves, top-line highlight
+    const fa=`M${P(-22,-19,k)}L${P(34,-19,k)}L${P(34,16,k)}L${P(-22,16,k)}Z`;
+    body=`${shaft}<path d="${hd.hos}" fill="url(#${id}ch)" stroke="#5d656c" stroke-width=".8"/>
+      <g filter="url(#${id}ds)"><path d="${hd.d}" fill="url(#${id}ch)" stroke="#59616a" stroke-width="1"/></g>
+      <g clip-path="url(#${id}cp)"><path d="${fa}" fill="url(#${id}bl)"/><path d="${fa}" fill="#fff" filter="url(#${id}nz)"/>
+        ${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(70,76,82,.55)" stroke-width="1.1"')}${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(255,255,255,.7)" stroke-width=".6" transform="translate(0,1)"')}
+        <rect x="${x0}" y="${y0}" width="${x1-x0}" height="${(y1-y0)*.16}" fill="url(#${id}rim)" opacity=".55"/></g>
+      <path d="${hd.d}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8" transform="translate(0,-.8)"/>`;
+  }else{
+    // gloss black head, polished rim, gunmetal face insert with scorelines
+    body=`${shaft}<path d="${hd.hos}" fill="url(#${id}gl)" stroke="#3c4248" stroke-width=".8"/>
+      <g filter="url(#${id}ds)"><path d="${hd.d}" fill="url(#${id}gl)" stroke="#8b949b" stroke-width="1.2"/></g>
+      ${hd.ins?`<path d="${hd.ins}" fill="url(#${id}fi)" stroke="rgba(255,255,255,.22)" stroke-width=".9"/>`:''}
+      <g clip-path="url(#${id}cp)">${hd.gr.replace(/class="tx-gv dk"/g,'stroke="rgba(255,255,255,.16)" stroke-width=".9"')}
+        <ellipse cx="${(x0+x1)/2}" cy="${y0+(y1-y0)*.12}" rx="${(x1-x0)*.42}" ry="${(y1-y0)*.07}" fill="url(#${id}rim)" opacity=".7"/></g>`;
+  }
+  return{defs,body};
 }
 function txFace(full){
   const el=$id('tx-face'),club=txState().club||'',type=txHeadType(club),f=full.filter(x=>x.impX!=null&&x.impY!=null);
@@ -3529,12 +3566,10 @@ function txFace(full){
     mark=f.slice(0,160).map(x=>{const [a,b]=P(x.impX,x.impY,k);return`<circle cx="${a}" cy="${b}" r="2.1" class="tx-strike"/>`;}).join('')+`<path d="M${mx-8},${my}h16M${mx},${my-8}v16" class="tx-cross"/>`;
     stats=`<div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe · heel</span><b>${toe}·${heel}%</b><em>over 10 mm out</em></div></div>`;}
   const [c0x,c0y]=P(0,0,k);
-  const g=`<defs><clipPath id="tx-hc"><path d="${hd.d}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
-    <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient>
-    <linearGradient id="tx-carbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".35" stop-color="#22272b"/><stop offset="1" stop-color="#15181b"/></linearGradient>
-    <linearGradient id="tx-face2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d767d"/><stop offset=".6" stop-color="#454c52"/><stop offset="1" stop-color="#30363b"/></linearGradient></defs>
-    ${hd.shaft}<path d="${hd.hos}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#6b7379':'#5d656c'}" stroke-width="1"/><path d="${hd.d}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#9aa3aa':'#5d656c'}" stroke-width="1.3"/>${hd.ins?`<path d="${hd.ins}" fill="url(#tx-face2)" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>`:''}
-    <g clip-path="url(#tx-hc)">${hd.gr}${heat}</g>
+  const art=txHeadArt(type,hd,P,'txf');
+  const g=`<defs>${art.defs}<filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter></defs>
+    ${art.body}
+    <g clip-path="url(#txfcp)">${heat}</g>
     <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring${metal?' lt':''}"/>${mark}
     <text x="${P(-34,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Toe</text>`;
   el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${model?model+' · ':''}${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>${ok?'<div class="tx-leg"><span>Fewest</span><i></i><span>Most</span><em>+ median strike</em></div>':''}${stats}
