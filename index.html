@@ -1184,6 +1184,18 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 #view-bar{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:90;display:flex;justify-content:center;background:color-mix(in srgb,var(--panel2) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--accent);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 13px var(--font);pointer-events:none}
 #view-bar b{color:var(--accent);font-weight:700}#view-bar.err{border-color:var(--loss);color:var(--loss)}
 body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-log,body.viewing #tm-import,body.viewing .tx-bagedit{display:none!important}
+/* last session box */
+.tx-last{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 22%,var(--panel)) 0%,color-mix(in srgb,var(--accent) 12%,var(--panel)) 100%);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:16px;padding:10px 10px 8px}
+.tx-lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.tx-lh b{font:700 13px var(--head);color:var(--accent)}.tx-lh span{font:500 11px var(--font);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px}
+.tx-lc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.tx-lc span{font:600 10px var(--font);color:var(--ink2)}
+.tx-lc b{font:700 16px/1.15 var(--head);color:var(--ink);white-space:nowrap}.tx-lc b small{font-size:9.5px;font-weight:500;color:var(--ink2);margin-left:1px}
+.tx-lc i{font:600 10px var(--head);font-style:normal}.tx-lc i.up{color:var(--accent)}.tx-lc i.dn{color:var(--loss)}.tx-lc i.eq{color:var(--ink3)}
+.tx-last p{margin:6px 0 0;text-align:center;font:500 10px var(--font);color:var(--ink3)}
+.tx-allh{font:700 12px var(--head);color:var(--ink2);text-align:center;margin:2px 0 -2px}
+@media (min-width:700px){.tx-lg{grid-template-columns:repeat(8,minmax(0,1fr))}.tx-lc b{font-size:19px}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3769,6 +3781,9 @@ function viewShots(){
   const M=k=>txMed(full.map(x=>x[k])),SDk=k=>txSD(full.map(x=>x[k]));
   const carry=M('carry'),total=M('total'),side=M('side'),sideSD=SDk('side'),bs=M('bs'),cs=M('cs'),smash=M('smash'),launchM=M('launch'),launchE=launchM==null&&M('dl')!=null?M('dl')*0.82:null,launch=launchM??launchE,spin=M('spin'),ht=M('ht'),aa=M('aa');
   const q1=txQ(full.map(x=>x.carry),.25),q3=txQ(full.map(x=>x.carry),.75);
+  // latest session for this club, shown in its own green box above the all-sessions numbers
+  const lastRank=Math.min(...allShots.map(x=>x.rank)),lf=allShots.filter(x=>x.rank===lastRank&&x.full&&x.carry!=null),lastS=P.sessions[lastRank]||{};
+  const Ml=k=>txMed(lf.map(x=>x[k])),SDl=k=>txSD(lf.map(x=>x[k]));
   const r1=v=>v==null?'–':(Math.round(v*10)/10).toFixed(1),r0=v=>v==null?'–':Math.round(v);
   const tile=(k,v,u,sub,cls)=>`<div class="tx-tile${cls?' '+cls:''}"><span>${k}</span><b>${v}<small>${u||''}</small></b><em>${sub||''}</em></div>`;
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
@@ -3780,6 +3795,12 @@ function viewShots(){
       ${bagList}
       <div class="tx-key">
         <div class="tx-keyhd">${txHeroHead(st.club)}<div class="tx-kname"><h2>${st.club}</h2><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div></div></div>
+        ${st.sess==='all'&&lf.length?(()=>{const d=(a,b,dp,inv)=>{if(a==null||b==null)return'';const x=a-b,ok=inv?x<=0:x>=0;return Math.abs(x)<(dp?0.05:0.5)?'<i class="eq">=</i>':`<i class="${ok?'up':'dn'}">${x>0?'+':'−'}${Math.abs(x).toFixed(dp)}</i>`;};
+          const c=(k,v,u,dd)=>`<div class="tx-lc"><span>${k}</span><b>${v}<small>${u}</small></b>${dd}</div>`,ls=Ml('launch')??(Ml('dl')!=null?Ml('dl')*0.82:null),lsd=SDl('side');
+          return`<div class="tx-last"><div class="tx-lh"><b>Last session</b><span>${esc(lastS.date||'')} · ${lf.length} full</span></div><div class="tx-lg">
+            ${c('Carry',r0(Ml('carry')),'m',d(Ml('carry'),carry,0))}${c('Total',r0(Ml('total')),'m',d(Ml('total'),total,0))}${c('Spread',lsd!=null?'±'+r0(lsd):'–','m',d(lsd,sideSD,0,true))}${c('Speed',r1(Ml('bs')),'',d(Ml('bs'),bs,1))}
+            ${c('Smash',Ml('smash')!=null?Ml('smash').toFixed(2):'–','',d(Ml('smash'),smash,2))}${c('Launch',r1(ls),'°','')}${c('Peak',r0(Ml('ht')),'m',d(Ml('ht'),ht,0))}${c('Attack',Ml('aa')!=null?(Ml('aa')>0?'+':'')+r1(Ml('aa')):'–','°','')}
+          </div><p>Change against all sessions below</p></div><div class="tx-allh">All sessions</div>`;})():''}
         <div class="tx-kgrid">
           ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
           ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
