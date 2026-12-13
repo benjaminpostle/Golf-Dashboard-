@@ -1014,6 +1014,22 @@ details.sess[open]>summary .sess-chev{border-color:var(--accent-line)}
 details.sess:not([open])>summary{border-bottom:0!important;margin-bottom:0!important}
 details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tx-hphoto{filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));max-height:150px;object-fit:contain}
+.tx-bag .ch{align-items:center;gap:8px;flex-wrap:wrap}.tx-bag .tx-ctl{display:flex;gap:6px;align-items:center;margin-left:auto}
+.tx-bagin{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;margin-top:10px}
+.tx-baglist{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:10px}
+.tx-baglist button{display:flex;justify-content:space-between;align-items:baseline;gap:6px;height:32px;padding:0 9px;border:1px solid transparent;border-radius:9px;background:none;color:var(--ink2);font:inherit;cursor:pointer;text-align:left}
+.tx-baglist button b{font:500 13.5px var(--font);white-space:nowrap}.tx-baglist button small{font:500 11px var(--mono);color:var(--ink3);white-space:nowrap}
+.tx-baglist button:hover{background:var(--panel2)}
+.tx-baglist button.on{background:var(--sel);border-color:var(--accent);color:var(--sel-ink)}.tx-baglist button.on b{font-weight:600}.tx-baglist button.on small{color:var(--sel-ink)}
+.tx-key{min-width:0;display:flex;flex-direction:column;gap:10px}
+.tx-keyhd{display:grid;grid-template-columns:minmax(0,1fr) 46%;align-items:center;gap:6px}
+.tx-keyhd h2{font:700 28px/1 var(--head);letter-spacing:-.03em;margin:4px 0 0}
+.tx-keyhd .tx-hhead{grid-column:2;grid-row:1;justify-self:end;width:100%;max-width:none;height:auto;max-height:78px;object-fit:contain;position:static}
+.tx-kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:700px){.tx-kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.tx-bagin{grid-template-columns:170px minmax(0,1fr)}.tx-keyhd{grid-template-columns:minmax(0,1fr) 220px}.tx-keyhd .tx-hhead{max-height:110px}}
+.tx-kgrid .tx-tile{background:var(--panel2);padding:8px 9px 7px;border-radius:9px;gap:1px}
+.tx-kgrid .tx-tile span{font-size:11px}.tx-kgrid .tx-tile b{font-size:19px}.tx-kgrid .tx-tile b small{font-size:10.5px}.tx-kgrid .tx-tile em{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-ksum{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}.tx-ksum b{color:var(--ink);font-weight:600}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3370,6 +3386,8 @@ function txShapeName(sCol,cRow){const H=txHand();
   const curve=cRow===1?'':((cRow===0?-1:1)===H.draw?'draw':'fade');
   if(!start&&!curve)return'Straight';if(!start)return curve[0].toUpperCase()+curve.slice(1);if(!curve)return start;return start+' '+curve;}
 
+// bag order: driver, woods, hybrids, irons by number, PW, then wedges by loft
+function txBagRank(c){if(c==='Driver')return 0;let m=c.match(/^(\d+) Wood/);if(m)return 10+ +m[1];m=c.match(/^(\d+) Hybrid/);if(m)return 30+ +m[1];m=c.match(/^(\d+) Iron/);if(m)return 50+ +m[1];if(c==='PW')return 70;m=c.match(/^(\d+)°/);if(m)return 70+ +m[1];return 200;}
 function viewShots(){
   const el=$id('tx-root');if(!el)return;
   const st=txState(),P=txPool(),clubs=TM_BAG.filter(c=>P.by[c]&&P.by[c].length).concat(Object.keys(P.by).filter(c=>!TM_BAG.includes(c)));
@@ -3390,22 +3408,26 @@ function viewShots(){
   const tile=(k,v,u,sub,cls)=>`<div class="tx-tile${cls?' '+cls:''}"><span>${k}</span><b>${v}<small>${u||''}</small></b><em>${sub||''}</em></div>`;
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
   el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
-  <div class="panel s12 tx-bar">
-    <div class="tx-chips">${clubs.map(c=>`<button class="${c===st.club?'on':''}" data-club="${c}"><b>${txShort(c)}</b><small>${P.by[c].filter(x=>x.full).length}</small></button>`).join('')}</div>
-    <div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
-    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
-  </div>
-  <div class="s12 tx-hero">${txHeroHead(st.club)}<div class="tx-meta">${sessName} · ${full.length} full shots${out?` · ${out} left out (partials)`:''}</div><h2>${st.club}</h2>
-    <p>${carry!=null?`Median carry <b>${r0(carry)} m</b>, landing ${txLR(side)}${sideSD!=null?` with a spread of <b>±${r0(sideSD)} m</b> side to side`:''}.`:''} ${st.sess==='all'?'Your newest session is in lime.':''}</p></div>
-  <div class="s12 tx-tiles">
-    ${tile('Carry',r0(carry),'m',q1!=null?`Middle half ${r0(q1)}–${r0(q3)}`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
-    ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
-    ${tile('Side spread',sideSD!=null?'±'+r0(sideSD):'–','m','1 SD at carry',tgt&&sideSD!=null?(sideSD<=tgt.side?'ok':'warn'):'')}
-    ${tile('Ball speed',r1(bs),'m/s',cs!=null?`Club ${r1(cs)} m/s`:'',tgt&&bs!=null?(bs>=tgt.tbs-1?'ok':''):'')}
-    ${tile('Smash',smash!=null?smash.toFixed(2):'–','',tgt?`Target ${tgt.smash.toFixed(2)}`:'',tgt&&smash!=null?(smash>=tgt.smash-0.02?'ok':'warn'):'')}
-    ${tile('Launch',(launchE!=null?'≈':'')+r1(launch),'°',spin!=null?`Spin ${Math.round(spin).toLocaleString()}`:'')}
-    ${tile('Peak height',r0(ht),'m','')}
-    ${tile('Attack angle',aa!=null?(aa>0?'+':'')+r1(aa):'–','°',tgt?`Target ${tgt.aa[0]} to ${tgt.aa[1]}°`:'',tgt&&aa!=null?(aa>=tgt.aa[0]&&aa<=tgt.aa[1]?'ok':'warn'):'')}
+  <div class="panel s12 tx-bag">
+    <div class="ch"><h3>My bag</h3><div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
+    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div></div>
+    <div class="tx-bagin">
+      <div class="tx-baglist" role="listbox" aria-label="Clubs">${clubs.map(c=>[c,txMed(P.by[c].filter(x=>x.full&&x.carry!=null).map(x=>x.carry))]).sort((a,b)=>txBagRank(a[0])-txBagRank(b[0])).map(([c])=>{const fc=P.by[c].filter(x=>x.full&&x.carry!=null),mc=txMed(fc.map(x=>x.carry));return`<button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>`;}).join('')}</div>
+      <div class="tx-key">
+        <div class="tx-keyhd"><div><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div><h2>${st.club}</h2></div>${txHeroHead(st.club)}</div>
+        <div class="tx-kgrid">
+          ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
+          ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
+          ${tile('Spread',sideSD!=null?'±'+r0(sideSD):'–','m',side!=null?(Math.abs(side)<1?'On line':`${r0(Math.abs(side))} m ${side<0?'left':'right'}`):'',tgt&&sideSD!=null?(sideSD<=tgt.side?'ok':'warn'):'')}
+          ${tile('Speed',r1(bs),'m/s',cs!=null?`Club ${r1(cs)}`:'',tgt&&bs!=null?(bs>=tgt.tbs-1?'ok':''):'')}
+          ${tile('Smash',smash!=null?smash.toFixed(2):'–','',tgt?`Target ${tgt.smash.toFixed(2)}`:'',tgt&&smash!=null?(smash>=tgt.smash-0.02?'ok':'warn'):'')}
+          ${tile('Launch',(launchE!=null?'≈':'')+r1(launch),'°',spin!=null?`${Math.round(spin).toLocaleString()} rpm`:'')}
+          ${tile('Peak',r0(ht),'m','')}
+          ${tile('Attack',aa!=null?(aa>0?'+':'')+r1(aa):'–','°',tgt?`Target ${tgt.aa[0]} to ${tgt.aa[1]}`:'',tgt&&aa!=null?(aa>=tgt.aa[0]&&aa<=tgt.aa[1]?'ok':'warn'):'')}
+        </div>
+        ${carry!=null?`<p class="tx-ksum">Median carry <b>${r0(carry)} m</b>, landing ${txLR(side)}${sideSD!=null?`, spread <b>±${r0(sideSD)} m</b>`:''}.${st.sess==='all'?' Newest session in lime below.':''}</p>`:''}
+      </div>
+    </div>
   </div>
   <div class="panel s12" id="tx-trend"></div>
   <div class="panel s6" id="tx-disp"></div>
@@ -3424,7 +3446,7 @@ function viewShots(){
   run('side',()=>txSideView(full));run('top',()=>txTopView(full));run('face',()=>txFace(full));run('low',()=>txLow(full,aa));
   run('time',()=>txTime(allShots,tgt));run('cmp',()=>txCompare(allShots,P));run('gap',()=>txGapping(st.club));
   // wiring
-  el.querySelectorAll('.tx-chips button,[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
+  el.querySelectorAll('.tx-baglist button,[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
   $id('tx-sess').onchange=e=>{st.sess=e.target.value;txSave(st);viewShots();};
   el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{st.y=b.dataset.y;txSave(st);viewShots();});
 }
