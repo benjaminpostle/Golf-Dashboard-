@@ -40,15 +40,16 @@ Muted text never goes below 12 px, and never on `--panel3` or lighter. Anything 
 |---|---|---|
 | Heading | **Geist** 650–750, tracking −0.02em | Page 28–34 px, section 18 px, card title 14 px |
 | Body | **Geist** 400–500 | 14–15 px, line height 1.5; notes 12.5 px in `--ink2` |
-| Numeric | **Geist Mono** 500–600, `font-variant-numeric: tabular-nums` | Hero number 30–36 px, tile number 24–28 px, table 13 px |
+| Display numbers | **Geist Light** 300, `tabular-nums`, tracking −0.04em | Tile number 30–32 px, drawing readouts 28 px |
+| Data numbers | **Geist Mono** 500, `tabular-nums` | Chart axes 10 px, table cells 13 px |
 | Label | Geist 600, sentence case | 11.5–12 px in `--ink3`, no all-caps tracking |
 
-Units sit beside numbers at 45–55% of the number's size, in `--ink3`.
+Units sit beside numbers at 40–50% of the number's size, in `--ink3`. Big numbers are light, not bold: the size carries them.
 
 ## Layout and density
 
-- 12-column grid, 12 px gutters on phones and 16 px on desktop. Cards have 14–16 px padding, 14 px radius and a 1 px `--line` border, with no drop shadows inside the page.
-- **Above the fold** (390 × 844 phone) shows the club picker, the one-line summary and the 8 key numbers without scrolling. Tiles are 4 across on phone and 8 across on desktop.
+- 12-column grid, 12 px gutters on phones and 16 px on desktop. Cards have 14–16 px padding, a 20 px radius and a 1 px border at 7% white. On the Shots page they are glass over a soft lit backdrop (surface at 66% with a 16 px blur), and that backdrop is the only atmospheric effect.
+- **Above the fold** (390 × 844 phone) shows the club picker, the one-line summary and the 8 key numbers without scrolling. Tiles are 2 across on phone, 4 on tablet and 8 on desktop. The club name is a 38–46 px headline beside a drawing of the club head.
 - Pairs of charts sit side by side from 760 px wide; below that they stack.
 - Explanatory notes are one or two sentences, always under the visual, never above it.
 - Tap targets are at least 40 px. Chips are 44 px tall on touch.

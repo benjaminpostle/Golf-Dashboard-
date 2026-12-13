@@ -853,13 +853,13 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-hero{padding:2px 2px 0}.tx-hero h2{font:700 32px/1.05 var(--font);letter-spacing:-.025em;margin:2px 0 6px}.tx-hero p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}.tx-hero p b{color:var(--ink);font-weight:600}
 .tx-meta{font:500 11.5px var(--font);color:var(--ink3)}
 .tx-tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-@media (max-width:900px){.tx-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.tx-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:560px){.tx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tx-tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .tx-tile.ok{box-shadow:inset 2px 0 0 var(--good)}.tx-tile.warn{box-shadow:inset 2px 0 0 var(--warn)}
 .tx-tile span{font:600 11.5px var(--font);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx-tile b{font:600 24px/1.1 var(--mono);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}.tx-tile b small{font:500 12px var(--mono);color:var(--ink3);margin-left:2px}
 .tx-tile em{font:500 11px/1.3 var(--font);color:var(--ink3);font-style:normal}
-@media (max-width:420px){.tx-tile{padding:8px 8px}.tx-tile b{font-size:20px}.tx-tile span,.tx-tile em{font-size:10.5px}}
+
 .tx-big{font:600 16px/1.4 var(--font);margin:0 0 10px;color:var(--ink)}
 .tx-trg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}@media (max-width:700px){.tx-trg{grid-template-columns:1fr}}
 .tx-tr{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 0;border-top:1px solid var(--line)}.tx-tr span{font-size:13px;color:var(--ink2)}.tx-tr b{font:600 13px var(--mono);text-align:right}.tx-tr em{grid-column:1;font:600 11.5px var(--font);font-style:normal;color:var(--ink3)}
@@ -899,6 +899,37 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-fan{fill:rgba(242,245,243,.10);stroke:rgba(242,245,243,.25);stroke-width:.8}.tx-fan.acc{fill:rgba(242,208,75,.16);stroke:rgba(242,208,75,.5)}
 .tx-shaft{stroke:#9aa3aa;stroke-width:4;stroke-linecap:round;fill:none}.tx-headside{fill:#c9d0d5;stroke:#7d868e;stroke-width:1}.tx-headtop{fill:#c9d0d5;stroke:#7d868e;stroke-width:1}
 .tx-rd .l{font:600 11.5px var(--font);fill:var(--ink3)}.tx-rd .v{font:600 24px var(--mono);fill:var(--ink);letter-spacing:-.03em}.tx-rd .u{font:500 12px var(--mono);fill:var(--ink3)}.tx-rd .s{font:500 11px var(--font);fill:var(--ink3)}.tx-rd.acc .v{fill:var(--accent)}
+
+/* ---- Shots: night-range finish (glass cards over a lit backdrop, light display numerals) ---- */
+#view-trackman{position:relative}
+#view-trackman::before{content:"";position:absolute;inset:-24px -16px auto;height:620px;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 60% at 30% 0%,rgba(70,120,88,.28),transparent 70%),radial-gradient(50% 45% at 85% 10%,rgba(242,208,75,.08),transparent 70%)}
+#view-trackman .panel{background:rgba(20,26,23,.66);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.07);border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px rgba(0,0,0,.25)}
+#view-trackman .panel .ch h3{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.tx-bar{border-radius:22px!important}
+.tx-chips button{border-radius:999px;height:46px;min-width:48px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.tx-chips button b{font-size:13.5px}
+.tx-hero{position:relative;padding:14px 2px 6px;display:grid;grid-template-columns:minmax(0,1fr) 34%;column-gap:8px;align-items:center}.tx-hero>.tx-meta,.tx-hero>h2,.tx-hero>p{grid-column:1}
+.tx-hero h2{font:650 46px/1 var(--font);letter-spacing:-.045em;margin:6px 0 10px}
+.tx-hero p{font-size:15.5px;color:var(--ink2)}
+.tx-hhead{grid-column:2;grid-row:1 / span 3;width:100%;max-width:220px;justify-self:end;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));opacity:.95}
+@media (max-width:420px){.tx-hero h2{font-size:38px}.tx-hero p{font-size:14.5px}}
+.tx-tiles{gap:10px}
+.tx-tile{background:rgba(20,26,23,.66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 13px 11px}
+.tx-tile b{font:300 32px/1.05 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tx-tile b small{font:400 13px var(--font);margin-left:3px}
+.tx-tile span{font-size:12px;font-weight:550}
+.tx-tile.ok,.tx-tile.warn{box-shadow:none}.tx-tile.ok span::after,.tx-tile.warn span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:1px;background:var(--good)}.tx-tile.warn span::after{background:var(--warn)}
+@media (max-width:420px){.tx-tile b{font-size:30px}.tx-tile{padding:11px 12px 10px}}
+.tx-big{font:500 19px/1.35 var(--font);letter-spacing:-.01em}
+.tx-tr b{font:400 14px var(--font);font-variant-numeric:tabular-nums}
+.tx-sec{padding:18px 2px 2px}.tx-sec h2{font:650 22px var(--font);letter-spacing:-.025em}
+.tx-mini b,.tx-rd .v{font-family:var(--font);font-weight:300}.tx-mini b{font-size:22px}
+.tx-rd .v{font-size:28px}
+.tx-cell{border-radius:14px}.tx-cell b{font:400 19px var(--font)}
+.tx-arc.med{stroke-width:2.6;filter:drop-shadow(0 0 4px rgba(242,208,75,.45))}
+.tx-dot.new{filter:drop-shadow(0 0 3px rgba(242,208,75,.55))}
+.tx-rung .bar{height:12px;border-radius:6px}.tx-rung .bar i{border-radius:6px}.tx-rung .v{font:500 13px var(--font);font-variant-numeric:tabular-nums}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3280,7 +3311,7 @@ function viewShots(){
     <div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
     <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
   </div>
-  <div class="s12 tx-hero"><div class="tx-meta">${sessName} · ${full.length} full shots${out?` · ${out} left out (partials)`:''}</div><h2>${st.club}</h2>
+  <div class="s12 tx-hero">${txHeroHead(st.club)}<div class="tx-meta">${sessName} · ${full.length} full shots${out?` · ${out} left out (partials)`:''}</div><h2>${st.club}</h2>
     <p>${carry!=null?`Median carry <b>${r0(carry)} m</b>, landing ${txLR(side)}${sideSD!=null?` with a spread of <b>±${r0(sideSD)} m</b> side to side`:''}.`:''} ${st.sess==='all'?'Your newest session is in gold.':''}</p></div>
   <div class="s12 tx-tiles">
     ${tile('Carry',r0(carry),'m',q1!=null?`Middle half ${r0(q1)}–${r0(q3)}`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
@@ -3314,6 +3345,11 @@ function viewShots(){
   el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{st.y=b.dataset.y;txSave(st);viewShots();});
 }
 
+function txHeroHead(club){
+  const type=txHeadType(club),H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(90+sx*x*k).toFixed(1),+(70-y*k).toFixed(1)];
+  const hd=txHead(type,P),metal=type==='driver'||type==='wood';
+  return`<svg class="tx-hhead" viewBox="0 0 180 150" aria-hidden="true"><defs><linearGradient id="tx-hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#aab2b8"/><stop offset="1" stop-color="#5f686f"/></linearGradient><linearGradient id="tx-hc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5157"/><stop offset=".6" stop-color="#1a1e21"/><stop offset="1" stop-color="#2c3136"/></linearGradient></defs><path d="${hd.hos}" fill="url(#tx-hs)"/><path d="${hd.d}" fill="url(#tx-${metal?'hc2':'hs'})" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>${hd.gr.replace(/class="tx-gv"/g,'stroke="rgba(40,46,50,.35)" stroke-width=".8"')}</svg>`;
+}
 /* ---- trend: last 30 full shots vs the 30 before ---- */
 function txTrend(all,club){
   const el=$id('tx-trend'),f=all.filter(x=>x.full&&x.carry!=null).sort((a,b)=>a.rank-b.rank||b.ord-a.ord);
@@ -3433,7 +3469,7 @@ function txTopView(full){
   const word=(v,a,b)=>v==null?'':Math.abs(v)<0.5?'neutral':v>0?a:b;
   const fW=word(face,H_.L?'closed':'open',H_.L?'open':'closed'),pW=word(path,H_.L?'out-to-in':'in-to-out',H_.L?'in-to-out':'out-to-in');
   const curve=f2p==null?'':Math.abs(f2p)<1?'straight':(Math.sign(f2p)===H_.draw?'draw':'fade');
-  const stand=H_.L?H-10:66;
+  const stand=H_.L?iy+52:iy-40;
   const g=`<line x1="8" x2="${W-8}" y1="${iy}" y2="${iy}" class="tx-tl"/>${fan}
    <line x1="${p0x}" y1="${p0y}" x2="${p1x}" y2="${p1y}" class="tx-ln dark" marker-end="url(#tx-bh)"/>
    <line x1="${ix}" y1="${iy}" x2="${f1x}" y2="${f1y}" class="tx-ln acc"/>
