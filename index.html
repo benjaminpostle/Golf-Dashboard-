@@ -821,6 +821,26 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 @keyframes cmfly{70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .cm-ms{fill:none;stroke:#fff;stroke-width:1.4;stroke-dasharray:3 2.5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}.cm-mp{fill:#fff;stroke:#10231a;stroke-width:1.4}
 @media (prefers-reduced-motion:reduce){.cm-fly{display:none}.cm-ld{animation:none;opacity:1}}
+.cm-mapwrap{position:relative}.cm-artfb{display:none}
+.cm-mapwrap:has(.ph-svg.nosat) .ph-stage{display:none}.cm-mapwrap:has(.ph-svg.nosat) .cm-artfb{display:block}.cm-mapwrap:has(.ph-svg.nosat) .cm-attr{display:none}
+.ph-stage{position:relative;border-radius:18px;overflow:hidden;background:#1d3322;box-shadow:0 14px 40px rgba(0,0,0,.35);margin:0 -4px}
+.ph-svg{max-height:none}
+.ph-line{fill:none;stroke:#fff;stroke-linecap:round}.ph-plan{fill:none;stroke:#f5d64e;stroke-linecap:round}.ph-ring{fill:rgba(245,214,78,.18);stroke:#f5d64e}
+.ph-pill line{stroke:#fff}.ph-pill circle{fill:#fff;stroke:#111}.ph-pill rect{fill:rgba(14,16,15,.86);stroke:rgba(255,255,255,.28)}.ph-pill text{fill:#fff;font-family:var(--font);font-weight:650;text-anchor:middle;font-variant-numeric:tabular-nums}
+.ph-pill.gold line{stroke:#f5d64e}.ph-pill.gold rect{fill:#f5d64e;stroke:none}.ph-pill.gold text{fill:#1a1608;font-weight:750}
+.ph-tee{fill:rgba(255,255,255,.28);stroke:rgba(255,255,255,.85);cursor:pointer}.ph-tee.on{fill:rgba(245,214,78,.55);stroke:#f5d64e}
+.ph-flag line{stroke:#fff;stroke-width:2}.ph-flag path{fill:#fff}.ph-flag circle{fill:#fff}
+.ph-top,.ph-bot,.ph-key,.ph-n{position:absolute;z-index:2;background:rgba(14,16,15,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.ph-top{left:10px;top:10px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px}
+.ph-top>i,.ph-bot>i{display:block;width:1px;align-self:stretch;background:rgba(255,255,255,.3)}
+.ph-brand{font-weight:700;letter-spacing:.14em;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center}.ph-brand small{font-size:7.5px;letter-spacing:.16em;font-weight:600;opacity:.85}
+.ph-no{display:flex;flex-direction:column;align-items:center;line-height:1}.ph-no b{font-size:30px;font-weight:700}.ph-no small{font-size:10px;font-weight:600;margin-top:3px}
+.ph-tees{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}.ph-tees em{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#e9ece8}.ph-tees em.t1{background:#a9b0ab}.ph-tees em.t2{background:#6e7671}
+.ph-n{right:10px;top:10px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0}.ph-n svg{width:20px;height:20px;position:absolute;top:5px}.ph-n svg path{fill:#fff}.ph-n b{font-size:10px;margin-top:20px}
+.ph-bot{left:10px;bottom:10px;padding:10px 14px;border-radius:14px;display:flex;flex-direction:column;gap:5px}.ph-bot>b{font-size:22px;font-weight:750;letter-spacing:.02em;line-height:1}.ph-bot>i{width:100%;height:2px;background:#f5d64e;align-self:auto}.ph-bot span{font-size:14px;font-weight:600}.ph-bot span em{font-style:normal;opacity:.45;margin:0 8px}
+.ph-key{right:10px;bottom:10px;padding:9px 12px;border-radius:12px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600}.ph-key em{display:inline-block;width:14px;height:0;border-top:2px solid #f5d64e;margin-right:7px;vertical-align:3px}.ph-key em.k2{border-top:2px dashed #fff}
+.ph-stage .cm-nav{background:rgba(14,16,15,.6);color:#fff}
+.cm-mapwrap .cm-attr{bottom:-16px;right:4px;color:var(--ink3)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3890,7 +3910,7 @@ function crsClubs(){
 
 /* ---- settings ---- */
 const CRS_KEY='pe_course_v1';
-function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:false,sat:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
+function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:false,sat:true};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
 function crsSave(s){try{localStorage.setItem(CRS_KEY,JSON.stringify(s));}catch(e){}}
 
 /* ---- shot model ---- */
@@ -4132,6 +4152,54 @@ function crsMeasure(svg,ev){
   const S=(X,Y)=>{const x=X-tx,y=Y-ty;return[(x*ca-y*sa-x0).toFixed(1),(y1-(x*sa+y*ca)).toFixed(1)];};const [a,b]=S(tx,ty),[c,d]=S(gx,gy);
   svg.querySelector('#cm-meas').innerHTML=`<path class="cm-ms" d="M${a},${b}L${q.x.toFixed(1)},${q.y.toFixed(1)}L${c},${d}"/><circle class="cm-mp" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="4"/><text class="cm-lbl big" x="${(q.x+7).toFixed(1)}" y="${(q.y-2).toFixed(1)}">${dT} m</text><text class="cm-lbl" x="${(q.x+7).toFixed(1)}" y="${(q.y+9).toFixed(1)}">${dG} to pin</text>`;
 }
+// photo view: satellite imagery full bleed, clean overlays (pills with leader lines, glass cards, compass)
+function crsPhotoSvg(h,tee,top,st,clubs){
+  const gc=h.gc,ang=Math.atan2(gc[0]-tee[0],gc[1]-tee[1]),ca=Math.cos(ang),sa=Math.sin(ang);
+  const R=p=>{const x=p[0]-tee[0],y=p[1]-tee[1];return[x*ca-y*sa,x*sa+y*ca];};
+  const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
+  const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat()].map(R);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-105,y1=Math.max(...ys)+95;
+  // portrait frame, never narrower than 0.46 of its height
+  const minW=(y1-y0)*0.46;if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;}
+  const W=x1-x0,H=y1-y0;
+  const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
+  const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
+  const pl=L=>'M'+L.map(S).map(q=>q.join(',')).join('L');
+  const sh=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','PW':'PW'}[t]||t.replace(' Iron','i'));
+  const z=len<230?19:18,m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
+  const k=W/360; // label scale: keeps pills the same size on screen whatever the hole length
+  const pill=(x,y,t,side,cls)=>{const fs=13*k,w=(t.length*7.6+22)*k,hgt=26*k,lead=34*k,px=side<0?x-lead-w:x+lead;
+    return`<g class="ph-pill ${cls||''}"><line x1="${x}" y1="${y}" x2="${(side<0?px+w:px).toFixed(1)}" y2="${y}" stroke-width="${(1.6*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.4*k).toFixed(2)}"/><rect x="${px.toFixed(1)}" y="${(y-hgt/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hgt.toFixed(1)}" rx="${(hgt/2).toFixed(1)}" stroke-width="${(1*k).toFixed(2)}"/><text x="${(px+w/2).toFixed(1)}" y="${(y+fs*0.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;};
+  let g=`<defs><radialGradient id="ph-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+    <filter id="ph-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${(1*k).toFixed(2)}" stdDeviation="${(1.4*k).toFixed(2)}" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
+  g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#1d3322"/><g transform="${m}">${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z)}</g>`;
+  g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#0b1a10" opacity=".08"/><rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="url(#ph-vig)"/>`;
+  // tee boxes (tap to choose) and the hole line
+  g+=h.tees.map((T,i)=>{const Q=T.length>2?T:[[T[0][0]-3,T[0][1]-3],[T[0][0]+3,T[0][1]-3],[T[0][0]+3,T[0][1]+3],[T[0][0]-3,T[0][1]+3]];return`<path class="cm-tee ph-tee${T===tee._P?' on':''}" data-tee="${i}" d="M${Q.map(S).map(q=>q.join(',')).join('L')}Z" stroke-width="${(1.2*k).toFixed(2)}"/>`;}).join('');
+  g+=`<path class="ph-line" d="${pl(line)}" stroke-width="${(1.8*k).toFixed(2)}" stroke-dasharray="${(6*k).toFixed(1)} ${(5*k).toFixed(1)}" filter="url(#ph-sh)"/>`;
+  let PL=null;
+  // plan: gold tee shot to where it finishes
+  if(top){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),sd=top.m.sMean*sp*0.6+A.drift;
+    const land=[tee[0]+dx/L*(A.carry+A.roll)+dy/L*sd,tee[1]+dy/L*(A.carry+A.roll)-dx/L*sd],[lx,ly]=S(land),[tx,ty]=S(tee);PL=[lx,ly];
+    g+=`<path class="ph-plan" d="M${tx},${ty}L${lx},${ly}" stroke-width="${(2.2*k).toFixed(2)}" filter="url(#ph-sh)"/><circle class="ph-ring" cx="${lx}" cy="${ly}" r="${(9*k).toFixed(1)}" stroke-width="${(2*k).toFixed(2)}"/>`;
+    g+=pill(lx,ly,`${sh(top.m.club)} · ${Math.round(A.carry)}m`,lx>W/2?-1:1,'gold').replace('<circle','<circle style="display:none"');
+  }
+  // distances to the middle of the green, pills alternating to the open side
+  [100,150,200,250,300].forEach(d=>{const s=len-d;if(s<45)return;const [x,y]=S(crsAlong(line,s));if(PL&&Math.abs(y-PL[1])<30*k)return;g+=pill(x,y,`${d}m`,x>W*0.55?-1:x<W*0.45?1:-1);});
+  // flag
+  const [fx,fy]=S(gc);g+=`<g transform="translate(${fx},${fy}) scale(${k.toFixed(3)})" filter="url(#ph-sh)" class="ph-flag"><line y2="-26"/><path d="M0,-26L15,-21L0,-16Z"/><circle r="2.6"/></g>`;
+  g+=`<g id="cm-meas"></g>`;
+  // tee lengths, back to front
+  const tl=h.tees.map(T=>{const c=CRS.cen(T);return Math.round(crsLen([c].concat(h.line.slice(1))));}).sort((a,b)=>b-a);
+  const north=(-ang*180/Math.PI).toFixed(1);
+  const html=`<div class="ph-top"><div class="ph-brand">PACIFIC<small>GOLF CLUB</small></div><i></i><div class="ph-no"><b>${h.n}</b><small>PAR ${h.par}</small></div><i></i><div class="ph-tees">${tl.slice(0,3).map((d,i)=>`<span><em class="t${i}"></em>${d}m</span>`).join('')}</div></div>
+    <div class="ph-n"><svg viewBox="-12 -12 24 24" style="transform:rotate(${north}deg)"><path d="M0,-9L4.5,4L0,1.5L-4.5,4Z"/></svg><b>N</b></div>
+    <div class="ph-bot"><b>HOLE ${h.n}</b><i></i><span>PAR ${h.par}<em>|</em>${Math.round(len)}m</span></div>
+    ${top?`<div class="ph-key"><span><em class="k1"></em>Plan · ${top.m.club}</span><span><em class="k2"></em>To the green</span></div>`:''}
+    <button class="cm-nav p" data-step="-1" aria-label="Previous hole">‹</button><button class="cm-nav n" data-step="1" aria-label="Next hole">›</button>`;
+  return `<div class="ph-stage">${html}<svg class="cm-svg ph-svg" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+}
 function crsHazards(h,tee){
   const gc=h.gc,dx=gc[0]-tee[0],dy=gc[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
   const line=[tee].concat(h.line.slice(1));
@@ -4167,8 +4235,8 @@ function renderCourse(){
   <div class="ph"><div><h1>Course</h1><p>Pacific hole maps from OpenStreetMap, played with your Trackman spread. Pick a tee box on the map.</p></div></div>
   <div class="cm-holes" id="cm-holes">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>P${CRS.H[n].par}</small></button>`).join('')}</div>
   <div class="grid">
-    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3><span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span><span class="cm-vt"><button data-v="plan" class="${st.sat?'':'on'}">Map</button><button data-v="sat" class="${st.sat?'on':''}">Satellite</button></span></div>
-      <div style="position:relative">${st.sat?crsHoleSvg(h,tee,top,st,clubs):crsArtSvg(h,tee,top,st,clubs)}${st.sat?'<span class="cm-attr">Imagery Esri, Maxar · map © OpenStreetMap</span>':''}</div>
+    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3>${st.sat?'':`<span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span>`}<span class="cm-vt"><button data-v="sat" class="${st.sat?'on':''}">Photo</button><button data-v="plan" class="${st.sat?'':'on'}">Map</button></span></div>
+      <div style="position:relative">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div><span class="cm-attr">Imagery Esri, Maxar · © OpenStreetMap</span></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
       <p class="note" style="margin-top:6px">Tap a tee box to change tees. Tap anywhere else to measure from the tee and to the pin.</p>
       <div class="cm-key"><span>Where ${top?top.m.club:'it'} finishes:</span><span><i class="k-g"></i>fairway or green</span><span><i class="k-r"></i>rough</span><span><i class="k-s"></i>sand</span><span><i class="k-t"></i>trees or water</span></div>
     </div>
@@ -4209,7 +4277,7 @@ function renderCourse(){
   // wiring
   pg.querySelectorAll('#cm-holes button').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-vt button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='d3'||v==='top')st.d3=v==='d3';else st.sat=v==='sat';crsSave(st);renderCourse();});
-  pg.querySelectorAll('.cm-stage.art .cm-svg').forEach(sv=>sv.addEventListener('click',e=>{if(e.target.closest('.cm-tee'))return;crsMeasure(sv,e);const t=pg.querySelector('.cm-tip');if(t)t.remove();}));
+  pg.querySelectorAll('.cm-stage.art .cm-svg,.ph-svg').forEach(sv=>sv.addEventListener('click',e=>{if(e.target.closest('.cm-tee'))return;crsMeasure(sv,e);const t=pg.querySelector('.cm-tip');if(t)t.remove();}));
   pg.querySelectorAll('.cm-nav').forEach(b=>b.onclick=()=>{const i=ids.indexOf(st.hole);st.hole=ids[(i+(+b.dataset.step)+ids.length)%ids.length];crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-tee').forEach(t=>t.onclick=()=>{st.tee[st.hole]=+t.dataset.tee;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-bag button').forEach(b=>b.onclick=()=>{const c=b.dataset.club;st.off=(st.off||[]).includes(c)?st.off.filter(x=>x!==c):(st.off||[]).concat(c);crsSave(st);renderCourse();});
