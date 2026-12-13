@@ -1196,6 +1196,35 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tx-last p{margin:6px 0 0;text-align:center;font:500 10px var(--font);color:var(--ink3)}
 .tx-allh{font:700 12px var(--head);color:var(--ink2);text-align:center;margin:2px 0 -2px}
 @media (min-width:700px){.tx-lg{grid-template-columns:repeat(8,minmax(0,1fr))}.tx-lc b{font-size:19px}}
+/* My bag v6: phone fit — list | name + last session; all sessions full width underneath */
+.tx-bagin{grid-template-columns:104px minmax(0,1fr);gap:10px 10px}
+.tx-allw{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tx-allw .tx-kgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tx-allw .tx-kgrid .tx-tile{padding:7px 3px 6px}
+.tx-allw .tx-kgrid .tx-tile b{font-size:16px}.tx-allw .tx-kgrid .tx-tile b small{font-size:9.5px}
+.tx-allw .tx-kgrid .tx-tile span{font-size:10px}.tx-allw .tx-kgrid .tx-tile em{font-size:9.5px}
+.tx-allh{text-align:left;margin:4px 2px 0}
+.tx-baglist button[data-club]{height:29px;padding:0 8px}.tx-baglist button b{font-size:11.5px}.tx-baglist button small{font-size:9.5px}
+.tx-key{gap:6px}
+.tx-keyhd{gap:6px;justify-content:flex-start}.tx-keyhd .tx-hhead{max-width:42%;max-height:46px}
+.tx-kname h2{font-size:20px!important}
+.tx-last{padding:9px 8px 7px}
+.tx-last .tx-lg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 6px}
+.tx-lc{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;text-align:left;gap:0 4px;padding:2px 4px;border-radius:8px;background:color-mix(in srgb,var(--panel) 45%,transparent)}
+.tx-lc span{width:100%;font-size:9.5px}.tx-lc b{font-size:15px}.tx-lc i{font-size:9.5px}
+.tx-last p{display:none}
+.tx-bagbar{flex-wrap:nowrap}
+@media (min-width:700px){
+  .tx-bagin{grid-template-columns:170px minmax(0,1fr)}
+  .tx-allw{grid-column:2;grid-row:2}
+  .tx-baglist{grid-row:1/3}
+  .tx-bagin{align-content:start}
+  .tx-last .tx-lg{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .tx-lc{flex-direction:column;align-items:center;text-align:center;background:none}
+  .tx-lc span{width:auto;font-size:10.5px}.tx-lc b{font-size:19px}
+  .tx-last p{display:block}
+  .tx-allw .tx-kgrid .tx-tile b{font-size:20px}
+}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3612,7 +3641,7 @@ function viewShots(){
   const full=shots.filter(x=>x.full&&x.carry!=null),out=shots.length-full.length;
   const newest=Math.min(...shots.map(x=>x.rank));
   const tgt=(typeof CLUB_TGT!=='undefined'&&CLUB_TGT[st.club])||null;
-  const ySel=st.y==='total'&&full.some(x=>x.total!=null)?'total':'carry';
+  const ySel='carry';
   const M=k=>txMed(full.map(x=>x[k])),SDk=k=>txSD(full.map(x=>x[k]));
   const carry=M('carry'),total=M('total'),side=M('side'),sideSD=SDk('side'),bs=M('bs'),cs=M('cs'),smash=M('smash'),launchM=M('launch'),launchE=launchM==null&&M('dl')!=null?M('dl')*0.82:null,launch=launchM??launchE,spin=M('spin'),ht=M('ht'),aa=M('aa');
   const q1=txQ(full.map(x=>x.carry),.25),q3=txQ(full.map(x=>x.carry),.75);
@@ -3625,7 +3654,7 @@ function viewShots(){
   el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
   <div class="panel s12 tx-bag">
     ${bagHeadF(`<div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
-    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>`)}
+    </div>`)}
     <div class="tx-bagin">
       ${bagList}
       <div class="tx-key">
@@ -3635,7 +3664,9 @@ function viewShots(){
           return`<div class="tx-last"><div class="tx-lh"><b>Last session</b><span>${esc(lastS.date||'')} · ${lf.length} full</span></div><div class="tx-lg">
             ${c('Carry',r0(Ml('carry')),'m',d(Ml('carry'),carry,0))}${c('Total',r0(Ml('total')),'m',d(Ml('total'),total,0))}${c('Spread',lsd!=null?'±'+r0(lsd):'–','m',d(lsd,sideSD,0,true))}${c('Speed',r1(Ml('bs')),'',d(Ml('bs'),bs,1))}
             ${c('Smash',Ml('smash')!=null?Ml('smash').toFixed(2):'–','',d(Ml('smash'),smash,2))}${c('Launch',r1(ls),'°','')}${c('Peak',r0(Ml('ht')),'m',d(Ml('ht'),ht,0))}${c('Attack',Ml('aa')!=null?(Ml('aa')>0?'+':'')+r1(Ml('aa')):'–','°','')}
-          </div><p>Change against all sessions below</p></div><div class="tx-allh">All sessions</div>`;})():''}
+          </div><p>Change against all sessions below</p></div>`;})():''}
+      </div>
+      <div class="tx-allw">${st.sess==='all'&&lf.length?'<div class="tx-allh">All sessions</div>':''}
         <div class="tx-kgrid">
           ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
           ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
