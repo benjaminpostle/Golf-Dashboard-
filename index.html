@@ -1163,6 +1163,22 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tcb-bar i:first-child{border-radius:999px 4px 4px 999px}.tcb-bar i:last-child{border-radius:4px 999px 999px 4px}.tcb-bar i:only-child{border-radius:999px}
 .tcb-bar i.l{background:var(--cream)}.tcb-bar i.f{background:var(--accent)}.tcb-bar i.r{background:var(--cream2)}.tcb-bar i.o{background:color-mix(in srgb,var(--cream) 30%,transparent);color:var(--cream)}
 .tcb-v b{font:700 19px var(--head);color:var(--cream)}.tcb-v small{color:var(--cream2)}
+/* ===== Premium pass (Dec 2026): cream + lime, display numbers, glass panels — dark theme ===== */
+:root:not([data-theme="light"]){
+  --ink:#ECE6D3; --ink2:#B9B4A3; --ink3:#969181;
+  --mono:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif;
+  --gain:#C5F36B; --loss:#E8907E; --s1:#C5F36B; --s2:#D9A24F;
+  --line:#2E3A31; --line2:#3B483E; --bd:#2A352D;
+}
+:root:not([data-theme="light"]) body{background:radial-gradient(120% 60% at 50% -10%,#1E2B21 0%,#121812 55%,#0E130F 100%) fixed;font-variant-numeric:tabular-nums}
+:root:not([data-theme="light"]) .panel{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 5%,var(--panel)) 0%,var(--panel) 55%);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+:root:not([data-theme="light"]) #view-trackman .panel{border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 5%,var(--panel)) 0%,var(--panel) 55%);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
+:root:not([data-theme="light"]) .panel .ch h3{font:700 18px/1.2 var(--head);letter-spacing:-.01em;color:var(--ink)}
+:root:not([data-theme="light"]) .ph h1{font-family:var(--head);font-weight:700;letter-spacing:-.03em}
+:root:not([data-theme="light"]) .sec h2,:root:not([data-theme="light"]) .tx-sec h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em}
+:root:not([data-theme="light"]) .eyebrow,:root:not([data-theme="light"]) .tx-meta{letter-spacing:.1em}
+:root:not([data-theme="light"]) .note{color:var(--ink2)}
+:root:not([data-theme="light"]) .tabbar,:root:not([data-theme="light"]) .topbar{background:color-mix(in srgb,#121812 72%,transparent)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -4126,11 +4142,11 @@ const PR_KEY='pe_practice_v1';
 function prState(){const d={log:[],habit:{},cfg:{sessions:3}};const s=store.get(PR_KEY,null);if(!s)return d;return{log:Array.isArray(s.log)?s.log:[],habit:s.habit||{},cfg:Object.assign({sessions:3},s.cfg||{}),cleared:s.cleared||undefined};}
 function prSave(s){store.set(PR_KEY,s);}
 const SESS={
-  A:{name:'Putting',mins:30,col:'var(--s1)',where:'Practice green'},
+  A:{name:'Putting',mins:30,col:'#E4DCC2',where:'Practice green'},
   B:{name:'Short game',mins:40,col:'var(--violet)',where:'Chipping green and bunker'},
-  C:{name:'Range and Trackman',mins:45,col:'var(--accent-text)',where:'Range bay'},
-  D:{name:'Home putting',mins:20,col:'var(--s2)',where:'Well Putt mat and putting mirror'},
-  E:{name:'Home face control',mins:15,col:'var(--good)',where:'Mirror, a club and an impact bag'}
+  C:{name:'Range and Trackman',mins:45,col:'#C5F36B',where:'Range bay'},
+  D:{name:'Home putting',mins:20,col:'#D9A24F',where:'Well Putt mat and putting mirror'},
+  E:{name:'Home face control',mins:15,col:'#4F8BD6',where:'Mirror, a club and an impact bag'}
 };
 const DRILLS=[
   {id:'lag',s:'A',name:'Lag ladder',max:15,target:11,cat:'putt',how:'Five balls each from 6, 9 and 12 m. Score one for every ball that finishes inside a putter length. Pace only, don\'t read the line.'},
