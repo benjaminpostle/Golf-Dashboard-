@@ -32,6 +32,8 @@ State colours are for meaning only (better/worse, in/out of target), never for d
 | `--loss` (bad) | `#E0605A` | 5.2:1 |
 | `--warn` | `#E0A43A` | ≥ 7:1 |
 
+Selected controls fill with dark olive `#4B6119` (`--sel`), with a lime `#C5F36B` border and off-white text (6.3:1). Lime itself stays for the primary action button and highlights.
+
 Muted text never goes below 12 px, and never on `--panel3` or lighter. Anything that must be read at a glance uses `--ink` or `--ink2`.
 
 ## Type
