@@ -1094,6 +1094,24 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tx-bagbar .minisel{height:30px;font-size:12.5px}
 .tx-bagbar .cm-vt button{height:26px;padding:0 10px;font-size:12px}
 .tx-kname .tx-meta{white-space:normal;font-size:9.5px}
+.pr-ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.pr-k{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.pr-k span{font:600 11px var(--font);color:var(--ink2)}.pr-k b{font:600 22px/1.1 var(--mono);color:var(--ink)}.pr-k em{font:500 10.5px var(--font);color:var(--ink3);font-style:normal}
+.pr-mt{font:600 11.5px var(--font);color:var(--ink3);margin:8px 0 0}
+.pr-area .note{margin-top:6px}
+.pr-drills{display:flex;flex-direction:column}
+.pr-drow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);grid-template-areas:"n v" "s s";gap:6px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pr-drow:last-child{border-bottom:0}
+.pr-dn{grid-area:n;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;padding-left:14px}
+.pr-dn i{position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%}
+.pr-dn b{font:600 14px var(--font)}.pr-dn small{font:500 11.5px var(--font);color:var(--ink3)}
+.pr-dv{grid-area:v;display:grid;grid-template-columns:repeat(3,auto auto);justify-content:end;align-items:baseline;gap:2px 6px}
+.pr-dv span{font:500 10.5px var(--font);color:var(--ink3)}.pr-dv b{font:600 15px var(--mono);color:var(--ink);margin-right:6px}
+.pr-strip{grid-area:s;position:relative;height:22px;margin:0 6px;border-radius:999px;background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}
+.pr-strip b{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink2)}
+.pr-strip b.last{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.pr-strip .pr-tgt{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--good);border-radius:2px}
+@media (min-width:900px){.pr-drow{grid-template-columns:200px minmax(0,1fr) 220px;grid-template-areas:"n s v"}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -4257,9 +4275,60 @@ function renderPractice(){
   $id('pr-sessions').querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logIt(b.dataset.log));
   $id('pr-sessions').querySelectorAll('input[data-d]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')logIt(i.dataset.d);});
   $id('pr-sessions').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const s=prState();for(let i=s.log.length-1;i>=0;i--)if(s.log[i].id===b.dataset.undo&&s.log[i].date===today){s.log.splice(i,1);break;}prSave(s);renderPractice();});
-  const wl=DRILLS.filter(d=>st.log.some(l=>l.id===d.id)).map(d=>drillCfg(st,d));
-  $id('pr-trends').innerHTML=wl.length?wl.map(d=>`<div class="panel s4"><div class="ch"><h3>${d.name}</h3><span class="sub">target ${d.target} of ${d.max}</span></div><div class="chart" id="trend-${d.id}"></div></div>`).join(''):'<div class="panel s12"><p class="note">Log a score after any drill and its trend chart appears here.</p></div>';
-  wl.forEach(d=>{const logs=st.log.filter(l=>l.id===d.id).slice(-20);lineChart($id('trend-'+d.id),{labels:logs.map(l=>fmtD(l.date)),series:[{name:'Score',values:logs.map(l=>normScore(l,d.max)),color:'var(--accent)',width:2.4,dots:true,tfmt:v=>`${Math.round(v*10)/10} of ${d.max}`}],ref:[{v:d.target,label:'target',color:'var(--good)'}],min:0,max:d.max,h:160,ticks:2,fmt:v=>Math.round(v),aria:d.name+' scores'});});
+  try{prTrends(st);}catch(e){console.error('practice trends',e);}
+}
+
+/* ---------- practice trends: volume, practice vs course by area, every drill ---------- */
+const PR_AREAS=[{k:'putt',name:'Putting',cats:['putt'],sg:'putt'},{k:'arg',name:'Short game',cats:['arg'],sg:'arg'},{k:'app',name:'Irons and strike',cats:['app','face','strike'],sg:'app'},{k:'ott',name:'Off the tee',cats:['ott'],sg:'ott'}];
+function prWeekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function prTrends(st){
+  const el=$id('pr-trends');
+  const L=st.log.map(l=>{const d0=DRILLS.find(x=>x.id===l.id);if(!d0)return null;const d=drillCfg(st,d0),sc=normScore(l,d.max);return{l,d,sc,pt:sc/d.target*100,hit:sc>=d.target,day:new Date(l.date+'T00:00:00')};}).filter(Boolean);
+  if(!L.length){el.innerHTML='<div class="panel s12"><p class="note">Log a score after any drill and your practice charts appear here: how much you practise, whether scores are rising, and whether it is showing up on the course.</p></div>';return;}
+  const W0=prWeekStart(new Date());const weeks=[...Array(12)].map((_,i)=>{const d=new Date(W0);d.setDate(d.getDate()-7*(11-i));return d;});
+  const wk=x=>{const t=prWeekStart(x.day).getTime();return weeks.findIndex(w=>w.getTime()===t);};
+  const lbl=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+  const pct=a=>a.length?Math.round(100*a.filter(x=>x.hit).length/a.length):null;
+  const sessKey=x=>x.l.date+'|'+x.d.s;
+  // volume per week
+  const per=weeks.map((w,i)=>{const a=L.filter(x=>wk(x)===i);return{w,a,sess:new Set(a.map(sessKey)).size,n:a.length,hit:pct(a)};});
+  const last4=L.filter(x=>wk(x)>=8),prev4=L.filter(x=>wk(x)>=4&&wk(x)<8);
+  const s4=new Set(last4.map(sessKey)).size,h4=pct(last4),hp=pct(prev4);
+  const tile=(k,v,sub)=>`<div class="pr-k"><span>${k}</span><b>${v}</b><em>${sub||''}</em></div>`;
+  // practice vs course, per area
+  const rs=(typeof fullRounds==='function'?fullRounds():R).filter(r=>{const d=rDate(r);return d&&d>=weeks[0]&&hasDetail(r);});
+  const sgR=rs.map(r=>({r,m:sgMeasured([r])}));
+  const area=A=>{const a=L.filter(x=>A.cats.includes(x.d.cat));const wkV=weeks.map((_,i)=>{const b=a.filter(x=>wk(x)===i);return b.length?b.reduce((t,x)=>t+x.pt,0)/b.length:null;});
+    const sg=sgR.map(x=>({lab:x.r.label,v:x.m.cats[A.sg]?x.m.cats[A.sg].v:null})).filter(x=>x.v!=null);
+    const l4=a.filter(x=>wk(x)>=8),p4=a.filter(x=>wk(x)>=4&&wk(x)<8);
+    const avgPt=b=>b.length?b.reduce((t,x)=>t+x.pt,0)/b.length:null,cur=avgPt(l4),prv=avgPt(p4);
+    const sgAvg=sg.length?sg.reduce((t,x)=>t+x.v,0)/sg.length:null,sgL3=sg.length>=3?sg.slice(-3).reduce((t,x)=>t+x.v,0)/3:null;
+    let say='';
+    if(!a.length)say=`No ${A.name.toLowerCase()} drills logged in the last 12 weeks.`;
+    else{say=cur!=null?`Practice is at <b>${Math.round(cur)}%</b> of target over the last 4 weeks${prv!=null?` (${cur-prv>=0?'up':'down'} ${Math.abs(Math.round(cur-prv))} from the 4 before)`:''}.`:`Nothing logged in the last 4 weeks; ${a.length} drills before that.`;}
+    if(sgAvg!=null)say+=` On the course it costs <b>${fmtS(sgAvg)}</b> a round${sgL3!=null?`, <b>${fmtS(sgL3)}</b> over the last 3`:''}.`;
+    return{A,a,wkV,sg,say,cur,n4:l4.length};};
+  const AR=PR_AREAS.map(area);
+  // every drill
+  const byD=DRILLS.map(d0=>{const a=L.filter(x=>x.d.id===d0.id);if(!a.length)return null;const d=a[a.length-1].d,sc=a.map(x=>x.sc),l5=sc.slice(-5);return{d,a,last:sc[sc.length-1],avg5:l5.reduce((t,v)=>t+v,0)/l5.length,best:Math.max(...sc),hits:a.filter(x=>x.hit).length,prevAvg:sc.length>=6?sc.slice(-10,-5).reduce((t,v)=>t+v,0)/sc.slice(-10,-5).length:null};}).filter(Boolean);
+  const strip=x=>{const d=x.d,pts=x.a.slice(-12),n=pts.length;return`<div class="pr-strip"><i class="pr-tgt" style="left:${d.target/d.max*100}%" title="Target ${d.target}"></i>${pts.map((p,i)=>`<b class="${i===n-1?'last':''}" style="left:${Math.min(100,p.sc/d.max*100)}%;opacity:${i===n-1?1:(0.25+0.6*i/Math.max(1,n-1)).toFixed(2)}" title="${fmtD(p.l.date)}: ${p.sc} of ${d.max}"></b>`).join('')}</div>`;};
+  el.innerHTML=`<div class="panel s12"><div class="ch"><h3>How much you're practising</h3><span class="sub">last 12 weeks · target ${st.cfg.sessions} a week</span></div>
+      <div class="pr-ks">${tile('Sessions, 4 wks',s4,`${(s4/4).toFixed(1)} a week`)}${tile('Drills, 4 wks',last4.length,prev4.length?`${last4.length-prev4.length>=0?'+':''}${last4.length-prev4.length} on the 4 before`:'')}${tile('At target',h4!=null?h4+'%':'–',hp!=null&&h4!=null?`${h4-hp>=0?'+':''}${h4-hp} pts on the 4 before`:'')}</div>
+      <div class="chart" id="pr-vol"></div></div>
+    <div class="s12 tx-sec"><h2>Is it showing up on the course?</h2><span class="sub">Practice score against course strokes gained</span></div>
+    ${AR.map(x=>`<div class="panel s6 pr-area"><div class="ch"><h3>${x.A.name}</h3><span class="sub">${x.a.length} drills logged</span></div>
+      <div class="pr-mt">Practice, % of target each week</div><div class="chart" id="pr-a-${x.A.k}"></div>
+      <div class="pr-mt">Course, strokes gained each round</div><div class="chart" id="pr-s-${x.A.k}"></div>
+      <p class="note">${x.say}</p></div>`).join('')}
+    <div class="panel s12"><div class="ch"><h3>Every drill</h3><span class="sub">last 12 scores, newest brightest · green tick is the target</span></div>
+      <div class="pr-drills">${byD.map(x=>`<div class="pr-drow"><div class="pr-dn"><i style="background:${SESS[x.d.s].col}"></i><b>${x.d.name}</b><small>${x.hits} of ${x.a.length} at target${x.prevAvg!=null?` · ${x.avg5-x.prevAvg>=0?'▲':'▼'} ${Math.abs(x.avg5-x.prevAvg).toFixed(1)}`:''}</small></div>${strip(x)}<div class="pr-dv"><span>Last</span><b>${x.last}</b><span>Avg</span><b>${(Math.round(x.avg5*10)/10)}</b><span>Best</span><b>${x.best}</b></div></div>`).join('')}</div></div>`;
+  barChart($id('pr-vol'),{bars:per.map(x=>({v:x.sess,label:lbl(x.w),color:x.sess>=st.cfg.sessions?'var(--accent)':'color-mix(in srgb,var(--ink) 22%,transparent)',tip:`<div class="tt">Week of ${lbl(x.w)}</div><div class="tr"><span>Sessions</span><b>${x.sess}</b></div><div class="tr"><span>Drills</span><b>${x.n}</b></div><div class="tr"><span>At target</span><b>${x.hit!=null?x.hit+'%':'–'}</b></div>`})),ref:[{v:st.cfg.sessions,label:'target',color:'var(--good)'}],min:0,h:150,fmt:v=>Math.round(v),aria:'Practice sessions per week'});
+  AR.forEach(x=>{
+    if(x.wkV.some(v=>v!=null))lineChart($id('pr-a-'+x.A.k),{labels:weeks.map(lbl),series:[{name:'Practice',values:x.wkV.map(v=>v==null?null:Math.round(v)),color:'var(--accent)',width:2.4,dots:true,tfmt:v=>v+'% of target'}],ref:[{v:100,label:'target',color:'var(--good)'}],min:0,max:Math.max(120,...x.wkV.filter(v=>v!=null).map(v=>Math.ceil(v/20)*20)),h:120,ticks:2,fmt:v=>Math.round(v)+'%',aria:x.A.name+' practice'});
+    else $id('pr-a-'+x.A.k).innerHTML='<p class="note">No drills logged yet.</p>';
+    if(x.sg.length){const t=niceTicks(Math.min(0,...x.sg.map(y=>y.v)),Math.max(0,...x.sg.map(y=>y.v)),3);barChart($id('pr-s-'+x.A.k),{bars:x.sg.map(y=>({v:y.v,label:y.lab,color:y.v>=0?'var(--gain)':'var(--loss)',tip:`<div class="tt">${esc(y.lab)}</div><div class="tr"><span>${x.A.name}</span><b>${fmtS(y.v)}</b></div>`})),min:t[0],max:t[t.length-1],h:110,fmt:v=>(v>0?'+':'')+Math.round(v),aria:x.A.name+' strokes gained'});}
+    else $id('pr-s-'+x.A.k).innerHTML='<p class="note">No detailed rounds in these 12 weeks.</p>';
+  });
 }
 
 /* ---------- coach: Claude inside the published page, Netlify function on your site ---------- */
