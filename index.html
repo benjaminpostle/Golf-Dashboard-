@@ -1179,6 +1179,7 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 :root:not([data-theme="light"]) .eyebrow,:root:not([data-theme="light"]) .tx-meta{letter-spacing:.1em}
 :root:not([data-theme="light"]) .note{color:var(--ink2)}
 :root:not([data-theme="light"]) .tabbar,:root:not([data-theme="light"]) .topbar{background:color-mix(in srgb,#121812 72%,transparent)}
+.callrow{display:flex;align-items:center;gap:12px;margin-top:10px}.callout{font:700 18px var(--head);color:var(--accent)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -4146,8 +4147,11 @@ const SESS={
   B:{name:'Short game',mins:40,col:'var(--violet)',where:'Chipping green and bunker'},
   C:{name:'Range and Trackman',mins:45,col:'#C5F36B',where:'Range bay'},
   D:{name:'Home putting',mins:20,col:'#D9A24F',where:'Well Putt mat and putting mirror'},
-  E:{name:'Home face control',mins:15,col:'#4F8BD6',where:'Mirror, a club and an impact bag'}
+  E:{name:'Home face control',mins:15,col:'#4F8BD6',where:'Mirror, a club and an impact bag'},
+  F:{name:'Shot shaping',mins:40,col:'#E8907E',where:'Range bay, 7 iron'}
 };
+// shot-shape directions follow handedness: a left-hander's fade starts right and curves left
+const SHAPE=TM_HAND==='L'?{fadeStart:'right',fadeCurve:'left',drawStart:'left',drawCurve:'right'}:{fadeStart:'left',fadeCurve:'right',drawStart:'right',drawCurve:'left'};
 const DRILLS=[
   {id:'lag',s:'A',name:'Lag ladder',max:15,target:11,cat:'putt',how:'Five balls each from 6, 9 and 12 m. Score one for every ball that finishes inside a putter length. Pace only, don\'t read the line.'},
   {id:'circle',s:'A',name:'Circle drill',max:16,target:14,cat:'putt',how:'Eight balls in a circle at 1 m, then eight at 1.5 m. Full routine on every putt. Score the makes.'},
@@ -4169,7 +4173,14 @@ const DRILLS=[
   {id:'strike',s:'C',name:'Strike centre',max:10,target:8,cat:'strike',how:'Foot spray on the face, ten 9-irons. Score one for a centre strike, smash 1.20 or better.'},
   {id:'driver',s:'C',name:'Fairway finder',max:10,target:6,cat:'ott',how:'Two targets 30 m apart as your fairway. Ten drivers at 80% with full routine. Score the ones that finish inside.'},
   {id:'wedge80',s:'C',name:'80 m stock wedge',max:10,target:7,cat:'app',how:'52° or 56°, same swing every time: lead arm to 10 o\'clock and a full finish. Speed comes from the swing length, never from slowing down. Score balls that take a divot in front of the ball and land within 5 m of 80 m.'},
-  {id:'tighttee',s:'C',name:'Tight tee',max:10,target:7,cat:'ott',how:'Pick a 25 m wide fairway on the range. 2-iron or 3-wood, aimed at the left edge so your current right miss works back to the middle. Score balls that finish between the lines.'}
+  {id:'tighttee',s:'C',name:'Tight tee',max:10,target:7,cat:'ott',how:'Pick a 25 m wide fairway on the range. 2-iron or 3-wood, aimed at the left edge so your current right miss works back to the middle. Score balls that finish between the lines.'},
+  {id:'stock',s:'F',name:'Stock shot',max:10,target:6,cat:'shape',how:`7 iron at one flag. Pick a window 5 m either side of it. Score balls that start inside the window and curve less than 5 m. This is the baseline the shaped shots are measured against.`},
+  {id:'fade',s:'F',name:'Fade',max:10,target:5,cat:'shape',how:`Aim the clubface at the flag, then feet, hips and shoulders a little ${SHAPE.fadeStart} of it, and swing along your body line. Hold the face open through impact: knuckles stay pointing at the sky. Score balls that start ${SHAPE.fadeStart} of the flag and curve back ${SHAPE.fadeCurve} to finish inside 10 m of it. On the Trackman the face should be open to the path.`},
+  {id:'draw',s:'F',name:'Draw',max:10,target:4,cat:'shape',how:`Face at the flag, body aimed a little ${SHAPE.drawStart} of it. Drop the trail elbow and swing from the inside out towards that line, letting the forearms roll through. Score balls that start ${SHAPE.drawStart} and curve back ${SHAPE.drawCurve} to finish inside 10 m. This fixes your out-to-in path, so it's the one that matters most. On the Trackman the face should be closed to the path.`},
+  {id:'high',s:'F',name:'High',max:10,target:5,cat:'shape',how:`Ball one ball forward, weight staying a touch back, full high finish with the hands above your head. Score balls that peak clearly higher than your stock 7 iron and still land inside 10 m of the flag.`},
+  {id:'low',s:'F',name:'Knockdown',max:10,target:6,cat:'shape',how:`Grip down 3 cm, ball one ball back, weight 60% on the lead side. Three-quarter swing with a short, held finish at chest height. Score balls that fly clearly lower than stock and finish inside 10 m. Use it under wind and trees.`},
+  {id:'nine',s:'F',name:'Nine-shot window',max:9,target:5,cat:'shape',how:`One ball for each of the nine shots: low, stock and high, each as a fade, straight and draw. Say the shot out loud before you hit. Score the ones that do what you called.`},
+  {id:'callshot',s:'F',name:'Call it',max:10,target:5,cat:'shape',how:`Tap Call a shot for a random shape before every ball, as if a tree or the wind forced it. Score the ones you pull off. This is the on-course version of the nine-shot window.`}
 ];
 const HABITS=[
   {id:'grip',name:'Grip trainer',how:'Two minutes, twenty slow half swings. Face matches your spine angle at hip height.'},
@@ -4338,7 +4349,7 @@ function renderPractice(){
     const loggedToday=drills.filter(d=>st.log.some(l=>l.id===d.id&&l.date===today)).length,isOpen=prOpen().includes(k)||(prOpen(true)===null&&k===nk);
     return `<details class="sess" id="sess-${k}" data-sess="${k}" style="scroll-margin-top:90px"${isOpen?' open':''}><summary class="sess-h"><div class="ic" style="background:color-mix(in srgb,${S.col} 16%,transparent);color:${S.col}">${k}</div><div style="min-width:0"><h3>${S.name}${k===nk?'<span class="chip acc">Next up</span>':''}</h3><p>${S.where}, ${S.mins} min · ${drills.length} drills${loggedToday?` · <b>${loggedToday}/${drills.length}</b> logged today`:''}</p></div><div class="sp"></div>${dToday?'<span class="chip good">Done today</span>':''}<span class="sess-chev" aria-hidden="true"></span></summary>
     ${drills.map(d0=>{const d=drillCfg(st,d0),logs=st.log.filter(l=>l.id===d.id),sc=logs.map(l=>normScore(l,d.max)),last=logs[logs.length-1],best=sc.length?Math.max(...sc):null,tl=logs.filter(l=>l.date===today);
-      return `<div class="drill ${tl.length?'done':''}"><div style="min-width:0"><h4>${d.name}${ins.focus.includes(d.id)?'<span class="chip acc">Focus</span>':''}</h4><div class="how">${d.how}</div>${ins.why[d.id]?`<div class="why">${ins.why[d.id]}</div>`:''}
+      return `<div class="drill ${tl.length?'done':''}"><div style="min-width:0"><h4>${d.name}${ins.focus.includes(d.id)?'<span class="chip acc">Focus</span>':''}</h4><div class="how">${d.how}</div>${d.id==='callshot'?`<div class="callrow"><button class="btn sm" data-callshot>Call a shot</button><b class="callout" id="call-out"></b></div>`:''}${ins.why[d.id]?`<div class="why">${ins.why[d.id]}</div>`:''}
         <div class="meta"><label class="chip reps">Reps <select class="repsel" data-reps="${d.id}" aria-label="${d.name} reps">${repOptions(d0).map(n=>`<option value="${n}" ${n===d.max?'selected':''}>${n}</option>`).join('')}</select></label><span class="chip">Target ${d.target} of ${d.max}</span>${best!=null?`<span class="chip ${best>=d.target?'good':''}">Best ${best}</span>`:''}${logs.length?`<span class="chip">${logs.length} logged</span>`:''}</div></div>
         <div class="act"><div class="last">${last?`Last <b>${last.score}/${last.max||d.max}</b><br>${last.date===today?'today':fmtD(last.date)}`:'Not logged yet'}</div>${sparkSvg(sc.slice(-10),d.max,d.target)}
         <div class="logrow"><label for="log-${d.id}" style="position:absolute;left:-9999px">${d.name} score</label><input class="inp" id="log-${d.id}" type="number" inputmode="numeric" min="0" max="${d.max}" placeholder="/${d.max}" data-d="${d.id}"><button class="btn sm pri" data-log="${d.id}">Log</button></div>${tl.length?`<button class="btn sm ghost" data-undo="${d.id}">Undo today</button>`:''}</div></div>`;}).join('')}</details>`;}).join('');
@@ -4346,6 +4357,7 @@ function renderPractice(){
   const logIt=id=>{const d=drillCfg(prState(),DRILLS.find(x=>x.id===id)),inp=$id('log-'+id),v=parseInt(inp.value,10);if(isNaN(v)||v<0||v>d.max){inp.focus();inp.style.borderColor='var(--loss)';toast(`Enter a score from 0 to ${d.max}`);return;}const s=prState();s.log.push({id,date:today,score:v,max:d.max,t:Date.now()});prSave(s);renderPractice();toast(`${d.name}: ${v} of ${d.max} logged`);};
   $id('pr-sessions').querySelectorAll('[data-reps]').forEach(sel=>sel.onchange=()=>{const s=prState(),d=DRILLS.find(x=>x.id===sel.dataset.reps),n=+sel.value;s.cfg.reps=Object.assign({},s.cfg.reps);if(n===d.max)delete s.cfg.reps[d.id];else s.cfg.reps[d.id]=n;prSave(s);renderPractice();toast(`${d.name}: ${n} reps`);});
   $id('pr-sessions').querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logIt(b.dataset.log));
+  const cs=$id('pr-sessions').querySelector('[data-callshot]');if(cs)cs.onclick=()=>{const H=['Low','Stock','High'],S=['fade','straight','draw'],h=H[Math.floor(Math.random()*3)],t=S[Math.floor(Math.random()*3)];$id('call-out').textContent=(h==='Stock'?'Stock height':h)+' '+t;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};
   $id('pr-sessions').querySelectorAll('input[data-d]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')logIt(i.dataset.d);});
   $id('pr-sessions').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const s=prState();for(let i=s.log.length-1;i>=0;i--)if(s.log[i].id===b.dataset.undo&&s.log[i].date===today){s.log.splice(i,1);break;}prSave(s);renderPractice();});
   try{prTrends(st);}catch(e){console.error('practice trends',e);}
