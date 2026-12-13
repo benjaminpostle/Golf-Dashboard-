@@ -1274,6 +1274,24 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tx-allh b{font:700 13px var(--head);color:var(--ink)}.tx-allh span{font:500 11px var(--font);color:var(--ink2);white-space:nowrap}
 .tx-allw .tx-kgrid .tx-tile{background:color-mix(in srgb,var(--panel) 55%,transparent)}
 @media (max-width:699px){.tx-allh{flex-direction:column;align-items:flex-start;gap:0}.tx-allw{padding:10px 8px 8px}}
+/* My bag header v2: eyebrow + controls on one line, club hero with name left and picture right */
+.tx-baghd,.tx-bagbar{display:none!important}
+.tx-bagtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 4px}
+.tx-eye{font:600 11px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.tx-bagctl{display:flex;gap:6px;align-items:center;min-width:0}
+.tx-bagctl .tx-ctl{margin:0!important;display:flex}
+.tx-bagctl .minisel{height:32px!important;border-radius:999px!important;border:1px solid var(--line2)!important;background-color:color-mix(in srgb,var(--ink) 6%,transparent)!important;font:600 12px var(--font)!important;padding:0 26px 0 12px!important;color:var(--ink)!important;max-width:128px}
+.tx-bagctl .tx-bagedit{position:static!important;transform:none!important;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 12px var(--font);cursor:pointer;white-space:nowrap}
+.tx-bagctl .tx-bagedit.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tx-bag .tx-keyhd{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;padding:6px 4px 4px!important;text-align:left!important}
+.tx-bag .tx-kname{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tx-bag .tx-kname h2{font:700 34px/1 var(--head)!important;letter-spacing:-.035em;margin:0!important;color:var(--ink)}
+.tx-ksub{font:500 13px var(--font);color:var(--ink2);margin-top:8px}.tx-ksub b{font:700 16px var(--head);color:var(--accent);margin-right:2px}
+.tx-bag .tx-kname .tx-meta{font:500 11.5px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink3);margin-top:3px;white-space:nowrap}
+.tx-kimg{position:relative;width:128px;height:80px;display:flex;align-items:center;justify-content:center}
+.tx-kimg::before{content:"";position:absolute;inset:-8px -4px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none}
+.tx-bag .tx-kimg .tx-hhead{position:relative!important;width:auto!important;max-width:128px!important;max-height:80px!important;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@media (min-width:700px){.tx-kimg{width:170px;height:96px}.tx-bag .tx-kimg .tx-hhead{max-width:170px!important;max-height:96px!important}.tx-bag .tx-kname h2{font-size:40px!important}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3837,7 +3855,7 @@ function viewShots(){
   const bagList=TX_BAG_EDIT?`<div class="tx-baglist edit" role="list" aria-label="Customise bag">${allC.map(c=>{const on=clubs.includes(c),n=nShots(c).length;return`<div class="tx-bagrow"><button class="tx-tog${on?'':' off'}" data-tog="${c}" aria-pressed="${on}"><b>${c}</b><small>${on?'In bag':'Not in bag'}${n?` · ${n}`:''}</small></button></div>`;}).join('')}</div>`:`<div class="tx-baglist${TX_BAG_OPEN||TX_BAG_EDIT?' open':''}" role="listbox" aria-label="Clubs">${clubs.map(c=>{const mc=txMed(nShots(c).map(x=>x.carry));return`<div class="tx-bagrow"><button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>${TX_BAG_EDIT?`<button class="tx-bagdel" data-del="${c}" aria-label="Remove ${c}">×</button>`:''}</div>`;}).join('')}</div>`;
   const addable=TX_STD_CLUBS.concat(dclubs).filter((c,i,a)=>a.indexOf(c)===i&&!clubs.includes(c)).sort((a,b)=>txBagRank(a)-txBagRank(b));
   const bagEdit=TX_BAG_EDIT?`<p class="note tx-bagnote">Tap a club to put it in or take it out of your bag. Red ones are out. Taking a club out only hides it; its shots are kept.</p>`:'';
-  const bagHeadF=(ctlH)=>`<div class="tx-baghd"><h3 class="tx-bagt">My bag</h3></div><div class="tx-bagbar"><button class="tx-bagedit" id="tx-bagedit">${TX_BAG_EDIT?'Done':'Customise bag'}</button>${ctlH||''}</div>`;
+  const bagHeadF=(ctlH)=>`<div class="tx-bagtop"><span class="tx-eye">My bag</span><div class="tx-bagctl">${ctlH||''}<button class="tx-bagedit${TX_BAG_EDIT?' on':''}" id="tx-bagedit">${TX_BAG_EDIT?'Done':'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7M11 2v4M5 10v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Customise'}</button></div></div>`;
   const bagHead=bagHeadF('');
   const wireBag=()=>{
     el.querySelectorAll('.tx-baglist [data-club],[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';TX_BAG_OPEN=false;txSave(st);viewShots();});
@@ -3875,7 +3893,7 @@ function viewShots(){
     <div class="tx-bagin${TX_BAG_EDIT?' editing':''}">
       ${bagList}
       <div class="tx-key">
-        <div class="tx-keyhd">${txHeroHead(st.club)}<div class="tx-kname"><h2>${st.club}</h2><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div></div><button class="tx-clubsw" id="tx-clubsw" aria-expanded="${TX_BAG_OPEN||TX_BAG_EDIT}">${TX_BAG_OPEN||TX_BAG_EDIT?'Done':'Change club'}<svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+        <div class="tx-keyhd"><div class="tx-kname"><h2>${st.club}</h2><div class="tx-ksub">${carry!=null?`<b>${Math.round(carry)} m</b> median carry`:'No full shots yet'}</div><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''} · ${sessForClub.length} session${sessForClub.length===1?'':'s'}</div></div><div class="tx-kimg">${txHeroHead(st.club)}</div><button class="tx-clubsw" id="tx-clubsw" aria-expanded="${TX_BAG_OPEN||TX_BAG_EDIT}">${TX_BAG_OPEN||TX_BAG_EDIT?'Done':'Change club'}<svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
         ${st.sess==='all'&&lf.length?(()=>{const d=(a,b,dp,inv)=>{if(a==null||b==null)return'';const x=a-b,ok=inv?x<=0:x>=0;return Math.abs(x)<(dp?0.05:0.5)?'<i class="eq">=</i>':`<i class="${ok?'up':'dn'}">${x>0?'+':'−'}${Math.abs(x).toFixed(dp)}</i>`;};
           const c=(k,v,u,dd)=>`<div class="tx-lc"><span>${k}</span><b>${v}<small>${u}</small></b>${dd||'<i class="eq">&nbsp;</i>'}</div>`,ls=Ml('launch')??(Ml('dl')!=null?Ml('dl')*0.82:null),lsd=SDl('side');
           return`<div class="tx-last"><div class="tx-lh"><b>Last session</b><span>${esc(lastS.date||'')} · ${lf.length} full</span></div><div class="tx-lg">
