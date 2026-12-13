@@ -84,6 +84,7 @@ if n != 1:
 # names, handedness and personal coaching context
 sub('<h1 id="home-greet">Good morning, Benny</h1>', '<h1 id="home-greet">Good morning</h1>')
 sub("}, Benny`;", "}${(()=>{try{const n=localStorage.getItem('pe_player_name');return n?', '+n.charAt(0).toUpperCase()+n.slice(1):'';}catch(e){return '';}})()}`;")
+sub("const CLUB_MODEL={'Driver':'Titleist GTS3','3 Wood':'TaylorMade Qi4D','52°':'Titleist Vokey','56°':'Titleist Vokey','IRONS':'Mizuno JPX 925 Forged'};", "const CLUB_MODEL={};")
 sub("const TM_KEY='pe_trackman_v1',TM_HAND='L';", "const TM_KEY='pe_trackman_v1',TM_HAND='R';")
 sub("Benny is left-handed: closed face / in-to-out path point left for a righty, right for a lefty.", "Face and path follow the player's handedness (TM_HAND).")
 sub("traced from Benny's hole screenshots.", "traced from hole screenshots.")

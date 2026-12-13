@@ -883,7 +883,7 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-club{stroke:#C9D0D5;stroke-width:5;stroke-linecap:round}.tx-ball{fill:#F2F5F3;stroke:#9aa39e;stroke-width:1}
 .tx-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 .tx-mini span{display:block;font:600 11px var(--font);color:var(--ink3)}.tx-mini b{display:block;font:600 18px var(--mono);letter-spacing:-.02em}.tx-mini em{display:block;font:500 10.5px var(--font);color:var(--ink3);font-style:normal}
-.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-cross{stroke:#111;stroke-width:2.2}
+.tx-gv{stroke:rgba(60,66,72,.35);stroke-width:1}.tx-ring{fill:none;stroke:#2a2f33;stroke-width:1.2;stroke-dasharray:3 3}.tx-ring.lt{stroke:#c9d0d5}.tx-cross{stroke:#111;stroke-width:2.2}
 .tx-tick{stroke:var(--ink2);stroke-width:1.2}
 .tx-spark{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:900px){.tx-spark{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tx-sp{padding:12px}.tx-sp .ch{margin-bottom:4px}.tx-spv{font:600 13px var(--mono)}.tx-sp .note{margin:2px 0 0;font-size:11.5px}
@@ -896,6 +896,9 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .tx-rung .v{font:600 12.5px var(--mono);text-align:right}.tx-rung .v small{color:var(--ink3);font-weight:500}.tx-rung .g{font:500 11.5px var(--mono);color:var(--ink3);text-align:right}.tx-rung .g.tight,.tx-rung .g.wide{color:var(--warn)}
 @media (max-width:760px){#tx-root .s6{grid-column:span 12}}
 
+.tx-fan{fill:rgba(242,245,243,.10);stroke:rgba(242,245,243,.25);stroke-width:.8}.tx-fan.acc{fill:rgba(242,208,75,.16);stroke:rgba(242,208,75,.5)}
+.tx-shaft{stroke:#9aa3aa;stroke-width:4;stroke-linecap:round;fill:none}.tx-headside{fill:#c9d0d5;stroke:#7d868e;stroke-width:1}.tx-headtop{fill:#c9d0d5;stroke:#7d868e;stroke-width:1}
+.tx-rd .l{font:600 11.5px var(--font);fill:var(--ink3)}.tx-rd .v{font:600 24px var(--mono);fill:var(--ink);letter-spacing:-.03em}.tx-rd .u{font:500 12px var(--mono);fill:var(--ink3)}.tx-rd .s{font:500 11px var(--font);fill:var(--ink3)}.tx-rd.acc .v{fill:var(--accent)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3385,76 +3388,107 @@ function txGrid(full){
   <p class="note">Start line is read mostly from face angle, curve from face to path. Straight is ${Math.round(100*c[1][1]/n)}% of shots; most common is ${txShapeName(best[1],best[0]).toLowerCase()}, ${Math.round(100*c[best[0]][best[1]]/n)}%.</p>`;
 }
 
-/* ---- delivery drawings ---- */
+/* ---- delivery drawings: side and top views with angle fans and big readouts ---- */
+const txArc=(cx,cy,r0,r1,a0,a1)=>{ // annular sector between angles a0→a1 (deg, 0 = target, + = up/right-of-target as passed)
+  const p=(r,a)=>[(cx+Math.cos(a*Math.PI/180)*r).toFixed(1),(cy-Math.sin(a*Math.PI/180)*r).toFixed(1)];const lg=Math.abs(a1-a0)>180?1:0,sw=a1>a0?0:1;
+  return`M${p(r0,a0)}L${p(r1,a0)}A${r1},${r1} 0 ${lg} ${sw} ${p(r1,a1)}L${p(r0,a1)}A${r0},${r0} 0 ${lg} ${1-sw} ${p(r0,a0)}Z`;};
+const txRead=(x,y,label,val,unit,sub,anchor,cls)=>`<g class="tx-rd ${cls||''}" transform="translate(${x},${y})"><text class="l" text-anchor="${anchor||'start'}">${label}</text><text class="v" y="24" text-anchor="${anchor||'start'}">${val}<tspan class="u">${unit||''}</tspan></text>${sub?`<text class="s" y="38" text-anchor="${anchor||'start'}">${sub}</text>`:''}</g>`;
 function txSideView(full){
-  const el=$id('tx-side'),aa=txMed(full.map(x=>x.aa)),dl=txMed(full.map(x=>x.dl));
+  const el=$id('tx-side'),aa=txMed(full.map(x=>x.aa)),dl=txMed(full.map(x=>x.dl)),sp=txMed(full.map(x=>x.spin));
   if(aa==null&&dl==null){el.innerHTML='<div class="ch"><h3>From the side</h3></div><p class="note">No attack or loft data.</p>';return;}
-  const W=340,H=210,bx=150,by=150,R=11,a=aa??0,l=dl??(a+20),sl=l-a,rad=d=>d*Math.PI/180,L=150;
-  const ray=(ang,len)=>[bx+Math.cos(rad(ang))*len,by-Math.sin(rad(ang))*len];
-  const [ax,ay]=ray(a,L),[lx,ly]=ray(l,L*0.9),[bx0,by0]=ray(a+180,95);
-  // clubface leaning back by the dynamic loft
-  const fh=56,fx=bx-R-2,f1=[fx-Math.sin(rad(l))*0,by+R],f2=[fx-Math.sin(rad(l))*fh,by+R-Math.cos(rad(l))*fh];
-  const arcR=44,[s1x,s1y]=ray(a,arcR),[s2x,s2y]=ray(l,arcR);
-  const g=`<line x1="10" x2="${W-10}" y1="${by+R}" y2="${by+R}" class="tx-gl"/>
-   <line x1="${bx0.toFixed(1)}" y1="${by0.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" class="tx-ln dark" marker-end="url(#tx-ah)"/>
-   <line x1="${bx}" y1="${by}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" class="tx-ln acc" marker-end="url(#tx-ah2)"/>
-   <path d="M${s1x.toFixed(1)},${s1y.toFixed(1)}A${arcR},${arcR} 0 0 0 ${s2x.toFixed(1)},${s2y.toFixed(1)}" class="tx-sl"/>
-   <line x1="${f1[0].toFixed(1)}" y1="${f1[1].toFixed(1)}" x2="${f2[0].toFixed(1)}" y2="${f2[1].toFixed(1)}" class="tx-club"/>
-   <circle cx="${bx}" cy="${by}" r="${R}" class="tx-ball"/>
-   <text x="${(lx-4).toFixed(1)}" y="${(ly-6).toFixed(1)}" class="tx-lb acc" text-anchor="end">Dynamic loft</text>
-   <text x="${(ax-4).toFixed(1)}" y="${(ay+(a<0?16:-6)).toFixed(1)}" class="tx-lb" text-anchor="end">Attack angle</text>
-   <text x="${(bx+arcR+6).toFixed(1)}" y="${(by-Math.sin(rad((a+l)/2))*arcR+4).toFixed(1)}" class="tx-lb">Spin loft</text>`;
-  const sp=txMed(full.map(x=>x.spin));
-  el.innerHTML=`<div class="ch"><h3>From the side</h3><span class="sub">Loft, attack and spin loft</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg"><defs><marker id="tx-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-ahd"/></marker><marker id="tx-ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-aha"/></marker></defs>${g}<text x="${W-12}" y="${by+R+30}" class="tx-ax" text-anchor="end">Target →</text></svg>
-  <div class="tx-mini"><div><span>Dynamic loft</span><b>${dl!=null?dl.toFixed(1)+'°':'–'}</b></div><div><span>Attack angle</span><b>${aa!=null?(aa>0?'+':'')+aa.toFixed(1)+'°':'–'}</b><em>${aa==null?'':aa<0?'Downward':'Upward'}</em></div><div><span>Spin loft</span><b>${dl!=null&&aa!=null?sl.toFixed(1)+'°':'–'}</b></div><div><span>Spin</span><b>${sp!=null?Math.round(sp).toLocaleString():'–'}</b><em>rpm</em></div></div>`;
+  const W=340,H=250,ix=118,iy=150,a=aa??0,l=dl??(a+20),slv=l-a,rad=d=>d*Math.PI/180;
+  const P=(ang,r)=>[(ix+Math.cos(rad(ang))*r).toFixed(1),(iy-Math.sin(rad(ang))*r).toFixed(1)];
+  // ground, attack line through impact, loft line, spin-loft fan between them
+  const [a1x,a1y]=P(a,190),[a0x,a0y]=P(a+180,110),[l1x,l1y]=P(l,170),[bx,by]=P(l,150);
+  // club: shaft leans with the loft (face tilted back from vertical by the loft)
+  const sh=rad(l),top=[ix-Math.sin(sh)*0-16*Math.sin(sh)-4,iy-92],hs=[ix-3,iy+6];
+  const shaftTop=[(ix-4-Math.tan(sh*0.35)*90).toFixed(1),(iy-96).toFixed(1)];
+  const head=`M${ix-9},${iy+10}L${ix+3},${iy+10}Q${ix+6},${iy+8} ${(ix+4+Math.sin(sh)*0).toFixed(1)},${iy+2}L${(ix+1-Math.sin(sh)*34).toFixed(1)},${(iy-Math.cos(sh)*34).toFixed(1)}L${(ix-8-Math.sin(sh)*30).toFixed(1)},${(iy-Math.cos(sh)*30).toFixed(1)}Z`;
+  const g=`<line x1="8" x2="${W-8}" y1="${iy+10}" y2="${iy+10}" class="tx-gl"/>
+   <path d="${txArc(ix,iy,62,104,a,l)}" class="tx-fan acc"/>
+   <line x1="${a0x}" y1="${a0y}" x2="${a1x}" y2="${a1y}" class="tx-ln dark"/>
+   <line x1="${ix}" y1="${iy}" x2="${l1x}" y2="${l1y}" class="tx-ln acc"/>
+   <line x1="${ix-4}" y1="${iy-2}" x2="${shaftTop[0]}" y2="${shaftTop[1]}" class="tx-shaft"/>
+   <path d="${head}" class="tx-headside"/>
+   <circle cx="${bx}" cy="${by}" r="13" class="tx-ball"/><circle cx="${(+bx-4).toFixed(1)}" cy="${(+by-4).toFixed(1)}" r="4" fill="#fff" opacity=".7"/>
+   ${txRead(14,26,'Dynamic loft',dl!=null?dl.toFixed(1):'–','°','',null,'acc')}
+   ${txRead(W-12,26,'Spin rate',sp!=null?Math.round(sp).toLocaleString():'–',' rpm','', 'end')}
+   ${txRead(14,iy+32,'Attack angle',aa!=null?(aa>0?'+':'')+aa.toFixed(1):'–','°',aa==null?'':aa<0?'Downward':'Upward')}
+   ${txRead(W-12,iy+32,'Spin loft',dl!=null&&aa!=null?slv.toFixed(1):'–','°','Loft minus attack','end','acc')}`;
+  el.innerHTML=`<div class="ch"><h3>From the side</h3><span class="sub">Target →</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>`;
 }
 function txTopView(full){
-  const el=$id('tx-top'),face=txMed(full.map(x=>x.face)),path=txMed(full.map(x=>x.path)),f2p=txMed(full.map(x=>x.f2p));
+  const el=$id('tx-top'),face=txMed(full.map(x=>x.face)),path=txMed(full.map(x=>x.path)),f2p=txMed(full.map(x=>x.f2p)),fsd=txSD(full.map(x=>x.face));
   if(face==null&&path==null){el.innerHTML='<div class="ch"><h3>From above</h3></div><p class="note">No face or path data.</p>';return;}
-  const H_=txHand(),W=340,H=210,bx=120,by=105,R=10,rad=d=>d*Math.PI/180,L=170;
-  // + angles (right of target) point down the screen when the target is to the right
-  const ray=(ang,len,x0=bx,y0=by)=>[x0+Math.cos(rad(ang))*len,y0+Math.sin(rad(ang))*len];
-  const [px,py]=ray(path??0,L),[p0x,p0y]=ray((path??0)+180,90),[fx,fy]=ray(face??0,L*0.82);
-  const fa=rad(face??0),c=[bx-R-3,by],hl=40,cl=[c[0]+Math.sin(fa)*hl,c[1]-Math.cos(fa)*hl],cr=[c[0]-Math.sin(fa)*hl,c[1]+Math.cos(fa)*hl];
-  const stand=H_.L?H-14:18;
-  const g=`<line x1="10" x2="${W-10}" y1="${by}" y2="${by}" class="tx-tl"/><text x="${W-12}" y="${by-6}" class="tx-ax" text-anchor="end">Target</text>
-   <line x1="${p0x.toFixed(1)}" y1="${p0y.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" class="tx-ln dark" marker-end="url(#tx-bh)"/>
-   <line x1="${bx}" y1="${by}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" class="tx-ln acc" marker-end="url(#tx-bh2)"/>
-   <line x1="${cl[0].toFixed(1)}" y1="${cl[1].toFixed(1)}" x2="${cr[0].toFixed(1)}" y2="${cr[1].toFixed(1)}" class="tx-club"/>
-   <circle cx="${bx}" cy="${by}" r="${R}" class="tx-ball"/>
-   <text x="${(fx-2).toFixed(1)}" y="${(fy+16).toFixed(1)}" class="tx-lb acc" text-anchor="end">Face</text>
-   <text x="${(px-2).toFixed(1)}" y="${(py-9).toFixed(1)}" class="tx-lb" text-anchor="end">Path</text>
-   <text x="${bx}" y="${stand}" class="tx-ax" text-anchor="middle">You stand this side</text>`;
-  const word=(v,a,b)=>v==null?'':Math.abs(v)<0.5?'Neutral':v>0?a:b;
-  // in target terms: face right = open for a right-hander, closed for a left-hander; path right = in-to-out for a right-hander
-  const fW=word(face,H_.L?'Closed':'Open',H_.L?'Open':'Closed'),pW=word(path,H_.L?'Out-to-in':'In-to-out',H_.L?'In-to-out':'Out-to-in');
-  const curve=f2p==null?'':Math.abs(f2p)<1?'Straight':(Math.sign(f2p)===H_.draw?'Draws':'Fades');
-  el.innerHTML=`<div class="ch"><h3>From above</h3><span class="sub">Face and path at true angles</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg"><defs><marker id="tx-bh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-ahd"/></marker><marker id="tx-bh2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-aha"/></marker></defs>${g}</svg>
-  <div class="tx-mini"><div><span>Face angle</span><b>${face!=null?Math.abs(face).toFixed(1)+'°':'–'}</b><em>${fW}</em></div><div><span>Club path</span><b>${path!=null?Math.abs(path).toFixed(1)+'°':'–'}</b><em>${pW}</em></div><div><span>Face to path</span><b>${f2p!=null?Math.abs(f2p).toFixed(1)+'°':'–'}</b><em>${curve}</em></div><div><span>Face spread</span><b>${txSD(full.map(x=>x.face))!=null?'±'+txSD(full.map(x=>x.face)).toFixed(1)+'°':'–'}</b><em>1 SD</em></div></div>`;
+  const H_=txHand(),W=340,H=250,ix=130,iy=122,X=3,rad=d=>d*Math.PI/180; // angles drawn 3× so small numbers are visible
+  // screen: target to the right; + (right of target) points down the screen
+  const P=(ang,r,x0=ix,y0=iy)=>[(x0+Math.cos(rad(ang*X))*r).toFixed(1),(y0+Math.sin(rad(ang*X))*r).toFixed(1)];
+  const pa=path??0,fa=face??0,[p0x,p0y]=P(pa,-120),[p1x,p1y]=P(pa,40),[f1x,f1y]=P(fa,150),[bx,by]=P(fa*0.85+pa*0.15,175);
+  // clubhead from above, square to the face: a blade with a rounded toe
+  const perp=rad(fa*X+90),hx=Math.cos(perp),hy=Math.sin(perp),toeDir=H_.L?-1:1; // toe away from the golfer
+  const hp=(t,o)=>[(ix-6+hx*t*toeDir+Math.cos(rad(fa*X))*o).toFixed(1),(iy+hy*t*toeDir+Math.sin(rad(fa*X))*o).toFixed(1)];
+  const head=`M${hp(-14,0)}L${hp(44,0)}Q${hp(52,-2)} ${hp(50,-10)}L${hp(40,-16)}L${hp(-12,-10)}Z`;
+  const neck=`M${hp(-14,0)}L${hp(-26,-8)}`;
+  const fan=`<path d="M${ix},${iy}L${(ix+Math.cos(rad(pa*X))*92).toFixed(1)},${(iy+Math.sin(rad(pa*X))*92).toFixed(1)}A92,92 0 0 ${fa>pa?1:0} ${(ix+Math.cos(rad(fa*X))*92).toFixed(1)},${(iy+Math.sin(rad(fa*X))*92).toFixed(1)}Z" class="tx-fan acc"/>`;
+  const word=(v,a,b)=>v==null?'':Math.abs(v)<0.5?'neutral':v>0?a:b;
+  const fW=word(face,H_.L?'closed':'open',H_.L?'open':'closed'),pW=word(path,H_.L?'out-to-in':'in-to-out',H_.L?'in-to-out':'out-to-in');
+  const curve=f2p==null?'':Math.abs(f2p)<1?'straight':(Math.sign(f2p)===H_.draw?'draw':'fade');
+  const stand=H_.L?H-10:66;
+  const g=`<line x1="8" x2="${W-8}" y1="${iy}" y2="${iy}" class="tx-tl"/>${fan}
+   <line x1="${p0x}" y1="${p0y}" x2="${p1x}" y2="${p1y}" class="tx-ln dark" marker-end="url(#tx-bh)"/>
+   <line x1="${ix}" y1="${iy}" x2="${f1x}" y2="${f1y}" class="tx-ln acc"/>
+   <path d="${neck}" class="tx-shaft"/><path d="${head}" class="tx-headtop"/>
+   <circle cx="${bx}" cy="${by}" r="12" class="tx-ball"/><circle cx="${(+bx-4).toFixed(1)}" cy="${(+by-4).toFixed(1)}" r="3.6" fill="#fff" opacity=".7"/>
+   ${txRead(14,26,'Club path',path!=null?Math.abs(path).toFixed(1):'–','°',pW)}
+   ${txRead(W-12,26,'Face to path',f2p!=null?Math.abs(f2p).toFixed(1):'–','°',curve,'end','acc')}
+   ${txRead(14,H-48,'Face angle',face!=null?Math.abs(face).toFixed(1):'–','°',fW,null,'acc')}
+   ${txRead(W-12,H-48,'Face spread',fsd!=null?'±'+fsd.toFixed(1):'–','°','1 SD','end')}
+   <text x="${W/2}" y="${stand}" class="tx-ax" text-anchor="middle">${H_.L?'You stand this side ↓':''}</text>`;
+  el.innerHTML=`<div class="ch"><h3>From above</h3><span class="sub">Angles drawn 3× · Target →</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg"><defs><marker id="tx-bh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8Z" class="tx-ahd"/></marker></defs>${g}</svg>`;
 }
 
-/* ---- impact on the face: heat map on an iron head ---- */
+/* ---- impact on the face: heat map on a head drawn for the club type ---- */
+// the player's own clubs, shown as a plain caption (no logos or brand artwork)
+const CLUB_MODEL={};
+function txHeadType(c){return c==='Driver'?'driver':/Wood|Hybrid/.test(c)?'wood':/°/.test(c)?'wedge':'iron';}
+function txHead(type,P){
+  const H={
+    iron:{k:2.2,head:[[-38,-22],[30,-24],'Q',[44,-22],[46,-8],[44,16],'Q',[40,30],[22,30],[-28,24],[-40,18]],hosel:[[-40,18],[-48,62],[-38,64],[-30,24]],gr:[-30,34,-14,16,4]},
+    wedge:{k:2.2,head:[[-36,-22],[26,-24],'Q',[46,-20],[46,6],'Q',[44,32],[16,33],[-26,24],[-38,17]],hosel:[[-38,17],[-46,62],[-36,64],[-28,23]],gr:[-28,36,-16,22,3.2]},
+    wood:{k:1.9,head:[[-46,-14],'Q',[-48,12],[-32,17],[36,19],'Q',[54,16],[52,-4],'Q',[48,-19],[28,-19]],hosel:[[-44,10],[-52,44],[-43,46],[-36,14]],gr:null},
+    driver:{k:1.5,head:[[-54,-24],'Q',[-60,12],[-42,26],[40,30],'Q',[64,24],[62,-4],'Q',[58,-30],[34,-30]],hosel:[[-52,16],[-60,52],[-50,54],[-44,20]],gr:null}
+  }[type];
+  let d='',i=0;const pt=t=>P(t[0],t[1],H.k).join(',');
+  while(i<H.head.length){const t=H.head[i];if(t==='Q'){d+='Q'+pt(H.head[i+1])+' '+pt(H.head[i+2]);i+=3;}else{d+=(d?'L':'M')+pt(t);i++;}}
+  d+='Z';
+  const hos='M'+H.hosel.map(t=>P(t[0],t[1],H.k).join(',')).join('L')+'Z';
+  let gr='';if(H.gr){const [x0,x1,y0,y1,st]=H.gr;for(let y=y0;y<=y1;y+=st)gr+=`<line x1="${P(x0,y,H.k)[0]}" x2="${P(x1,y,H.k)[0]}" y1="${P(0,y,H.k)[1]}" y2="${P(0,y,H.k)[1]}" class="tx-gv"/>`;}
+  return{d,hos,gr,k:H.k};
+}
 function txFace(full){
-  const el=$id('tx-face'),f=full.filter(x=>x.impX!=null&&x.impY!=null);
-  if(f.length<5){el.innerHTML=`<div class="ch"><h3>Impact on the face</h3></div><p class="note">Strike location comes from imported SwingSync sessions. ${f.length?f.length+' strikes so far.':'None in this selection yet.'}</p>`;return;}
-  const H_=txHand(),W=340,H=230,cx=170,cy=120,k=2.2; // 1 mm = 2.2 units; face centre at (cx,cy)
+  const el=$id('tx-face'),club=txState().club||'',type=txHeadType(club),f=full.filter(x=>x.impX!=null&&x.impY!=null);
+  const H_=txHand(),W=340,H=230,cx=172,cy=112;
   // seen from in front of the face: a right-hander's toe is on the right, a left-hander's on the left
-  const sx=H_.L?-1:1,P=(x,y)=>[(cx+sx*x*k).toFixed(1),(cy-y*k).toFixed(1)];
-  const head=`M${P(-38,-22)}L${P(30,-24)}Q${P(44,-22)} ${P(46,-8)}L${P(44,16)}Q${P(40,30)} ${P(22,30)}L${P(-28,24)}L${P(-40,18)}Z`;
-  const hosel=`M${P(-40,18)}L${P(-48,62)}L${P(-38,64)}L${P(-30,24)}Z`;
-  let grooves='';for(let y=-14;y<=16;y+=4)grooves+=`<line x1="${P(-30,y)[0]}" x2="${P(34,y)[0]}" y1="${P(0,y)[1]}" y2="${P(0,y)[1]}" class="tx-gv"/>`;
-  const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
-  const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length);
-  const [mx,my]=P(mX,mY),[c0x,c0y]=P(0,0);
-  const g=`<defs><clipPath id="tx-hc"><path d="${head}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
-    <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient></defs>
-    <path d="${hosel}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1"/><path d="${head}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1.2"/>
-    <g clip-path="url(#tx-hc)">${grooves}<g filter="url(#tx-heat)">${f.map(x=>{const [a,b]=P(x.impX,x.impY);return`<circle cx="${a}" cy="${b}" r="9" fill="#000" fill-opacity="${Math.min(.5,6/f.length+.05).toFixed(2)}"/>`;}).join('')}</g></g>
-    <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring"/><path d="M${mx-7},${my}h14M${mx},${my-7}v14" class="tx-cross"/>
-    <text x="${P(-34,0)[0]}" y="${H-18}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0)[0]}" y="${H-18}" class="tx-lb" text-anchor="middle">Toe</text>`;
-  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>
-  <div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe / heel</span><b>${toe}% / ${heel}%</b><em>more than 10 mm out</em></div></div>
-  <p class="note">Seen from in front of the face. Red is where most strikes land; the cross is your median strike, the ring 10 mm round the centre.</p>`;
+  const sx=H_.L?-1:1,P=(x,y,k)=>[+(cx+sx*x*k).toFixed(1),+(cy-y*k).toFixed(1)];
+  const hd=txHead(type,P),k=hd.k,metal=type==='driver'||type==='wood';
+  const model=CLUB_MODEL[club]||(type==='iron'&&!/Hybrid/.test(club)?CLUB_MODEL.IRONS:'')||'';
+  const ok=f.length>=5;
+  let heat='',stats='',mark='';
+  if(ok){const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
+    const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length),[mx,my]=P(mX,mY,k);
+    heat=`<g filter="url(#tx-heat)">${f.map(x=>{const [a,b]=P(x.impX,x.impY,k);return`<circle cx="${a}" cy="${b}" r="9" fill="#000" fill-opacity="${Math.min(.5,6/f.length+.05).toFixed(2)}"/>`;}).join('')}</g>`;
+    mark=`<path d="M${mx-7},${my}h14M${mx},${my-7}v14" class="tx-cross"/>`;
+    stats=`<div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe / heel</span><b>${toe}% / ${heel}%</b><em>more than 10 mm out</em></div></div>`;}
+  const [c0x,c0y]=P(0,0,k);
+  const g=`<defs><clipPath id="tx-hc"><path d="${hd.d}"/></clipPath><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .6 .75 .85 .9 .95"/></feComponentTransfer></filter>
+    <linearGradient id="tx-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7d868e"/></linearGradient>
+    <linearGradient id="tx-carbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4046"/><stop offset=".55" stop-color="#1d2125"/><stop offset="1" stop-color="#2b3035"/></linearGradient></defs>
+    <path d="${hd.hos}" fill="url(#tx-steel)" stroke="#5d656c" stroke-width="1"/><path d="${hd.d}" fill="url(#tx-${metal?'carbon':'steel'})" stroke="${metal?'#8a939a':'#5d656c'}" stroke-width="1.2"/>
+    <g clip-path="url(#tx-hc)">${hd.gr}${heat}</g>
+    <circle cx="${c0x}" cy="${c0y}" r="${10*k}" class="tx-ring${metal?' lt':''}"/>${mark}
+    <text x="${P(-34,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(36,0,k)[0]}" y="${H-12}" class="tx-lb" text-anchor="middle">Toe</text>`;
+  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${model?model+' · ':''}${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>${stats}
+  <p class="note">${ok?'Seen from in front of the face. Red is where most strikes land; the cross is your median strike, the ring 10 mm round the centre.':'Strike location comes from imported SwingSync sessions. '+(f.length?f.length+' strikes so far.':'None in this selection yet.')}</p>`;
 }
 
 /* ---- low point ---- */
