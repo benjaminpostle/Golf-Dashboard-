@@ -1225,6 +1225,32 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
   .tx-last p{display:block}
   .tx-allw .tx-kgrid .tx-tile b{font-size:20px}
 }
+/* My bag v7 — phone: one column. Club header with a Change club button that opens the list, then last session, then all sessions */
+.tx-clubsw{display:none}
+@media (max-width:699px){
+  .tx-bagin{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tx-key{display:contents}
+  .tx-keyhd{order:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:2px 2px 0}
+  .tx-keyhd .tx-hhead{max-width:none;width:72px;max-height:54px}
+  .tx-kname h2{font-size:26px!important}
+  .tx-kname .tx-meta{font-size:10px;letter-spacing:.08em}
+  .tx-clubsw{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font:600 12.5px var(--font);cursor:pointer;white-space:nowrap}
+  .tx-clubsw[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .tx-baglist{order:2;display:none;border:0;padding:0}
+  .tx-baglist.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tx-baglist.open .tx-bagrow{min-width:0}
+  .tx-baglist button[data-club]{height:36px;padding:0 12px}.tx-baglist button b{font-size:13px}.tx-baglist button small{font-size:10.5px}
+  .tx-last{order:3}
+  .tx-allw{order:4}
+  .tx-last .tx-lg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px}
+  .tx-lc{flex-direction:column;align-items:center;text-align:center;background:none;padding:0}
+  .tx-lc span{width:auto;font-size:10.5px}.tx-lc b{font-size:18px}.tx-lc i{font-size:10.5px}
+  .tx-last{padding:11px 10px 10px}
+  .tx-allh{margin:2px 2px 0}
+  .tx-allw .tx-kgrid .tx-tile{padding:8px 3px 7px}
+  .tx-allw .tx-kgrid .tx-tile b{font-size:17px}
+}
+@media (max-width:699px){.tx-kname .tx-meta{white-space:nowrap;font-size:9.5px;letter-spacing:.06em}.tx-lc{justify-content:flex-start}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3605,7 +3631,7 @@ function txShapeName(sCol,cRow){const H=txHand();
 
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('tx-more')){try{localStorage.setItem('pe_tbl_open',t.open?'1':'0')}catch(_){}}},true);
 // My bag: clubs the player has removed (off) or added without data yet (add); stored per device
-let TX_BAG_EDIT=false;
+let TX_BAG_EDIT=false,TX_BAG_OPEN=false;
 const TX_STD_CLUBS=['Driver','3 Wood','5 Wood','7 Wood','2 Hybrid','3 Hybrid','4 Hybrid','5 Hybrid','2 Iron','3 Iron','4 Iron','5 Iron','6 Iron','7 Iron','8 Iron','9 Iron','PW','46°','48°','50°','52°','54°','56°','58°','60°','62°'];
 function txBagPrefs(){try{const v=JSON.parse(localStorage.getItem('pe_bag_v1')||'{}');return{off:Array.isArray(v.off)?v.off:[],add:Array.isArray(v.add)?v.add:[]};}catch(e){return{off:[],add:[]};}}
 function txBagSave(b){try{localStorage.setItem('pe_bag_v1',JSON.stringify(b));}catch(e){}}
@@ -3619,13 +3645,14 @@ function viewShots(){
   if(!dclubs.length&&!clubs.length){el.innerHTML='<div class="panel s12"><p class="note">No Trackman shots yet. Import a SwingSync CSV below.</p></div>';return;}
   if(!st.club||!clubs.includes(st.club))st.club=clubs.includes('7 Iron')?'7 Iron':clubs[0];
   const nShots=c=>(P.by[c]||[]).filter(x=>x.full&&x.carry!=null);
-  const bagList=`<div class="tx-baglist${TX_BAG_EDIT?' edit':''}" role="listbox" aria-label="Clubs">${clubs.map(c=>{const mc=txMed(nShots(c).map(x=>x.carry));return`<div class="tx-bagrow"><button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>${TX_BAG_EDIT?`<button class="tx-bagdel" data-del="${c}" aria-label="Remove ${c}">×</button>`:''}</div>`;}).join('')}</div>`;
+  const bagList=`<div class="tx-baglist${TX_BAG_EDIT?' edit':''}${TX_BAG_OPEN||TX_BAG_EDIT?' open':''}" role="listbox" aria-label="Clubs">${clubs.map(c=>{const mc=txMed(nShots(c).map(x=>x.carry));return`<div class="tx-bagrow"><button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>${TX_BAG_EDIT?`<button class="tx-bagdel" data-del="${c}" aria-label="Remove ${c}">×</button>`:''}</div>`;}).join('')}</div>`;
   const addable=TX_STD_CLUBS.concat(dclubs).filter((c,i,a)=>a.indexOf(c)===i&&!clubs.includes(c)).sort((a,b)=>txBagRank(a)-txBagRank(b));
   const bagEdit=TX_BAG_EDIT?`<div class="tx-bagadd"><select class="minisel" id="tx-addsel" aria-label="Club to add">${addable.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" id="tx-addbtn"${addable.length?'':' disabled'}>Add club</button></div><p class="note tx-bagnote">Removing a club only hides it here. Its shots are kept, and adding it back brings them back.</p>`:'';
   const bagHeadF=(ctlH)=>`<div class="tx-baghd"><h3 class="tx-bagt">My bag</h3></div><div class="tx-bagbar"><button class="tx-bagedit" id="tx-bagedit">${TX_BAG_EDIT?'Done':'Edit bag'}</button>${ctlH||''}</div>`;
   const bagHead=bagHeadF('');
   const wireBag=()=>{
-    el.querySelectorAll('.tx-baglist [data-club],[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
+    el.querySelectorAll('.tx-baglist [data-club],[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';TX_BAG_OPEN=false;txSave(st);viewShots();});
+    const sw=$id('tx-clubsw');if(sw)sw.onclick=()=>{if(TX_BAG_EDIT){TX_BAG_EDIT=false;TX_BAG_OPEN=false;}else TX_BAG_OPEN=!TX_BAG_OPEN;viewShots();};
     el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const c=b.dataset.del,B=txBagPrefs();if(B.add.includes(c))B.add=B.add.filter(x=>x!==c);if(dclubs.includes(c)&&!B.off.includes(c))B.off.push(c);txBagSave(B);viewShots();});
     const eb=$id('tx-bagedit');if(eb)eb.onclick=()=>{TX_BAG_EDIT=!TX_BAG_EDIT;viewShots();};
     const ab=$id('tx-addbtn');if(ab)ab.onclick=()=>{const c=$id('tx-addsel').value;if(!c)return;const B=txBagPrefs();B.off=B.off.filter(x=>x!==c);if(!dclubs.includes(c)&&!B.add.includes(c))B.add.push(c);txBagSave(B);st.club=c;st.sess='all';txSave(st);viewShots();};
@@ -3658,9 +3685,9 @@ function viewShots(){
     <div class="tx-bagin">
       ${bagList}
       <div class="tx-key">
-        <div class="tx-keyhd">${txHeroHead(st.club)}<div class="tx-kname"><h2>${st.club}</h2><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div></div></div>
+        <div class="tx-keyhd">${txHeroHead(st.club)}<div class="tx-kname"><h2>${st.club}</h2><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div></div><button class="tx-clubsw" id="tx-clubsw" aria-expanded="${TX_BAG_OPEN||TX_BAG_EDIT}">${TX_BAG_OPEN||TX_BAG_EDIT?'Done':'Change club'}<svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
         ${st.sess==='all'&&lf.length?(()=>{const d=(a,b,dp,inv)=>{if(a==null||b==null)return'';const x=a-b,ok=inv?x<=0:x>=0;return Math.abs(x)<(dp?0.05:0.5)?'<i class="eq">=</i>':`<i class="${ok?'up':'dn'}">${x>0?'+':'−'}${Math.abs(x).toFixed(dp)}</i>`;};
-          const c=(k,v,u,dd)=>`<div class="tx-lc"><span>${k}</span><b>${v}<small>${u}</small></b>${dd}</div>`,ls=Ml('launch')??(Ml('dl')!=null?Ml('dl')*0.82:null),lsd=SDl('side');
+          const c=(k,v,u,dd)=>`<div class="tx-lc"><span>${k}</span><b>${v}<small>${u}</small></b>${dd||'<i class="eq">&nbsp;</i>'}</div>`,ls=Ml('launch')??(Ml('dl')!=null?Ml('dl')*0.82:null),lsd=SDl('side');
           return`<div class="tx-last"><div class="tx-lh"><b>Last session</b><span>${esc(lastS.date||'')} · ${lf.length} full</span></div><div class="tx-lg">
             ${c('Carry',r0(Ml('carry')),'m',d(Ml('carry'),carry,0))}${c('Total',r0(Ml('total')),'m',d(Ml('total'),total,0))}${c('Spread',lsd!=null?'±'+r0(lsd):'–','m',d(lsd,sideSD,0,true))}${c('Speed',r1(Ml('bs')),'',d(Ml('bs'),bs,1))}
             ${c('Smash',Ml('smash')!=null?Ml('smash').toFixed(2):'–','',d(Ml('smash'),smash,2))}${c('Launch',r1(ls),'°','')}${c('Peak',r0(Ml('ht')),'m',d(Ml('ht'),ht,0))}${c('Attack',Ml('aa')!=null?(Ml('aa')>0?'+':'')+r1(Ml('aa')):'–','°','')}
