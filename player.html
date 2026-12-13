@@ -799,17 +799,17 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .cm-flag line{stroke:#fff;stroke-width:1.2}.cm-flag path{fill:#ff4d4d}.cm-flag circle{fill:#fff}.cm-flag{filter:url(#cm-sh)}
 .cm-vig{pointer-events:none}
 .cm-n circle{fill:rgba(8,14,11,.55);stroke:rgba(255,255,255,.3);stroke-width:.6}.cm-n path{fill:#fff}
-.cm-stage.art{background:none;overflow:visible;margin:0}
+.cm-stage.art{background:radial-gradient(130% 70% at 50% 18%,#f4f2e8 0%,#e6e8da 55%,#d6dccb 100%);overflow:hidden;margin:0;border-radius:18px;padding:6px 0}
 .cm-stage.art.d3{overflow:hidden}
-.cm-lbl{font:700 8.6px var(--font);fill:#10231a;stroke:#fff;stroke-width:2.8px;paint-order:stroke;stroke-linejoin:round;font-variant-numeric:tabular-nums;pointer-events:none}
-.cm-lbl.big{font-size:11px}.cm-lbl.hz{font-size:7.6px;fill:#5b4413}
+.cm-lbl{font:800 9.6px var(--font);fill:#10231a;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;font-variant-numeric:tabular-nums;pointer-events:none}
+.cm-lbl.big{font-size:12px}.cm-lbl.hz{font-size:8.4px;fill:#6b4f12}
 .cm-mk{fill:#fff;stroke:#10231a;stroke-width:1}
-.cm-tsh{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 3.5;fill:none;stroke-linecap:round}
+.cm-tsh{stroke:#f5d64e;stroke-width:2;stroke-dasharray:5.5 3.5;fill:none;stroke-linecap:round}
 .cm-nsh{stroke:#fff;stroke-width:1.5;stroke-dasharray:1.2 3.2;fill:none;stroke-linecap:round}
 .cm-ring{fill:none;stroke:var(--accent);stroke-width:1.8}
 .cm-ld{stroke:rgba(10,30,15,.55);stroke-width:.5;fill:#fff}.cm-ld.fw,.cm-ld.green,.cm-ld.fringe{fill:var(--accent)}.cm-ld.sand{fill:#e7c983}.cm-ld.water,.cm-ld.trees{fill:#ff5a4f}
 .cm-flg line{stroke:#10231a;stroke-width:1.1}.cm-flg path{fill:var(--accent);stroke:#10231a;stroke-width:.5}.cm-flg circle{fill:#10231a}
-.cm-stage.art .cm-tee{fill:#a5d673;stroke:#c9ec9e;stroke-width:.8}.cm-stage.art .cm-tee.on{fill:var(--accent);stroke:#fff;filter:none}
+.cm-stage.art .cm-tee{fill:#a8d97a;stroke:#d4f0b0;stroke-width:.9}.cm-stage.art .cm-tee.on{fill:#c2e79a;stroke:#f5d64e;stroke-width:1.6;filter:none}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3596,9 +3596,65 @@ F:781,561,796,565,864,578,872,578,879,559,875,550,867,545,856,541,800,538,770,52
 T:929,577,920,575,918,572,919,569,923,567,928,567,932,569,933,572,933,575
 H18/5:1024,588,746,536,544,481
 G:473,576,464,572,459,560,458,553,460,550,465,550,470,551,481,558,484,561,486,570,484,575,479,577
-G:500,618,488,609,493,603,499,604,505,609,505,615,504,617`;
+G:500,618,488,609,493,603,499,604,505,609,505,615,504,617
+P:707,344,693,380,689,402,679,406,665,403
+P:514,464,538,459,559,462,570,469,575,470,584,479,625,498,633,500,649,495
+P:505,427,511,455,522,483,523,505,529,523,583,550,653,567,675,570,687,566,694,561,705,558
+P:1161,311,1164,304,1166,274,1191,269,1225,275,1254,273,1286,276,1303,275,1317,279,1324,284,1317,290,1314,301
+P:1351,301,1327,288,1324,284
+P:1369,296,1351,301
+P:814,362,824,358
+P:705,350,748,342,784,342,803,338,807,339,824,358,834,363,844,364,850,362,866,345,873,344,883,343,900,352,924,353,939,348,946,340,966,328,1020,307,1044,302,1074,300,1095,285,1110,281,1155,273,1166,274
+P:1161,311,1159,332,1147,381,1155,405,1155,415,1163,419
+P:1353,428,1350,415,1330,411,1323,408,1318,401,1281,374,1263,366,1232,369,1186,362,1167,363,1113,377,1080,383,1074,390,1062,426,1042,454,1029,478,1026,510,1041,539,1048,560,1038,585,1044,614,1043,624
+P:665,487,675,489,684,495,704,499,732,511,757,513,819,533,847,538,870,538,913,547,922,543,931,533,936,533,985,546,1000,530,1006,517,998,500,967,467,935,465,863,434,828,429,691,392
+P:1174,686,1173,655,1165,627,1163,602,1151,551,1149,544,1139,532,1152,524,1166,510,1172,507,1198,505,1214,500,1248,478,1287,458,1298,447
+P:1221,849,1249,844,1277,842,1289,837,1325,795,1355,744,1370,727,1379,713,1427,683,1475,667,1521,665,1544,661,1548,650,1544,641,1520,635,1511,629,1508,623,1509,612,1528,582,1526,570,1514,560,1482,563,1460,562,1436,556,1423,557,1406,565,1354,556,1331,546,1276,519,1252,516,1232,509,1208,489,1179,473,1165,462
+P:486,520,510,536,523,553,552,562,622,619,647,627,666,637,678,639,713,639,731,631,775,636,795,635,798,639,802,639
+P:1055,623,1040,624,1020,605,998,598,973,596,941,599,930,598,787,576,743,562
+P:1139,532,1125,537,1101,542,1093,548,1092,553,1092,560,1106,588,1106,595,1107,619,1111,644,1104,654,1097,660,1083,666,1068,665,1056,656,1049,648,1040,624
+P:649,495,665,487
+P:658,401,665,403
+P:566,608,612,640,619,655,631,666,652,675,677,677,693,675,713,681,742,669,757,667,773,669,796,661,858,684,863,684,867,681
+P:808,639,802,639,802,644,807,656,803,663
+P:1040,624,1033,634,1022,643,1006,648,923,633,866,627,816,626
+P:867,681,875,664
+P:816,626,808,639
+P:705,558,718,552
+P:486,520,482,512,476,510,469,512,466,517,468,535,483,542,497,555,507,561,527,583,566,608
+P:739,559,731,553,718,552
+P:1156,459,1128,455,1117,460,1105,474,1106,487,1113,496,1134,508
+P:1134,508,1144,517
+P:1144,517,1157,538,1162,562
+P:1165,462,1156,459
+P:1298,447,1306,440
+P:1306,440,1330,411
+P:658,401,653,400,643,404,631,400
+P:1162,307,1151,294,1140,297,1134,310,1136,324,1134,332,1103,379
+P:983,576,989,579,1011,578,1028,582,1033,590,1029,611,1032,618
+P:913,547,918,559,923,562,944,568,975,568,980,572
+P:980,572,983,576
+P:1155,273,1153,297
+P:1000,647,1027,668
+P:1015,709,1026,723,1047,739,1084,776,1092,786,1104,814,1117,827,1151,847,1161,847,1170,851,1183,850
+P:1174,663,1178,666,1183,678,1186,695,1188,719,1185,747,1197,787,1201,830,1204,836,1204,854,1201,853,1199,831,1201,830
+P:1204,854,1214,854,1221,849,1225,841,1241,761,1231,714,1232,689,1229,658,1212,590,1206,587,1176,596,1172,593,1162,562
+P:1163,419,1172,422
+P:875,664,877,661,888,668,904,671
+P:1172,422,1176,424,1182,439,1203,453,1224,455
+P:1176,424,1197,418,1207,425,1213,439,1224,455,1234,462,1251,488,1276,519
+P:1343,413,1347,410,1352,399,1356,375,1354,360,1355,358,1358,358,1368,361,1430,403,1472,418,1485,431
+P:1192,363,1198,334,1197,330,1174,304,1176,284,1173,277,1166,274
+P:1284,376,1280,366,1272,355,1247,338,1213,338,1198,336
+P:1267,367,1278,363
+P:1460,381,1465,405,1472,418
+P:1497,444,1509,463,1509,478,1514,485,1522,507,1522,511,1490,534,1466,534,1436,556
+P:1485,431,1497,444
+P:1528,638,1528,640,1495,643
+P:705,558,692,551
+P:523,493,515,494,511,501,495,502,487,512,486,520`;
 const CRS=(()=>{
-  const F={G:[],T:[],B:[],F:[],W:[],H:{}};
+  const F={G:[],T:[],B:[],F:[],W:[],P:[],H:{}};
   PAC_GEO.split('\n').forEach(l=>{const [tag,nums]=l.split(':');const v=nums.split(',').map(Number),p=[];for(let i=0;i<v.length;i+=2)p.push([v[i],v[i+1]]);
     if(tag[0]==='H'){const [n,par]=tag.slice(1).split('/');F.H[n]={n,par:+par,line:p};}
     else (F[tag==='L'?'W':tag]).push(p);});
@@ -3658,7 +3714,7 @@ function crsClubs(){
 
 /* ---- settings ---- */
 const CRS_KEY='pe_course_v1';
-function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:true,sat:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
+function crsState(){const d={hole:'1',tee:{},wind:0,cross:0,spread:1.2,off:[],d3:false,sat:false};try{return Object.assign(d,JSON.parse(localStorage.getItem(CRS_KEY)||'{}'));}catch(e){return d;}}
 function crsSave(s){try{localStorage.setItem(CRS_KEY,JSON.stringify(s));}catch(e){}}
 
 /* ---- shot model ---- */
@@ -3786,19 +3842,19 @@ function crsTrees(h,line){
   const rnd=crsRand(+h.n*7919),out=[];const len=crsLen(line);
   const others=Object.values(CRS.H).filter(o=>o!==h);
   const bad=p=>{
-    if(CRS.lineD(p,line)<17)return true;
+    if(CRS.lineD(p,line)<20)return true;
     if(h.fw.some(P=>crsPolyD(p,P)<4))return true;
     if(crsPolyD(p,h.green)<9)return true;
     if(h.bunkers.some(P=>crsPolyD(p,P)<4)||h.water.some(P=>crsPolyD(p,P)<4))return true;
     if(h.tees.some(P=>crsPolyD(p,P.length>2?P:[P[0],P[0],P[0]])<6))return true;
-    if(others.some(o=>CRS.lineD(p,o.line)<14))return true;
-    return out.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<(t[2]+4.2)*0.82);
+    if(others.some(o=>CRS.lineD(p,o.line)<12))return true;
+    return out.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<(t[2]+3.4)*0.78);
   };
-  for(let s=-10;s<=len+22;s+=5.6){
+  for(let s=-6;s<=len+26;s+=3.6){
     const a=crsAlong(line,Math.max(0,Math.min(len,s))),b=crsAlong(line,Math.max(0,Math.min(len,s+1)));
     let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
-    [-1,1].forEach(side=>{for(let k=0;k<2;k++){if(rnd()<0.35)continue;
-      const r=4+rnd()*3.2,off=side*(23+rnd()*(19-r)),along=(rnd()-0.5)*5;
+    [-1,1].forEach(side=>{for(let k=0;k<2;k++){if(rnd()<0.2)continue;
+      const r=3.3+rnd()*3.4,off=side*(24+rnd()*(15-r*.4)),along=(rnd()-0.5)*4;
       const p=[a[0]+dy*off+dx*along,a[1]-dx*off+dy*along];if(!bad(p))out.push([p[0],p[1],r]);}});
   }
   return out;
@@ -3809,73 +3865,83 @@ function crsArtSvg(h,tee,top,st,clubs){
   const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
   const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  const x0=Math.min(...xs,-50)-38,x1=Math.max(...xs,50)+38,y0=Math.min(...ys)-38,y1=Math.max(...ys)+(st.d3?70:40);
+  const x0=Math.min(...xs,-46)-34,x1=Math.max(...xs,46)+34,y0=Math.min(...ys)-30,y1=Math.max(...ys)+(st.d3?64:34);
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
   const pl=L=>'M'+L.map(S).map(q=>q.join(',')).join('L');
   const lbl=(x,y,t,cls,anchor)=>`<text class="cm-lbl ${cls||''}" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}"${anchor?` text-anchor="${anchor}"`:''}>${t}</text>`;
   const sh=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','PW':'PW'}[t]||t.replace(' Iron','i'));
+  const gS=S(gc),tS=S(tee);
+  // the hole's outline: a band along the line, round at the green, wide enough for every hazard
+  const haz=h.water.concat(h.bunkers);
+  const body=`<path d="${pl(line)}" stroke-width="80" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${gS[0]}" cy="${gS[1]}" r="40"/>${haz.map(P=>`<path d="${poly(P)}" stroke-width="18" stroke-linejoin="round"/>`).join('')}`;
   let g=`<defs>
-    <pattern id="cm-str" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="9" height="9" fill="#8fc75c"/><rect width="4.5" height="9" fill="#9dd168"/></pattern>
-    <pattern id="cm-gstr" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3" height="3" fill="#a7da72"/><rect width="1.5" height="3" fill="#b3e17f"/></pattern>
-    <pattern id="cm-rgh" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#3f7d3a"/><circle cx="1.5" cy="2" r=".7" fill="#4a8c41"/><circle cx="5" cy="5.5" r=".6" fill="#376f33"/><circle cx="5.5" cy="1" r=".5" fill="#4d9044"/><circle cx="2.5" cy="5.8" r=".5" fill="#356b31"/></pattern>
-    <radialGradient id="cm-tree" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#76ad5c"/><stop offset=".55" stop-color="#3f7a3a"/><stop offset="1" stop-color="#22492a"/></radialGradient><radialGradient id="cm-tree2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5f9a57"/><stop offset=".6" stop-color="#2f6634"/><stop offset="1" stop-color="#1a3d22"/></radialGradient>
-    <radialGradient id="cm-grn" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="cm-wat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ea8d8"/><stop offset="1" stop-color="#2f6f9e"/></linearGradient>
-    <radialGradient id="cm-eg"><stop offset="0" stop-color="var(--accent)" stop-opacity=".38"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
-    <filter id="cm-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${h.n}"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="cm-ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#0b1f10" flood-opacity=".35"/></filter>
-    <filter id="cm-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1.2" stdDeviation=".8" flood-color="#000" flood-opacity=".35"/></filter>
+    <mask id="cm-m"><g fill="#fff" stroke="#fff">${body}</g></mask>
+    <pattern id="cm-rgh" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3d7a36"/><circle cx="1.2" cy="1.6" r=".55" fill="#4a8b40"/><circle cx="4.4" cy="4.6" r=".5" fill="#33692f"/><circle cx="4.8" cy="1" r=".4" fill="#4f9145"/><circle cx="2" cy="4.8" r=".45" fill="#30652d"/></pattern>
+    <pattern id="cm-str" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="12" height="12" fill="#86c25a"/><rect width="6" height="12" fill="#93cb66"/></pattern>
+    <pattern id="cm-gstr" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.4" height="3.4" fill="#a3d872"/><rect width="1.7" height="3.4" fill="#afe07e"/></pattern>
+    <radialGradient id="cm-tr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#7fb565"/><stop offset=".5" stop-color="#44803c"/><stop offset="1" stop-color="#265229"/></radialGradient>
+    <radialGradient id="cm-tr2" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#6aa45c"/><stop offset=".55" stop-color="#346d36"/><stop offset="1" stop-color="#1c4223"/></radialGradient>
+    <linearGradient id="cm-wat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb5df"/><stop offset="1" stop-color="#2f72a6"/></linearGradient>
+    <radialGradient id="cm-gh" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cm-eg"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+    <filter id="cm-ds" x="-20%" y="-10%" width="140%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2a3a20" flood-opacity=".38"/></filter>
+    <filter id="cm-tsh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="cm-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".5" dy="1" stdDeviation=".7" flood-color="#173016" flood-opacity=".35"/></filter>
   </defs>`;
-  // hole body: wide organic rough, then fairway, hazards, green, trees
-  const body=line.concat([crsAlong(line,len)]),gS=S(gc);
-  g+=`<g filter="url(#cm-ds)"><g filter="url(#cm-edge)"><path d="${pl(body)}" stroke="url(#cm-rgh)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${gS[0]}" cy="${gS[1]}" r="52" fill="url(#cm-rgh)"/>${h.water.map(P=>`<path d="${poly(P)}" fill="#3f7d3a" stroke="#3f7d3a" stroke-width="20" stroke-linejoin="round"/>`).join('')}</g></g>`;
-  // semi-rough band
-  g+=`<path d="${pl(line)}" stroke="#4c8f43" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
-  // fairway
-  const fwPath=h.fw.length?h.fw.map(P=>poly(P)).join(''):(h.par>3?pl([crsAlong(line,Math.min(len*0.32,150))].concat(line.slice(1).filter(p=>Math.hypot(p[0]-gc[0],p[1]-gc[1])>1)).concat([crsAlong(line,len-22)])):'');
-  if(fwPath){if(h.fw.length)g+=`<path d="${fwPath}" fill="url(#cm-str)" stroke="#b5df84" stroke-width="1.6" filter="url(#cm-soft)"/>`;
-    else g+=`<path d="${fwPath}" stroke="#b5df84" stroke-width="33" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${fwPath}" stroke="url(#cm-str)" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  // shadow + darker rim, then the rough
+  g+=`<g filter="url(#cm-ds)"><g fill="#2c5c2b" stroke="#2c5c2b" transform="translate(0,.8)">${body}</g></g>`;
+  g+=`<g mask="url(#cm-m)"><rect x="-5" y="-5" width="${(W+10).toFixed(0)}" height="${(H+10).toFixed(0)}" fill="url(#cm-rgh)"/>`;
+  // first cut along the hole, fairway (corridor + any mapped shape), tee boxes
+  const fwA=h.par>3?Math.min(55,len*0.2):len,fwB=len-20;
+  const fwLine=fwB>fwA?[crsAlong(line,fwA)].concat(line.slice(1,-1).filter(p=>{const d=CRS.lineD(p,[line[0],p]);return true;})).concat([crsAlong(line,fwB)]):null;
+  const fwPts=fwLine?(()=>{const o=[];for(let s=fwA;s<=fwB;s+=6)o.push(crsAlong(line,s));o.push(crsAlong(line,fwB));return o;})():null;
+  g+=`<path d="${pl(line)}" stroke="#4f8f41" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
+  if(fwPts)g+=`<path d="${pl(fwPts)}" stroke="#a9d77c" stroke-width="33" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pl(fwPts)}" stroke="url(#cm-str)" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=h.fw.map(P=>`<path d="${poly(P)}" fill="url(#cm-str)" stroke="#a9d77c" stroke-width="1.6" stroke-linejoin="round"/>`).join('');
+  g+=`<circle cx="${tS[0]}" cy="${tS[1]}" r="16" fill="#5a9c48" opacity=".7"/>`;
+  // cart paths
+  const P=(CRS.F.P||[]).filter(L=>L.some(p=>CRS.lineD(p,line)<48||Math.hypot(p[0]-gc[0],p[1]-gc[1])<45));
+  g+=P.map(L=>`<path d="${pl(L)}" stroke="#b5a77d" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pl(L)}" stroke="#ddd3b2" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   // tees
-  g+=h.tees.map((P,i)=>{const Q=P.length>2?P:[[P[0][0]-3,P[0][1]-3],[P[0][0]+3,P[0][1]-3],[P[0][0]+3,P[0][1]+3],[P[0][0]-3,P[0][1]+3]];return`<path class="cm-tee${P===tee._P?' on':''}" data-tee="${i}" d="${poly(Q)}"/>`;}).join('');
+  g+=h.tees.map((T,i)=>{const Q=T.length>2?T:[[T[0][0]-3,T[0][1]-3],[T[0][0]+3,T[0][1]-3],[T[0][0]+3,T[0][1]+3],[T[0][0]-3,T[0][1]+3]];return`<path class="cm-tee${T===tee._P?' on':''}" data-tee="${i}" d="${poly(Q)}"/>`;}).join('');
   // water
-  g+=h.water.map(P=>`<path d="${poly(P)}" fill="url(#cm-wat)" stroke="#d6efff" stroke-width="1.2" stroke-opacity=".7"/>`).join('');
-  // green: collar then putting surface
-  g+=`<path d="${poly(h.green)}" fill="#9ccf68" stroke="#9ccf68" stroke-width="7" stroke-linejoin="round" filter="url(#cm-soft)"/><path d="${poly(h.green)}" fill="url(#cm-gstr)"/><path d="${poly(h.green)}" fill="url(#cm-grn)"/>`;
-  // bunkers with a lip and inner shade
-  g+=h.bunkers.map(P=>`<path d="${poly(P)}" fill="#f1e2b8" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" filter="url(#cm-soft)"/><path d="${poly(P)}" fill="none" stroke="#d9c08a" stroke-width="1.6" transform="translate(.5,.9)" opacity=".8"/>`).join('');
-  // trees
+  g+=h.water.map(W_=>`<path d="${poly(W_)}" fill="#9fcf78" stroke="#9fcf78" stroke-width="5" stroke-linejoin="round"/><path d="${poly(W_)}" fill="url(#cm-wat)" stroke="#e3f3ff" stroke-width="1" stroke-opacity=".8"/>`).join('');
+  // green: collar, surface, sheen
+  g+=`<path d="${poly(h.green)}" fill="#8ec95f" stroke="#8ec95f" stroke-width="8" stroke-linejoin="round" filter="url(#cm-soft)"/><path d="${poly(h.green)}" fill="url(#cm-gstr)"/><path d="${poly(h.green)}" fill="url(#cm-gh)"/>`;
+  // bunkers: lip shadow, sand, white edge
+  g+=h.bunkers.map(B=>`<path d="${poly(B)}" fill="#6d8f4a" stroke="#6d8f4a" stroke-width="2.4" stroke-linejoin="round" transform="translate(.4,-.6)" opacity=".55"/><path d="${poly(B)}" fill="#f2e4bd" stroke="#fffaf0" stroke-width="1" stroke-linejoin="round"/><path d="${poly(B)}" fill="none" stroke="#d8bf86" stroke-width="1.4" transform="translate(.5,.8)" opacity=".7"/>`).join('');
+  // trees, back to front, with a soft cast shadow
   const trees=crsTrees(h,line).map(t=>{const [x,y]=S(t);return[x,y,t[2]];}).sort((a,b)=>a[1]-b[1]);
-  g+=`<g>${trees.map(([x,y,r])=>`<circle cx="${(x+r*.35).toFixed(1)}" cy="${(y+r*.45).toFixed(1)}" r="${r.toFixed(1)}" fill="#12301a" opacity=".38"/>`).join('')}${trees.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="url(#cm-tree${i%3?'':'2'})"/><circle cx="${(x-r*.28).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.38).toFixed(1)}" fill="#9ccb7c" opacity=".28"/>`).join('')}</g>`;
-  // distance markers to the middle of the green, on the line
-  [100,150,200,250].forEach(d=>{const s=len-d;if(s<25)return;const p=crsAlong(line,s);const [x,y]=S(p);g+=`<circle class="cm-mk" cx="${x}" cy="${y}" r="2.3"/>`+lbl(x-5,y+3.2,d,'',"end");});
-  // shot plan
+  g+=`<g filter="url(#cm-tsh)" opacity=".42">${trees.map(([x,y,r])=>`<circle cx="${(x+r*.45).toFixed(1)}" cy="${(y+r*.6).toFixed(1)}" r="${(r*1.02).toFixed(1)}" fill="#0f2a12"/>`).join('')}</g>`;
+  g+=trees.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="url(#cm-tr${i%3?'':'2'})" stroke="#1f4524" stroke-width=".35"/><circle cx="${(x-r*.28).toFixed(1)}" cy="${(y-r*.32).toFixed(1)}" r="${(r*.42).toFixed(1)}" fill="#a8d488" opacity=".22"/>`).join('');
+  g+=`</g>`;
+  let LND=null;if(top){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),sd=top.m.sMean*sp*0.6+A.drift;LND=S([tee[0]+dx/L*(A.carry+A.roll)+dy/L*sd,tee[1]+dy/L*(A.carry+A.roll)-dx/L*sd]);}
+  // distances to the middle of the green
+  [100,150,200,250].forEach(d=>{const s=len-d;if(s<30)return;const [x,y]=S(crsAlong(line,s));if(LND&&Math.hypot(x-LND[0],y-LND[1])<16)return;g+=lbl(x-5,y+3.4,d,'',"end")+`<circle class="cm-mk" cx="${x}" cy="${y}" r="2.4"/>`;});
   if(top){
     const sim=crsSim(h,tee,top.m,top.aim,st,true);
     const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-    const sd=top.m.sMean*sp*0.6+A.drift,land=[tee[0]+ux*(A.carry+A.roll)+uy*sd,tee[1]+uy*(A.carry+A.roll)-ux*sd];
-    const [tx,ty]=S(tee),[lx,ly]=S(land);
-    const rot=(Math.atan2(dx,dy)-ang)*180/Math.PI;
-    const mean=[tee[0]+ux*A.carry+uy*sd,tee[1]+uy*A.carry-ux*sd],[ex,ey]=S(mean);
+    const sd=top.m.sMean*sp*0.6+A.drift,land=[tee[0]+ux*(A.carry+A.roll)+uy*sd,tee[1]+uy*(A.carry+A.roll)-ux*sd],[lx,ly]=S(land);
+    const mean=[tee[0]+ux*A.carry+uy*sd,tee[1]+uy*A.carry-ux*sd],[ex,ey]=S(mean),rot=(Math.atan2(dx,dy)-ang)*180/Math.PI;
     g+=`<ellipse cx="${ex}" cy="${ey}" rx="${(2*top.m.sSD*sp).toFixed(1)}" ry="${(2*top.m.cSD*sp*.9).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${ex} ${ey})" fill="url(#cm-eg)"/>`;
-    g+=`<path class="cm-tsh" d="M${tx},${ty}L${lx},${ly}"/>`;
-    g+=sim.pts.slice(0,140).map(({p,lie})=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.7"/>`;}).join('');
-    g+=`<circle class="cm-ring" cx="${lx}" cy="${ly}" r="6"/>`;
-    g+=lbl(lx+Math.max(9,1.3*top.m.sSD*sp+4),ly+3.5,`${sh(top.m.club)} ${Math.round(A.carry)}`,'big');
+    g+=`<path class="cm-tsh" d="M${tS[0]},${tS[1]}L${lx},${ly}"/>`;
+    g+=sim.pts.filter((_,i)=>i%3===0).map(({p,lie})=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.75"/>`;}).join('');
+    g+=`<circle class="cm-ring" cx="${lx}" cy="${ly}" r="6.5"/><circle cx="${lx}" cy="${ly}" r="1.6" fill="#fff"/>`;
+    g+=lbl(lx+10,ly+3.6,`${sh(top.m.club)} ${Math.round(A.carry)}`,'big');
     const left=Math.round(Math.hypot(gc[0]-land[0],gc[1]-land[1]));
     if(h.par>3&&left>15){
       g+=`<path class="cm-nsh" d="M${lx},${ly}L${gS[0]},${gS[1]}"/>`;
-      const mid=[(lx+gS[0])/2,(ly+gS[1])/2];
-      if(left>235)g+=lbl(mid[0]+8,mid[1],`${left} m · 2 more`,'');
-      else{const ap=crsApproach(left,clubs,st);g+=lbl(mid[0]+8,mid[1],`${left} m · ${ap?sh(ap.club):''}`,'');}
+      const t=0.55,mx=lx+(gS[0]-lx)*t,my=ly+(gS[1]-ly)*t;
+      const ap=left>235?null:crsApproach(left,clubs,st);
+      g+=lbl(mx+8,my+3.4,`${left} m · ${ap?sh(ap.club):'2 more'}`,'');
     }
   }
-  // flag
-  g+=`<g transform="translate(${gS[0]},${gS[1]})" class="cm-flg"><line y2="-17"/><path d="M0,-17L10,-13.5L0,-10Z"/><circle r="1.6"/></g>`;
-  // hazard carries beside each hazard
-  h.water.concat(h.bunkers).forEach(P=>{const c=CRS.cen(P);if(crsPolyD(c,h.green)<22)return;const far=Math.round(Math.max(...P.map(p=>Math.hypot(p[0]-tee[0],p[1]-tee[1]))));if(far<60)return;
-    const xsP=P.map(p=>S(p)[0]),[cx,cy]=S(c);const right=cx>W/2;g+=lbl(right?Math.min(...xsP)-3:Math.max(...xsP)+3,cy+3,far,'hz',right?'end':'start');});
+  // carries over hazards in play off the tee
+  h.water.concat(h.bunkers).forEach(B=>{const c=CRS.cen(B);if(crsPolyD(c,h.green)<22)return;const far=Math.round(Math.max(...B.map(p=>Math.hypot(p[0]-tee[0],p[1]-tee[1]))));if(far<70)return;
+    const xsB=B.map(p=>S(p)[0]),[cx,cy]=S(c);const right=cx>W/2;g+=lbl(right?Math.max(...xsB)+3:Math.min(...xsB)-3,cy+3,far,'hz',right?'start':'end');});
+  g+=`<g transform="translate(${gS[0]},${gS[1]})" class="cm-flg"><ellipse cx="2" cy=".6" rx="3" ry="1" fill="#173016" opacity=".3"/><line y2="-18"/><path d="M0,-18L11,-14.2L0,-10.4Z"/><circle r="1.5"/></g>`;
   return `<div class="cm-stage art${st.d3?' d3':''}"><svg class="cm-svg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
 }
 function crsHazards(h,tee){
