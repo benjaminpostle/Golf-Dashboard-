@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Postle">
-<title>Postle Engine</title>
+<title>Road To Scratch</title>
 <script>try{var t=localStorage.getItem('pe_theme')||'dark';if(t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
@@ -1073,6 +1073,27 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tx-kgrid .tx-tile b{font-size:17px}.tx-kgrid .tx-tile span{font-size:10.5px}.tx-kgrid .tx-tile em{font-size:10px}
 .tx-keyempty{align-items:center;justify-content:center;text-align:center;min-height:160px}.tx-keyempty h2{font:700 22px var(--head);margin:0}
 @media (min-width:700px){.tx-keyhd .tx-hhead{max-height:90px}.tx-kgrid .tx-tile{padding:9px 8px 8px}.tx-kgrid .tx-tile b{font-size:20px}}
+.sg-mult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:14px}
+.sg-mt{font:600 12.5px var(--font);color:var(--ink2);margin:0 0 2px}
+.sg-mc .chart .ax{font-size:9.5px}
+/* My bag v4: controls top-right of the stats, picture beside the name */
+.tx-key>.tx-ctl{display:flex;justify-content:flex-end;gap:6px;margin:0;flex-wrap:nowrap}
+.tx-key>.tx-ctl .minisel{height:30px;font-size:12px;padding:0 24px 0 10px;max-width:120px}
+.tx-key>.tx-ctl .cm-vt button{height:26px;padding:0 9px;font-size:12px}
+.tx-keyhd{flex-direction:row;align-items:center;justify-content:center;gap:10px;text-align:left}
+.tx-keyhd .tx-hhead{max-width:46%;max-height:52px;flex:none}
+.tx-kname{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.tx-kname h2{margin:0!important;font-size:22px!important;text-align:left!important}
+.tx-kname .tx-meta{text-align:left!important;white-space:nowrap}
+.tx-bagin{margin-top:10px}
+@media (min-width:700px){.tx-keyhd .tx-hhead{max-height:84px}.tx-kname h2{font-size:28px!important}}
+/* My bag v5: Edit left, sessions + carry/total right, on their own row */
+.tx-bagbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.tx-bagbar .tx-bagedit{position:static;transform:none}
+.tx-bagbar .tx-ctl{margin:0!important;display:flex;gap:6px;align-items:center}
+.tx-bagbar .minisel{height:30px;font-size:12.5px}
+.tx-bagbar .cm-vt button{height:26px;padding:0 10px;font-size:12px}
+.tx-kname .tx-meta{white-space:normal;font-size:9.5px}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -1121,7 +1142,7 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 
 <div class="app">
   <aside class="side" aria-label="Sidebar">
-    <div class="brand"><span class="mk"><svg><use href="#i-flag"/></svg></span><span><b class="wm">POSTLE<em>ENGINE</em></b><small>Road to scratch</small></span></div>
+    <div class="brand"><span class="mk"><svg><use href="#i-flag"/></svg></span><span><b class="wm">ROADTO<em>SCRATCH</em></b></span></div>
     <nav class="nav" id="nav" aria-label="Main">
       <button type="button" data-p="home" data-go="home"><svg><use href="#i-home"/></svg>Home</button>
       <button type="button" data-p="rounds" data-go="rounds"><svg><use href="#i-rounds"/></svg>Rounds<span class="ct" id="nav-rounds"></span></button>
@@ -1137,7 +1158,7 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 
   <main class="main">
     <header class="topbar">
-      <div class="brand"><b class="wm">POSTLE<em>ENGINE</em></b></div>
+      <div class="brand"><b class="wm">ROADTO<em>SCRATCH</em></b></div>
       <div class="sp"></div>
       <a class="iconbtn" href="#course" data-go="course" aria-label="Course"><svg><use href="#i-map"/></svg></a>
       <a class="iconbtn" href="#coach" data-go="coach" aria-label="Coach"><svg><use href="#i-coach"/></svg></a>
@@ -2699,7 +2720,7 @@ function lineChart(el,cfg){
 }
 /* bar chart: cfg:{bars:[{v,label,color,stroke,tip}],min,max,fmt,ref:[{v,label,color}],h,valueLabels} */
 function barChart(el,cfg){
-  const W=chartW(el),H=cfg.h||(W<480?200:220),pL=34,pR=12,pT=16,pB=26,n=cfg.bars.length;if(!n){el.innerHTML='<p class="note">No data yet.</p>';return;}
+  const W=chartW(el),H=cfg.h||(W<480?200:220),pL=34,pR=12,pT=16,pB=cfg.noX?8:26,n=cfg.bars.length;if(!n){el.innerHTML='<p class="note">No data yet.</p>';return;}
   const vals=cfg.bars.map(b=>b.v).concat((cfg.ref||[]).map(r=>r.v));
   const ticks=niceTicks(cfg.min??Math.min(0,...vals),cfg.max??Math.max(...vals),4);const mn=cfg.min??ticks[0],mx=cfg.max??ticks[ticks.length-1];
   const yO=v=>pT+(mx-v)/(mx-mn||1)*(H-pT-pB),bw=(W-pL-pR)/n,gap=Math.min(6,bw*0.25);
@@ -2709,7 +2730,7 @@ function barChart(el,cfg){
   cfg.bars.forEach((b,i)=>{const x=pL+i*bw+gap/2,w=Math.max(bw-gap,2),y0=yO(Math.max(mn,0)),y1=yO(b.v);
     g+=`<rect class="bar" data-i="${i}" x="${x}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(1.5,Math.abs(y1-y0))}" rx="${Math.min(4,w/2)}" style="fill:${b.color||'var(--s1)'}${b.stroke?';stroke:'+b.stroke+';stroke-width:2':''}"/>`;
     if(cfg.valueLabels&&b.showV)g+=`<text class="ax" x="${x+w/2}" y="${Math.min(y0,y1)-5}" text-anchor="middle" style="fill:var(--ink2)">${fmt(b.v)}</text>`;
-    if((i%step===0&&n-1-i>=step*0.6)||i===n-1)g+=`<text class="ax" x="${x+w/2}" y="${H-6}" text-anchor="middle">${esc(b.label)}</text>`;});
+    if(!cfg.noX&&((i%step===0&&n-1-i>=step*0.6)||i===n-1))g+=`<text class="ax" x="${x+w/2}" y="${H-6}" text-anchor="middle">${esc(b.label)}</text>`;});
   (cfg.ref||[]).forEach(r=>{g+=`<line x1="${pL}" x2="${W-pR}" y1="${yO(r.v)}" y2="${yO(r.v)}" style="stroke:${r.color||'var(--ink2)'};stroke-dasharray:4 4;stroke-width:1.3"/><text class="ax halo" x="${W-pR}" y="${yO(r.v)+(r.below?15:-6)}" text-anchor="end" style="fill:${r.color||'var(--ink2)'}">${esc(r.label)}</text>`;});
   if(cfg.line){const lp=cfg.line.values.map((v,i)=>v==null?null:`${pL+i*bw+bw/2},${yO(v)}`).filter(Boolean);g+=`<polyline points="${lp.join(' ')}" style="fill:none;stroke:${cfg.line.color};stroke-width:2.2;stroke-linejoin:round"/>`;}
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.aria||'Chart')}">${g}</svg>`;
@@ -3250,21 +3271,29 @@ function viewSG(){
     <p class="note" style="margin-top:12px">Built from ${m.cats.putt.n} putting holes, ${m.cats.arg.n} chip situations and ${m.cats.app.n} approaches. Off the tee is measured on par 4s and 5s, and includes penalties and recovery shots.${Math.abs(m.cats.unsplit.v||0)>=0.3?` Another <b>${fmtS(m.cats.unsplit.v)}</b> a round comes from holes without enough detail to split, such as pickups or no first-putt length.`:''} Treat each number as ±1.</p>`;
   const per=m.rounds.map(r=>({r,m:sgMeasured([r])})).reverse(),c=v=>`<td style="color:${sgCol(v)};font-weight:600">${fmtS(v)}</td>`;
   const hs=m.holes.slice().sort((a,b)=>a.total-b.total).slice(0,5),nm={putt:'putting',arg:'around the green',app:'approach',ott:'tee and other'};
-  $id('sgm-rounds').innerHTML=`<div class="ch"><h3>Round by round</h3><span class="sub">tap for every hole</span></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Round</th><th>Total</th><th>Tee</th><th>App</th><th>ARG</th><th>Putt</th><th>Not split</th></tr></thead><tbody>${per.map(x=>`<tr class="click" data-open="${esc(x.r.key)}"><td class="lbl">${esc(x.r.label)}</td>${c(x.m.cats.total.v)}${c(x.m.cats.ott.v)}${c(x.m.cats.app.v)}${c(x.m.cats.arg.v)}${c(x.m.cats.putt.v)}${c(x.m.cats.unsplit.v)}</tr>`).join('')}</tbody></table></div>
+  $id('sgm-rounds').innerHTML=`<div class="ch"><h3>Round by round</h3><span class="sub">Tap a bar to open the round</span></div><div class="chart" id="sg-tot-c"></div><div class="sg-mult">${[['ott','Off the tee'],['app','Approach'],['arg','Around the green'],['putt','Putting']].map(([k,l])=>`<div class="sg-mc"><div class="sg-mt">${l}</div><div class="chart" id="sg-m-${k}"></div></div>`).join('')}</div>
     <div style="margin-top:18px;font-size:13px;font-weight:650">Costliest holes</div>
     <div>${hs.map(h=>{const parts=['putt','arg','app','ott'].map(k=>[k,h[k]]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);const w=parts[0];const det=[h.putts!=null?`${h.putts} putt${h.putts===1?'':'s'}${h.fp?` from ${FP_LABEL[h.fp]}`:''}`:'',h.chips?`${h.chips} chip${h.chips>1?'s':''}`:''].filter(Boolean).join(', ');
       return `<div class="kvrow click" data-open="${esc(h.r.key)}"><span>${esc(h.r.label)}, hole ${esc(h.hole)} (par ${h.par}) <b>${h.score}</b><small>${det}${w&&w[1]<-0.3?`${det?'. ':''}Mostly ${nm[w[0]]}`:''}</small></span><b style="color:var(--loss)">${fmtS(h.total)}</b></div>`;}).join('')}</div>`;
   document.querySelectorAll('#sgm-rounds [data-open]').forEach(t=>t.onclick=()=>openRound(t.dataset.open));
+  { // round-by-round charts: total with 5-round average, then the four categories on one shared scale
+    const cr=per.slice().reverse(),lbl=x=>x.r.label,tipOf=x=>`<div class="tt">${esc(x.r.label)}</div>${[['Total','total'],['Tee','ott'],['Approach','app'],['Around green','arg'],['Putting','putt'],['Not split','unsplit']].map(([l,k])=>`<div class="tr"><span>${l}</span><b>${fmtS(x.m.cats[k].v)}</b></div>`).join('')}`;
+    const tv=cr.map(x=>x.m.cats.total.v||0),col=v=>v>=0?'var(--gain)':'var(--loss)',tt=niceTicks(Math.min(0,...tv),Math.max(0,...tv),4);
+    barChart($id('sg-tot-c'),{bars:cr.map((x,i)=>({v:tv[i],label:lbl(x),color:col(tv[i]),tip:tipOf(x)})),line:{values:rolling(tv),color:'var(--ink)'},min:tt[0],max:tt[tt.length-1],fmt:v=>(v>0?'+':'')+(Number.isInteger(v)?v:v.toFixed(1)),h:190,aria:'Strokes gained against scratch, each round'});
+    $id('sg-tot-c').querySelectorAll('.bar').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>openRound(cr[+r.dataset.i].r.key));});
+    const ks=['ott','app','arg','putt'],all=ks.flatMap(k=>cr.map(x=>x.m.cats[k].v||0)),t=niceTicks(Math.min(0,...all),Math.max(0,...all),3);
+    ks.forEach(k=>{const v=cr.map(x=>x.m.cats[k].v||0);barChart($id('sg-m-'+k),{bars:cr.map((x,i)=>({v:v[i],label:lbl(x),color:col(v[i]),tip:tipOf(x)})),min:t[0],max:t[t.length-1],noX:true,fmt:v=>(v>0?'+':'')+(Number.isInteger(v)?v:v.toFixed(1)),h:96,aria:k+' strokes gained each round'});});
+  }
   const mxB=Math.max(1,...m.bands.map(b=>Math.abs(b.sg)));
   const wb=m.bands.filter(b=>b.n).sort((a,b)=>a.sg-b.sg)[0];
-  $id('sgm-putt').innerHTML=`<div class="ch"><h3>Putting by first-putt length</h3></div><div class="tblwrap"><table class="tbl"><thead><tr><th>First putt</th><th>Holes</th><th>Putts</th><th class="hide-s">Scratch</th><th class="hide-s">1-putts</th><th>3-putts</th><th>Gained</th></tr></thead><tbody>${m.bands.map(b=>`<tr><td class="lbl">${FP_LABEL[b.b]}</td><td>${b.n}</td><td><b>${b.putts!=null?b.putts.toFixed(2):'—'}</b></td><td class="muted hide-s">${b.exp.toFixed(2)}</td><td class="hide-s">${b.n?b.one:'—'}</td><td style="color:${b.three?'var(--loss)':'inherit'}">${b.n?b.three:'—'}</td><td>${b.n?miniBar(b.sg,mxB):''}<span style="color:${sgCol(b.sg)};font-weight:600">${b.n?fmtS(b.sg):'—'}</span></td></tr>`).join('')}</tbody></table></div>
+  $id('sgm-putt').innerHTML=`<div class="ch"><h3>Putting by first-putt length</h3></div>${sgBars(m.bands.map(b=>({k:FP_LABEL[b.b],s:b.n?`${b.n} holes · ${b.putts.toFixed(2)} putts vs ${b.exp.toFixed(2)} scratch${b.three?` · ${b.three} three-putt${b.three>1?'s':''}`:''}`:'No holes yet',v:b.n?b.sg:null})))}
     ${wb?`<p class="note" style="margin-top:10px"><b>${FP_LABEL[wb.b]}</b> costs the most: ${Math.abs(wb.sg).toFixed(1)} shots over ${wb.n} holes. ${wb.b==='4-8'||wb.b==='8+'?'That is pace. The lag ladder in Practice targets it.':'That is the circle drill: hole everything inside 2 m.'}</p>`:''}`;
   const mxL=Math.max(1,...m.lies.map(l=>Math.abs(l.sg))),wl=m.lies.filter(l=>l.n).sort((a,b)=>a.sg-b.sg)[0];
-  $id('sgm-arg').innerHTML=`<div class="ch"><h3>Around the green by lie</h3></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Lie</th><th>Chances</th><th>Par saved</th><th>2+ chips</th><th>Gained</th></tr></thead><tbody>${m.lies.map(l=>`<tr><td class="lbl">${LIE_LABEL[l.l]}</td><td>${l.n}</td><td>${l.n?`${l.saved} <span class="muted">${Math.round(l.saved/l.n*100)}%</span>`:'—'}</td><td style="color:${l.multi?'var(--loss)':'inherit'}">${l.n?l.multi:'—'}</td><td>${l.n?miniBar(l.sg,mxL):''}<span style="color:${sgCol(l.sg)};font-weight:600">${l.n?fmtS(l.sg):'—'}</span></td></tr>`).join('')}</tbody></table></div>
+  $id('sgm-arg').innerHTML=`<div class="ch"><h3>Around the green by lie</h3></div>${sgBars(m.lies.map(l=>({k:LIE_LABEL[l.l],s:l.n?`${l.n} chances · ${Math.round(l.saved/l.n*100)}% par saved${l.multi?` · ${l.multi} needed 2+ chips`:''}`:'No chances yet',v:l.n?l.sg:null})))}
     ${(()=>{const c=shortGameRate(m.holes),N=c.n,O=c.one,P=c.saved,W=m.holes.filter(h=>h.argMoved).length;return N?`<p class="note" style="margin-top:10px">Inside 30 m: chip and one putt ${O} of ${N} (${Math.round(O/N*100)}%), whatever the score. Par saved ${P} of ${N} (${Math.round(P/N*100)}%), the traditional up-and-down, which also depends on your long game.${W?` ${W} pitches from 30–60 m are counted as wedge approaches, not chips.`:''}</p>`:'';})()}
     ${wl?`<p class="note" style="margin-top:10px">${LIE_LABEL[wl.l]} costs ${Math.abs(wl.sg).toFixed(1)} shots over ${wl.n} chances${wl.multi?`, and ${wl.multi} needed another chip`:''}. ${wl.l==='rough'?'More loft, land it on the fat part and accept a 6 m putt.':wl.l==='sand'?'Splash 10 in Practice: open face, hit the sand 5 cm behind, full finish.':'Putt it from the fringe when you can.'}</p>`:''}`;
   const mxA=Math.max(1,...m.apps.map(a=>Math.abs(a.sg)));
-  $id('sgm-app').innerHTML=`<div class="ch"><h3>Approach by distance</h3></div><div class="tblwrap"><table class="tbl"><thead><tr><th>From</th><th>Shots</th><th>Green hit</th><th class="hide-s">Per shot</th><th>Gained</th></tr></thead><tbody>${m.apps.map(a=>`<tr><td class="lbl">${AP_LABEL[a.b]}</td><td>${a.n}</td><td>${a.n?`${a.green} <span class="muted">${Math.round(a.green/a.n*100)}%</span>`:'—'}</td><td class="hide-s" style="color:${sgCol(a.n?a.sg/a.n:null)}">${a.n?fmtS(a.sg/a.n,2):'—'}</td><td>${a.n?miniBar(a.sg,mxA):''}<span style="color:${sgCol(a.sg)};font-weight:600">${a.n?fmtS(a.sg):'—'}</span></td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:10px">A missed fairway adds ${SG_BASE.roughPen.toFixed(1)} to what the approach should cost, so a poor drive is not blamed on the iron.</p>`;
+  $id('sgm-app').innerHTML=`<div class="ch"><h3>Approach by distance</h3></div>${sgBars(m.apps.map(a=>({k:AP_LABEL[a.b],s:a.n?`${a.n} shots · ${Math.round(a.green/a.n*100)}% greens · ${fmtS(a.sg/a.n,2)} a shot`:'No shots yet',v:a.n?a.sg:null})))}<p class="note" style="margin-top:10px">A missed fairway adds ${SG_BASE.roughPen.toFixed(1)} to what the approach should cost, so a poor drive is not blamed on the iron.</p>`;
   chPutts();ch3Putt();
 }
 function chPutts(){
@@ -3450,7 +3479,8 @@ function viewShots(){
   const bagList=`<div class="tx-baglist${TX_BAG_EDIT?' edit':''}" role="listbox" aria-label="Clubs">${clubs.map(c=>{const mc=txMed(nShots(c).map(x=>x.carry));return`<div class="tx-bagrow"><button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>${TX_BAG_EDIT?`<button class="tx-bagdel" data-del="${c}" aria-label="Remove ${c}">×</button>`:''}</div>`;}).join('')}</div>`;
   const addable=TX_STD_CLUBS.concat(dclubs).filter((c,i,a)=>a.indexOf(c)===i&&!clubs.includes(c)).sort((a,b)=>txBagRank(a)-txBagRank(b));
   const bagEdit=TX_BAG_EDIT?`<div class="tx-bagadd"><select class="minisel" id="tx-addsel" aria-label="Club to add">${addable.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" id="tx-addbtn"${addable.length?'':' disabled'}>Add club</button></div><p class="note tx-bagnote">Removing a club only hides it here. Its shots are kept, and adding it back brings them back.</p>`:'';
-  const bagHead=`<div class="tx-baghd"><h3 class="tx-bagt">My bag</h3><button class="tx-bagedit" id="tx-bagedit">${TX_BAG_EDIT?'Done':'Edit'}</button></div>`;
+  const bagHeadF=(ctlH)=>`<div class="tx-baghd"><h3 class="tx-bagt">My bag</h3></div><div class="tx-bagbar"><button class="tx-bagedit" id="tx-bagedit">${TX_BAG_EDIT?'Done':'Edit bag'}</button>${ctlH||''}</div>`;
+  const bagHead=bagHeadF('');
   const wireBag=()=>{
     el.querySelectorAll('.tx-baglist [data-club],[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
     el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const c=b.dataset.del,B=txBagPrefs();if(B.add.includes(c))B.add=B.add.filter(x=>x!==c);if(dclubs.includes(c)&&!B.off.includes(c))B.off.push(c);txBagSave(B);viewShots();});
@@ -3477,12 +3507,12 @@ function viewShots(){
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
   el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
   <div class="panel s12 tx-bag">
-    ${bagHead}<div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
-    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
+    ${bagHeadF(`<div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
+    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>`)}
     <div class="tx-bagin">
       ${bagList}
       <div class="tx-key">
-        <div class="tx-keyhd">${txHeroHead(st.club)}<h2>${st.club}</h2><div class="tx-meta">${full.length} full shots${out?` · ${out} partial`:''}</div></div>
+        <div class="tx-keyhd">${txHeroHead(st.club)}<div class="tx-kname"><h2>${st.club}</h2><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div></div></div>
         <div class="tx-kgrid">
           ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
           ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
