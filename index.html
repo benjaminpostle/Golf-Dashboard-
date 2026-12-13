@@ -1005,6 +1005,14 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 #ar-modal .rs-detchip b{font-weight:600}
 /* app-wide: big numbers use the number font (DESIGN.md type rule) */
 .big,.num,.fv,.dd,div.v,div.m,.cm-holes b,.ar-sv,.nines .nk b,.cm-k .kpi b,.pr-habit .c b,div.c>div>b{font-family:var(--mono)!important;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+/* practice: each session is a collapsible section */
+details.sess>summary{list-style:none;cursor:pointer;user-select:none}details.sess>summary::-webkit-details-marker{display:none}
+details.sess>summary .sess-chev{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;margin-left:8px}
+details.sess>summary .sess-chev::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+details.sess[open]>summary .sess-chev::before{transform:translateY(2px) rotate(-135deg)}
+details.sess[open]>summary .sess-chev{border-color:var(--accent-line)}
+details.sess:not([open])>summary{border-bottom:0!important;margin-bottom:0!important}
+details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -2968,7 +2976,7 @@ function homeFocus(){
     <div class="compact" style="margin-top:12px">${sgBars(cats.map(c=>({k:c.k,v:c.v})))}</div>
     <p class="note" style="margin-top:6px">Shots per round against scratch, from ${m.rounds.length} detailed round${m.rounds.length>1?'s':''}.</p>
     <div class="session"><div class="t"><span>Next session</span><b>${S.name}, ${S.mins} min</b><ul class="dl">${DRILLS.filter(d=>d.s===nk).map(d=>`<li><span>${d.name}</span><span>target ${d.target} of ${d.max}</span></li>`).join('')}</ul></div><button class="btn pri" id="go-sess" data-s="${nk}">Start session</button></div>`;
-  $id('go-sess').onclick=e=>{const s=e.currentTarget.dataset.s;setPage('practice');setTimeout(()=>{const t=$id('sess-'+s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},80);};
+  $id('go-sess').onclick=e=>{const s=e.currentTarget.dataset.s;setPage('practice');setTimeout(()=>{const t=$id('sess-'+s);if(t){t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});}},80);};
 }
 function planRules(){
   const m=sgMeasured(),recent=fullRounds().slice(-5),rules=[];
@@ -4056,6 +4064,7 @@ function trSummary(){
   $id('tr-edit').onclick=()=>{TR.i=Math.max(0,TR.plan.length-1);trRender();};
   $id('tr-done').onclick=()=>{TR=null;trSaveState();closeTraining();toast('Session saved');};
 }
+function prOpen(raw){try{const v=JSON.parse(localStorage.getItem('pe_prac_open'));return raw?v:(Array.isArray(v)?v:[]);}catch(e){return raw?null:[];}}
 function renderPractice(){
   const st=prState(),ins=practiceInsights(),today=todayIso(),done=weekCount(st),tgt=st.cfg.sessions;
   $id('nav-prac').textContent=`${done}/${tgt}`;
@@ -4070,7 +4079,7 @@ function renderPractice(){
       <div class="legend" style="margin-top:10px">${Object.values(SESS).map(s=>`<span><i class="dot" style="background:${s.col}"></i>${s.name}</span>`).join('')}<span><i class="dot" style="background:var(--good)"></i>Home habits</span></div></div></div>
     <div class="session" style="margin-top:18px"><div class="t"><span>Next up</span><b>${S.name}, ${S.mins} min</b><span>${DRILLS.filter(d=>d.s===nk).map(d=>d.name).join(', ')}</span></div><button class="btn" id="pr-jump" data-s="${nk}">See drills</button></div>
     <p class="note" style="margin-top:12px">Focus this week: ${ins.focus.map(id=>`<b>${DRILLS.find(d=>d.id===id).name}</b>`).join(', ')}. Picked from where strokes gained says your shots go.</p>`;
-  $id('pr-jump').onclick=e=>{const t=$id('sess-'+e.currentTarget.dataset.s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};
+  $id('pr-jump').onclick=e=>{const t=$id('sess-'+e.currentTarget.dataset.s);if(t){t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});}};
   const th=st.habit[today]||{},streak=habitStreak(st);
   const l14=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-13+i);return d;});
   $id('pr-home').innerHTML=`<div class="ch"><h3>Daily at home</h3><span class="sub">${streak?`${streak}-day streak`:'4 minutes'}</span></div>
@@ -4079,12 +4088,14 @@ function renderPractice(){
     <p class="note" style="margin-top:6px">Last 14 days. Full green means both done.</p>`;
   $id('pr-home').querySelectorAll('.habit').forEach(b=>b.onclick=()=>{const s=prState(),t=s.habit[today]=s.habit[today]||{};t[b.dataset.h]=!t[b.dataset.h];prSave(s);renderPractice();});
   $id('pr-sessions').innerHTML=Object.keys(SESS).map(k=>{const S=SESS[k],drills=DRILLS.filter(d=>d.s===k),dToday=sessionsOn(st,today).includes(k);
-    return `<div class="sess" id="sess-${k}" style="scroll-margin-top:90px"><div class="sess-h"><div class="ic" style="background:color-mix(in srgb,${S.col} 16%,transparent);color:${S.col}">${k}</div><div style="min-width:0"><h3>${S.name}${k===nk?'<span class="chip acc">Next up</span>':''}</h3><p>${S.where}, ${S.mins} min</p></div><div class="sp"></div>${dToday?'<span class="chip good">Done today</span>':''}</div>
+    const loggedToday=drills.filter(d=>st.log.some(l=>l.id===d.id&&l.date===today)).length,isOpen=prOpen().includes(k)||(prOpen(true)===null&&k===nk);
+    return `<details class="sess" id="sess-${k}" data-sess="${k}" style="scroll-margin-top:90px"${isOpen?' open':''}><summary class="sess-h"><div class="ic" style="background:color-mix(in srgb,${S.col} 16%,transparent);color:${S.col}">${k}</div><div style="min-width:0"><h3>${S.name}${k===nk?'<span class="chip acc">Next up</span>':''}</h3><p>${S.where}, ${S.mins} min · ${drills.length} drills${loggedToday?` · <b>${loggedToday}/${drills.length}</b> logged today`:''}</p></div><div class="sp"></div>${dToday?'<span class="chip good">Done today</span>':''}<span class="sess-chev" aria-hidden="true"></span></summary>
     ${drills.map(d0=>{const d=drillCfg(st,d0),logs=st.log.filter(l=>l.id===d.id),sc=logs.map(l=>normScore(l,d.max)),last=logs[logs.length-1],best=sc.length?Math.max(...sc):null,tl=logs.filter(l=>l.date===today);
       return `<div class="drill ${tl.length?'done':''}"><div style="min-width:0"><h4>${d.name}${ins.focus.includes(d.id)?'<span class="chip acc">Focus</span>':''}</h4><div class="how">${d.how}</div>${ins.why[d.id]?`<div class="why">${ins.why[d.id]}</div>`:''}
         <div class="meta"><label class="chip reps">Reps <select class="repsel" data-reps="${d.id}" aria-label="${d.name} reps">${repOptions(d0).map(n=>`<option value="${n}" ${n===d.max?'selected':''}>${n}</option>`).join('')}</select></label><span class="chip">Target ${d.target} of ${d.max}</span>${best!=null?`<span class="chip ${best>=d.target?'good':''}">Best ${best}</span>`:''}${logs.length?`<span class="chip">${logs.length} logged</span>`:''}</div></div>
         <div class="act"><div class="last">${last?`Last <b>${last.score}/${last.max||d.max}</b><br>${last.date===today?'today':fmtD(last.date)}`:'Not logged yet'}</div>${sparkSvg(sc.slice(-10),d.max,d.target)}
-        <div class="logrow"><label for="log-${d.id}" style="position:absolute;left:-9999px">${d.name} score</label><input class="inp" id="log-${d.id}" type="number" inputmode="numeric" min="0" max="${d.max}" placeholder="/${d.max}" data-d="${d.id}"><button class="btn sm pri" data-log="${d.id}">Log</button></div>${tl.length?`<button class="btn sm ghost" data-undo="${d.id}">Undo today</button>`:''}</div></div>`;}).join('')}</div>`;}).join('');
+        <div class="logrow"><label for="log-${d.id}" style="position:absolute;left:-9999px">${d.name} score</label><input class="inp" id="log-${d.id}" type="number" inputmode="numeric" min="0" max="${d.max}" placeholder="/${d.max}" data-d="${d.id}"><button class="btn sm pri" data-log="${d.id}">Log</button></div>${tl.length?`<button class="btn sm ghost" data-undo="${d.id}">Undo today</button>`:''}</div></div>`;}).join('')}</details>`;}).join('');
+  $id('pr-sessions').querySelectorAll('details[data-sess]').forEach(d=>d.addEventListener('toggle',()=>{const o=[...$id('pr-sessions').querySelectorAll('details[data-sess]')].filter(x=>x.open).map(x=>x.dataset.sess);try{localStorage.setItem('pe_prac_open',JSON.stringify(o));}catch(e){}}));
   const logIt=id=>{const d=drillCfg(prState(),DRILLS.find(x=>x.id===id)),inp=$id('log-'+id),v=parseInt(inp.value,10);if(isNaN(v)||v<0||v>d.max){inp.focus();inp.style.borderColor='var(--loss)';toast(`Enter a score from 0 to ${d.max}`);return;}const s=prState();s.log.push({id,date:today,score:v,max:d.max,t:Date.now()});prSave(s);renderPractice();toast(`${d.name}: ${v} of ${d.max} logged`);};
   $id('pr-sessions').querySelectorAll('[data-reps]').forEach(sel=>sel.onchange=()=>{const s=prState(),d=DRILLS.find(x=>x.id===sel.dataset.reps),n=+sel.value;s.cfg.reps=Object.assign({},s.cfg.reps);if(n===d.max)delete s.cfg.reps[d.id];else s.cfg.reps[d.id]=n;prSave(s);renderPractice();toast(`${d.name}: ${n} reps`);});
   $id('pr-sessions').querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logIt(b.dataset.log));
