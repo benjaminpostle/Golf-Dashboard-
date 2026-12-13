@@ -1134,6 +1134,35 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tcb-bar i{display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);font-style:normal;color:var(--accent-ink);min-width:0}
 .tcb-bar i.l{background:var(--tc-miss)}.tcb-bar i.f{background:var(--accent)}.tcb-bar i.r{background:var(--tc-miss2)}.tcb-bar i.o{background:var(--tc-oth)}
 .tcb-v{text-align:right}.tcb-v b{font:600 16px var(--mono);display:block}.tcb-v small{font:500 10.5px var(--font);color:var(--ink3)}
+/* premium cards: cream + lime, glass panel, display numbers */
+:root{--cream:#ECE6D3;--cream2:#B9B4A3}
+.panel.prem{background:linear-gradient(180deg,color-mix(in srgb,var(--cream) 6%,var(--panel)) 0%,var(--panel) 60%)!important;border:1px solid color-mix(in srgb,var(--cream) 12%,transparent)!important;border-radius:26px!important;padding:22px 20px!important}
+.panel.prem .ch h3{font:700 19px/1.2 var(--head);letter-spacing:-.01em;color:var(--cream)}
+.panel.prem .ch .sub{color:var(--cream2)}
+.panel.prem .note{color:var(--cream2);font-size:14px;line-height:1.5}
+.apg{gap:14px;margin-top:14px}
+.apg-t{position:relative;height:150px;max-width:72px;border-bottom:1.5px solid color-mix(in srgb,var(--cream) 55%,transparent)}
+.apg-t b{position:absolute;left:0;right:0;text-align:center;margin-bottom:6px;font:700 18px var(--head);color:var(--cream)}
+.apg-t i{border-radius:10px 10px 2px 2px;background:var(--cream)}
+.apg-t i.best{background:var(--accent)}
+.apg-c span{font:600 14px var(--head);color:var(--cream);margin-top:4px}.apg-c small{font:500 12px var(--font);color:var(--cream2)}
+.mm-svg{width:100%;max-width:380px;display:block;margin:8px auto 0;overflow:visible}
+.mm-ring{fill:none;stroke:color-mix(in srgb,var(--cream) 22%,transparent);stroke-width:1}.mm-ring.dash{stroke-dasharray:3 4}
+.mm-s{fill:var(--cream);stroke:none}
+.mm-p{font:700 14px var(--head);fill:var(--cream)}.mm-p.dk{fill:#1a211c}
+.mm-gr{fill:color-mix(in srgb,var(--accent) 22%,#1a211c);stroke:var(--accent);stroke-width:2.5}
+.mm-flag{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.mm-hit{font:700 12px var(--head);fill:var(--cream)}
+.mm-dir{font:700 15px var(--head);fill:var(--cream)}
+.tcb-key{display:grid;grid-template-columns:86px 1fr 1fr 1fr 58px;font:600 11.5px var(--font);color:var(--cream2);margin:4px 0 10px}
+.tcb-key span:first-child{grid-column:2}.tcb-key span.f{text-align:center;color:var(--accent)}.tcb-key span:last-child{text-align:right}
+.tcb{gap:12px}
+.tcb-n b{font:700 15px var(--head);color:var(--cream)}.tcb-n small{color:var(--cream2)}
+.tcb-bar{height:28px;border-radius:999px;gap:3px;background:transparent}
+.tcb-bar i{font:700 11.5px var(--head);color:#1a211c;border-radius:4px}
+.tcb-bar i:first-child{border-radius:999px 4px 4px 999px}.tcb-bar i:last-child{border-radius:4px 999px 999px 4px}.tcb-bar i:only-child{border-radius:999px}
+.tcb-bar i.l{background:var(--cream)}.tcb-bar i.f{background:var(--accent)}.tcb-bar i.r{background:var(--cream2)}.tcb-bar i.o{background:color-mix(in srgb,var(--cream) 30%,transparent);color:var(--cream)}
+.tcb-v b{font:700 19px var(--head);color:var(--cream)}.tcb-v small{color:var(--cream2)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -1235,9 +1264,9 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
         </div>
         <div class="sec"><h2>Approach and tee shots</h2><span class="sub">From what you log in Add round</span></div>
         <div class="grid">
-          <div class="panel s6" id="ch-apgreen"></div>
-          <div class="panel s6" id="ch-miss"></div>
-          <div class="panel s12" id="ch-teeclub"></div>
+          <div class="panel s6 prem" id="ch-apgreen"></div>
+          <div class="panel s6 prem" id="ch-miss"></div>
+          <div class="panel s12 prem" id="ch-teeclub"></div>
         </div>
         <div class="sec"><h2>All rounds</h2><div class="reskey"><span><i class="res-e"></i>Eagle</span><span><i class="res-b"></i>Birdie</span><span><i class="res-p"></i>Par</span><span><i class="res-bg"></i>Bogey</span><span><i class="res-d"></i>Double+</span></div></div>
         <div class="rlist" id="rd-list"></div>
@@ -4149,8 +4178,8 @@ function chApGreen(){
   if(!hs.length){el.innerHTML='<div class="ch"><h3>Greens hit by distance</h3></div><p class="note">Log approach distance and result in Add round to see this.</p>';return;}
   const B=AP_BANDS.map(([k,l])=>{const a=hs.filter(h=>h.ap===k);return{k,l,n:a.length,hit:a.filter(h=>h.appr==='hit').length};}).map(b=>Object.assign(b,{p:b.n?Math.round(100*b.hit/b.n):null}));
   const best=B.filter(b=>b.n>=5).sort((a,b)=>b.p-a.p)[0],mx=100,H=150;
-  el.innerHTML=`<div class="ch"><h3>Greens hit by distance</h3><span class="sub">${hs.length} approaches</span></div>
-    <div class="apg">${B.map(b=>`<div class="apg-c"><b>${b.p==null?'–':b.p+'%'}</b><div class="apg-t"><i class="${best&&b.k===best.k?'best':''}" style="height:${b.p==null?0:Math.max(2,b.p/mx*100)}%"></i></div><span>${b.l} m</span><small>${b.n} shot${b.n===1?'':'s'}</small></div>`).join('')}</div>
+  el.innerHTML=`<div class="ch"><h3>Greens hit by distance</h3><span class="sub">metres · ${hs.length} approaches</span></div>
+    <div class="apg">${B.map(b=>`<div class="apg-c"><div class="apg-t"><b style="bottom:${b.p==null?0:Math.max(2,b.p/mx*100)}%">${b.p==null?'–':b.p+'%'}</b><i class="${best&&b.k===best.k?'best':''}" style="height:${b.p==null?0:Math.max(2,b.p/mx*100)}%"></i></div><span>${b.l}</span><small>${b.n} shots</small></div>`).join('')}</div>
     <p class="note" style="margin-top:10px">How often an approach from each distance finished on the green. ${(()=>{const lo=B[0],hi=B[3];return lo.p!=null&&hi.p!=null?`Inside 100 m you hit ${lo.p}%; from 160+ it drops to ${hi.p}%.`:'';})()} Layups and holes without a distance are left out.</p>`;
   el.querySelectorAll('.apg-c').forEach((c,i)=>bindTip(c,`<div class="tt">${B[i].l} m</div><div class="tr"><span>On the green</span><b>${B[i].hit} of ${B[i].n}</b></div>`));
 }
@@ -4163,9 +4192,20 @@ function chMissMap(){
   const mxk=Math.max(...['nw','n','ne','w','e','sw','s','se'].map(k=>c[k]||0));
   const cell=(k,lab)=>{const v=c[k]||0,a=v/mxk;return`<div class="mm-c" style="background:color-mix(in srgb,var(--loss) ${Math.round(8+a*62)}%,var(--panel2))"><b>${pc(k)}%</b><small>${lab} · ${v}</small></div>`;};
   const hitP=Math.round(100*(hs.length-N)/hs.length);
-  el.innerHTML=`<div class="ch"><h3>Where missed greens finish</h3><span class="sub">${N} missed of ${hs.length} approaches</span></div>
-    <div class="mm"><div class="mm-lab t">Long ${long}%</div><div class="mm-lab l">Left<br>${left}%</div><div class="mm-lab r">Right<br>${right}%</div><div class="mm-lab b">Short ${short}%</div>
-      <div class="mm-g">${cell('nw','long left')}${cell('n','long')}${cell('ne','long right')}${cell('w','left')}<div class="mm-green"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M18 33V7l13 5-13 5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/></svg><b>${hitP}%</b><small>on green</small></div>${cell('e','right')}${cell('sw','short left')}${cell('s','short')}${cell('se','short right')}</div></div>
+  const R0=44,R1=114,cx=170,cy=150,SEC=[['n',0],['ne',45],['e',90],['se',135],['s',180],['sw',225],['w',270],['nw',315]];
+  const pol=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  const arc=(deg)=>{const g=2.2,a0=deg-22.5+g/2*0,a1=deg+22.5;const p=[pol(R0+3,a0+1.4),pol(R1,a0+0.6),pol(R1,a1-0.6),pol(R0+3,a1-1.4)];return`M${p[0]}L${p[1]}A${R1},${R1} 0 0 1 ${p[2]}L${p[3]}A${R0+3},${R0+3} 0 0 0 ${p[0]}Z`;};
+  const sectors=SEC.map(([k,d])=>{const v=c[k]||0,a=mxk?v/mxk:0,[tx,ty]=pol((R0+R1)/2+4,d);return`<path d="${arc(d)}" class="mm-s" style="fill-opacity:${(0.07+a*0.78).toFixed(2)}"><title>${k}: ${v} of ${N}</title></path><text x="${tx}" y="${ty+5}" text-anchor="middle" class="mm-p${a>0.55?' dk':''}">${pc(k)}%</text>`;}).join('');
+  el.innerHTML=`<div class="ch"><h3>Where missed greens finish</h3><span class="sub">${N} of ${hs.length} approaches missed</span></div>
+    <svg viewBox="0 0 340 300" class="mm-svg" role="img" aria-label="Where missed greens finish">
+      <circle cx="${cx}" cy="${cy}" r="${R1+6}" class="mm-ring"/><circle cx="${cx}" cy="${cy}" r="${(R0+R1)/2+2}" class="mm-ring dash"/>
+      ${sectors}
+      <circle cx="${cx}" cy="${cy}" r="${R0}" class="mm-gr"/><path d="M${cx-4},${cy+8}V${cy-20}l15,6-15,6" class="mm-flag"/>
+      <text x="${cx}" y="${cy+24}" text-anchor="middle" class="mm-hit">${hitP}% on</text>
+      <text x="${cx}" y="16" text-anchor="middle" class="mm-dir">Long ${long}%</text><text x="${cx}" y="298" text-anchor="middle" class="mm-dir">Short ${short}%</text>
+      <text x="6" y="${cy-4}" class="mm-dir">Left</text><text x="6" y="${cy+16}" class="mm-dir">${left}%</text>
+      <text x="334" y="${cy-4}" text-anchor="end" class="mm-dir">Right</text><text x="334" y="${cy+16}" text-anchor="end" class="mm-dir">${right}%</text>
+    </svg>
     <p class="note" style="margin-top:10px">Share of missed greens finishing in each spot, seen from where you hit. ${short>long+15?`Most misses come up short (${short}% against ${long}% long), so taking one more club is usually the better miss.`:long>short+15?`You miss long more than short (${long}% against ${short}%), so club down when in doubt.`:''}${Math.abs(left-right)>=12?` More finish ${left>right?'left':'right'} (${Math.max(left,right)}%) than ${left>right?'right':'left'} (${Math.min(left,right)}%).`:''}</p>`;
 }
 function chTeeClub(){
@@ -4174,9 +4214,9 @@ function chTeeClub(){
   const grp=v=>v==='hit'?'fw':/^l/i.test(v)||v==='left'?'left':/^r/i.test(v)||v==='right'?'right':'other';
   const by={};hs.forEach(h=>{const c=h.club;(by[c]=by[c]||{n:0,fw:0,left:0,right:0,other:0});by[c].n++;by[c][grp(h.fw)]++;});
   const rows=Object.entries(by).filter(([,v])=>v.n>=3).sort((a,b)=>b[1].n-a[1].n);
-  const seg=(v,n,cls,lab)=>v?`<i class="${cls}" style="width:${v/n*100}%" title="${lab}: ${v} of ${n}">${v/n>=0.14?Math.round(100*v/n)+'%':''}</i>`:'';
+  const seg=(v,n,cls,lab)=>v?`<i class="${cls}" style="width:${v/n*100}%" title="${lab}: ${v} of ${n}">${v/n>=0.18?Math.round(100*v/n)+'%':''}</i>`:'';
   el.innerHTML=`<div class="ch"><h3>Off the tee by club</h3><span class="sub">par 4s and 5s · clubs used 3+ times</span></div>
-    <div class="legend" style="margin:2px 0 10px"><span><i class="sq" style="background:var(--tc-miss)"></i>Left</span><span><i class="sq" style="background:var(--accent)"></i>Fairway</span><span><i class="sq" style="background:var(--tc-miss2)"></i>Right</span><span><i class="sq" style="background:var(--tc-oth)"></i>Bunker, water, other</span></div>
+    <div class="tcb-key"><span>← Left</span><span class="f">Fairway</span><span>Right →</span></div>
     <div class="tcb">${rows.map(([c,v])=>`<div class="tcb-r"><div class="tcb-n"><b>${c}</b><small>${v.n} tee shots</small></div><div class="tcb-bar">${seg(v.left,v.n,'l','Left')}${seg(v.fw,v.n,'f','Fairway')}${seg(v.right,v.n,'r','Right')}${seg(v.other,v.n,'o','Other')}</div><div class="tcb-v"><b>${Math.round(100*v.fw/v.n)}%</b><small>fairways</small></div></div>`).join('')}</div>
     <p class="note" style="margin-top:10px">${(()=>{const best=rows.slice().sort((a,b)=>b[1].fw/b[1].n-a[1].fw/a[1].n)[0];const dr=by['Driver'];return best?`${best[0]} finds the fairway most often (${Math.round(100*best[1].fw/best[1].n)}%).${dr&&dr.n>=3&&best[0]!=='Driver'?` Driver: ${Math.round(100*dr.fw/dr.n)}%.`:''}`:'';})()}</p>`;
 }
