@@ -1268,6 +1268,12 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tx-bagin.editing .tx-last,.tx-bagin.editing .tx-allw,.tx-bagin.editing .tx-kgrid,.tx-bagin.editing .tx-allh{display:none!important}
 .tx-bagin.editing .tx-baglist{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 @media (min-width:700px){.tx-bagin.editing .tx-baglist{grid-template-columns:repeat(6,minmax(0,1fr))}.tx-bagin.editing .tx-keyhd{grid-column:1/-1}}
+/* all-sessions box, framed like the last-session box but neutral */
+.tx-allw{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 7%,var(--panel)) 0%,color-mix(in srgb,var(--ink) 3%,var(--panel)) 100%);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:16px;padding:10px 8px 8px}
+.tx-allh{display:flex!important;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px!important;text-align:left}
+.tx-allh b{font:700 13px var(--head);color:var(--ink)}.tx-allh span{font:500 11px var(--font);color:var(--ink2);white-space:nowrap}
+.tx-allw .tx-kgrid .tx-tile{background:color-mix(in srgb,var(--panel) 55%,transparent)}
+@media (max-width:699px){.tx-allh{flex-direction:column;align-items:flex-start;gap:0}.tx-allw{padding:10px 8px 8px}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3712,7 +3718,7 @@ function viewShots(){
             ${c('Smash',Ml('smash')!=null?Ml('smash').toFixed(2):'–','',d(Ml('smash'),smash,2))}${c('Launch',r1(ls),'°','')}${c('Peak',r0(Ml('ht')),'m',d(Ml('ht'),ht,0))}${c('Attack',Ml('aa')!=null?(Ml('aa')>0?'+':'')+r1(Ml('aa')):'–','°','')}
           </div><p>Change against all sessions below</p></div>`;})():''}
       </div>
-      <div class="tx-allw">${st.sess==='all'&&lf.length?'<div class="tx-allh">All sessions</div>':''}
+      <div class="tx-allw">${st.sess==='all'&&lf.length?`<div class="tx-allh"><b>All sessions</b><span>${sessForClub.length} sessions · ${full.length} full</span></div>`:''}
         <div class="tx-kgrid">
           ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
           ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
