@@ -1013,6 +1013,7 @@ details.sess[open]>summary .sess-chev::before{transform:translateY(2px) rotate(-
 details.sess[open]>summary .sess-chev{border-color:var(--accent-line)}
 details.sess:not([open])>summary{border-bottom:0!important;margin-bottom:0!important}
 details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
+.tx-hphoto{filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));max-height:150px;object-fit:contain}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3429,7 +3430,8 @@ function viewShots(){
 }
 
 function txHeroHead(club){
-  const type=txHeadType(club),H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
+  const t0=txHeadType(club);if(typeof CLUB_PHOTO!=='undefined'&&CLUB_PHOTO[t0])return`<img class="tx-hhead tx-hphoto" src="${CLUB_PHOTO[t0].src}" alt="">`;
+  const type=t0,H_=txHand(),sx=H_.L?-1:1,P=(x,y,k)=>[+(96+sx*x*k*.82).toFixed(1),+(96-y*k*.82).toFixed(1)];
   const hd=txHead(type,P),metal=type==='driver'||type==='wood';
   const art=txHeadArt(type,hd,P,'txh');
   return`<svg class="tx-hhead" viewBox="0 0 190 190" aria-hidden="true"><defs>${art.defs}</defs>${art.body}</svg>`;
@@ -3570,6 +3572,8 @@ function txTopView(full){
 /* ---- impact on the face: heat map on a head drawn for the club type ---- */
 // the player's own clubs, shown as a plain caption (no logos or brand artwork)
 const CLUB_MODEL={};
+// the player's own photos of his clubs (cut out, grooves levelled); cx/cy = face centre in px, ppm = px per mm
+const CLUB_PHOTO={};
 function txHeadType(c){return c==='Driver'?'driver':/Wood|Hybrid/.test(c)?'wood':/°/.test(c)?'wedge':'iron';}
 function txHead(type,P){
   // face-on silhouettes in mm (toe +x, up +y, face centre at 0,0); generic shapes, no brand detail
@@ -3627,8 +3631,27 @@ function txHeadArt(type,hd,P,id){
   }
   return{defs,body};
 }
+function txFacePhoto(el,club,type,f,model){
+  const ph=CLUB_PHOTO[type],W=340,s=Math.min(W/ph.w,250/ph.h),H=Math.round(ph.h*s)+34,ox=(W-ph.w*s)/2,oy=4;
+  // the photo shows the toe on the right, so toe (+impX) maps to the right
+  const P=(x,y)=>[+(ox+(ph.cx+x*ph.ppm)*s).toFixed(1),+(oy+(ph.cy-y*ph.ppm)*s).toFixed(1)],k=ph.ppm*s;
+  const ok=f.length>=5;let heat='',mark='',stats='';
+  if(ok){const mX=txMed(f.map(x=>x.impX)),mY=txMed(f.map(x=>x.impY)),inC=Math.round(100*f.filter(x=>Math.hypot(x.impX,x.impY)<=10).length/f.length);
+    const toe=Math.round(100*f.filter(x=>x.impX>10).length/f.length),heel=Math.round(100*f.filter(x=>x.impX<-10).length/f.length),[mx,my]=P(mX,mY);
+    heat=`<g filter="url(#tx-heat)" style="mix-blend-mode:screen">${f.map(x=>{const [a,b]=P(x.impX,x.impY);return`<circle cx="${a}" cy="${b}" r="${(4.5*k).toFixed(1)}" fill="#000" fill-opacity="${Math.min(.5,6/f.length+.05).toFixed(2)}"/>`;}).join('')}</g>`;
+    mark=f.slice(0,160).map(x=>{const [a,b]=P(x.impX,x.impY);return`<circle cx="${a}" cy="${b}" r="2.1" class="tx-strike"/>`;}).join('')+`<path d="M${mx-8},${my}h16M${mx},${my-8}v16" class="tx-cross"/>`;
+    stats=`<div class="tx-mini"><div><span>${mX>=0?'Toe':'Heel'}</span><b>${Math.abs(mX).toFixed(0)} mm</b></div><div><span>${mY>=0?'High':'Low'}</span><b>${Math.abs(mY).toFixed(0)} mm</b></div><div><span>Within 10 mm</span><b>${inC}%</b></div><div><span>Toe · heel</span><b>${toe}·${heel}%</b><em>over 10 mm out</em></div></div>`;}
+  const [c0x,c0y]=P(0,0);
+  const g=`<defs><filter id="tx-heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(3.2*k).toFixed(1)}"/><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .15 .3 1 1 .9"/><feFuncG type="table" tableValues="0 .45 .85 .85 .45 .15"/><feFuncB type="table" tableValues="0 .95 .45 .1 .05 .05"/><feFuncA type="table" tableValues="0 .55 .7 .8 .85 .9"/></feComponentTransfer></filter></defs>
+    <image href="${ph.src}" x="${ox.toFixed(1)}" y="${oy}" width="${(ph.w*s).toFixed(1)}" height="${(ph.h*s).toFixed(1)}"/>${heat}
+    <circle cx="${c0x}" cy="${c0y}" r="${(10*k).toFixed(1)}" class="tx-ring lt"/>${mark}
+    <text x="${P(-24,0)[0]}" y="${H-8}" class="tx-lb" text-anchor="middle">Heel</text><text x="${P(26,0)[0]}" y="${H-8}" class="tx-lb" text-anchor="middle">Toe</text>`;
+  el.innerHTML=`<div class="ch"><h3>Impact on the face</h3><span class="sub">${model?model+' · ':''}${f.length} strikes</span></div><svg viewBox="0 0 ${W} ${H}" class="tx-svg">${g}</svg>${ok?'<div class="tx-leg"><span>Fewest</span><i></i><span>Most</span><em>+ median strike</em></div>':''}${stats}
+  <p class="note">${ok?'Your own club, seen from the face. Red is where most strikes land; the cross is your median strike, the ring 10 mm round the centre.':'Strike location comes from imported SwingSync sessions. '+(f.length?f.length+' strikes so far.':'None in this selection yet.')}</p>`;
+}
 function txFace(full){
   const el=$id('tx-face'),club=txState().club||'',type=txHeadType(club),f=full.filter(x=>x.impX!=null&&x.impY!=null);
+  if(typeof CLUB_PHOTO!=='undefined'&&CLUB_PHOTO[type]){const model=CLUB_MODEL[club]||(type==='iron'?CLUB_MODEL.IRONS:'')||'';return txFacePhoto(el,club,type,f,model);}
   const H_=txHand(),W=340,H=250,cx=182,cy=140;
   // seen from in front of the face: a right-hander's toe is on the right, a left-hander's on the left
   const sx=H_.L?-1:1,P=(x,y,k)=>[+(cx+sx*x*k).toFixed(1),+(cy-y*k).toFixed(1)];

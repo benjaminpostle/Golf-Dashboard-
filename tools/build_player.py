@@ -88,6 +88,11 @@ sub("const CLUB_MODEL={'Driver':'Titleist GTS3','3 Wood':'TaylorMade Qi4D','52°
 sub("const TM_KEY='pe_trackman_v1',TM_HAND='L';", "const TM_KEY='pe_trackman_v1',TM_HAND='R';")
 sub("Benny is left-handed: closed face / in-to-out path point left for a righty, right for a lefty.", "Face and path follow the player's handedness (TM_HAND).")
 sub("traced from Benny's hole screenshots.", "traced from hole screenshots.")
+# Benny's own club photos stay out of other players' copies
+import re as _re
+s=_re.sub(r"const CLUB_PHOTO=\{.*?\};\n", "const CLUB_PHOTO={};\n", s, count=1, flags=_re.S)
+assert 'data:image/webp' not in s, 'club photos left in player.html'
+
 sub("left-handed, Pacific GC blue tees. Known leaks: approach proximity, lag putting/3-putts, up-and-down conversion. Currently playing a cut shape and often 2-iron off the tee.", "Pacific GC member.")
 sub("Ben Postle (Benny), left-handed golfer, Pacific Golf Club Brisbane. GA handicap ${HCP_CURRENT} (from 18 in April). Goal: break 80 by Christmas, long term scratch.",
     "Golfer at Pacific Golf Club Brisbane. GA handicap ${HCP_CURRENT}.")
