@@ -1180,6 +1180,10 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 :root:not([data-theme="light"]) .note{color:var(--ink2)}
 :root:not([data-theme="light"]) .tabbar,:root:not([data-theme="light"]) .topbar{background:color-mix(in srgb,#121812 72%,transparent)}
 .callrow{display:flex;align-items:center;gap:12px;margin-top:10px}.callout{font:700 18px var(--head);color:var(--accent)}
+/* shared read-only view */
+#view-bar{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:90;display:flex;justify-content:center;background:color-mix(in srgb,var(--panel2) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--accent);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 13px var(--font);pointer-events:none}
+#view-bar b{color:var(--accent);font-weight:700}#view-bar.err{border-color:var(--loss);color:var(--loss)}
+body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-log,body.viewing #tm-import,body.viewing .tx-bagedit{display:none!important}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -1598,6 +1602,12 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
    </div>
   </div>
 <script>window.PE_DEFAULT_THEME='dark';window.PE_SYNC=true;window.PE_PLAYER=true;(function(){try{var P=Storage.prototype,g=P.getItem,st=P.setItem,rm=P.removeItem,ky=P.key;var L=window.localStorage,f=function(s,k){return s===L?'pl:'+k:k;};P.getItem=function(k){return g.call(this,f(this,k));};P.setItem=function(k,v){return st.call(this,f(this,k),v);};P.removeItem=function(k){return rm.call(this,f(this,k));};P.key=function(i){var k=ky.call(this,i);return this===L&&k&&k.indexOf('pl:')===0?k.slice(3):(this===L?'__other__':k);};}catch(e){}})();</script>
+<script>/* read-only share view: ?view=TOKEN shows the owner's synced data in its own storage space, never syncs back */
+(function(){try{if(window.PE_PLAYER)return;var t=new URLSearchParams(location.search).get('view');if(!t)return;window.PE_VIEW=t;window.PE_SYNC=false;
+var P=Storage.prototype,g=P.getItem,st=P.setItem,rm=P.removeItem,ky=P.key,L=window.localStorage,f=function(s,k){return s===L?'vw:'+k:k;};
+for(var i=L.length-1;i>=0;i--){var k=ky.call(L,i);if(k&&k.indexOf('vw:')===0&&!/^vw:pe_(theme|course_v1|shots_v1|tbl_open|bag_v1)/.test(k))rm.call(L,k);}
+P.getItem=function(k){return g.call(this,f(this,k));};P.setItem=function(k,v){return st.call(this,f(this,k),v);};P.removeItem=function(k){return rm.call(this,f(this,k));};
+P.key=function(i){var k=ky.call(this,i);return this===L&&k&&k.indexOf('vw:')===0?k.slice(3):(this===L?'__other__':k);};}catch(e){}})();</script>
 <script>
 /* =====================================================================
    POSTLE v6 · hole art
@@ -5153,7 +5163,8 @@ function syncSettingsRow(){
   return `<div class="set-row"><div class="l">Cloud sync<small id="sync-state"></small></div>${has
     ?`<div style="display:flex;gap:6px"><button class="btn sm pri" id="sync-go">Sync now</button><button class="btn sm" id="sync-forget">Forget key</button></div>`
     :`<div style="display:flex;gap:6px"><label for="sync-key" style="position:absolute;left:-9999px">Sync key</label><input class="inp" id="sync-key" type="password" autocomplete="off" placeholder="Sync key" style="width:120px"><button class="btn sm pri" id="sync-set">Connect</button></div>`}</div>`
-  +(has?`<div class="set-row"><div class="l">Players<small>Accounts for mates, each with their own data</small></div><button class="btn sm" id="players-manage">Manage</button></div>`:'');
+  +(has?`<div class="set-row"><div class="l">Players<small>Accounts for mates, each with their own data</small></div><button class="btn sm" id="players-manage">Manage</button></div>`:'')
+  +(has?`<div class="set-row"><div class="l">Share my dashboard<small>A read-only link with all your synced stats. Anyone with it can look, nobody can change anything.</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm pri" id="share-go">Share link</button><button class="btn sm" id="share-new">New link</button><button class="btn sm" id="share-off">Stop sharing</button></div></div>`:'');
 }
 /* ---- owner: manage player accounts (needs this device's sync key) ---- */
 function sharePlayer(u,pw){
@@ -5224,10 +5235,36 @@ function bindSyncSettings(){
   const pin=$id('player-in');if(pin)pin.onclick=()=>playerLogin();
   const pout=$id('player-out');if(pout)pout.onclick=()=>uiConfirm('Sign out on this device? Your data stays safe in your account.','Sign out').then(ok=>{if(!ok)return;syncNow({quiet:true}).finally(()=>{store.del(SYNC_SECRET);settingsCard();playerLogin();});});
   const pm=$id('players-manage');if(pm)pm.onclick=()=>playersPanel();
+  const sg=$id('share-go');if(sg)sg.onclick=()=>shareLink(false);
+  const sn=$id('share-new');if(sn)sn.onclick=()=>uiConfirm('Make a new link? The old one stops working.','New link').then(ok=>{if(ok)shareLink(true);});
+  const so=$id('share-off');if(so)so.onclick=()=>uiConfirm('Stop sharing? Anyone with the link loses access.','Stop sharing').then(async ok=>{if(!ok)return;try{await shareApi('DELETE');toast('Sharing stopped');}catch(e){toast(e.message);}});
   const fg=$id('sync-forget');if(fg)fg.onclick=()=>uiConfirm('Stop syncing on this device? Your data stays in the cloud and on this device.','Stop syncing').then(ok=>{if(!ok)return;store.del(SYNC_SECRET);settingsCard();});
   const st=$id('sync-set');if(st)st.onclick=async()=>{const v=$id('sync-key').value.trim();if(!v){toast('Enter the sync key from Netlify');return;}localStorage.setItem(SYNC_SECRET,v);const ok=await syncNow({loud:true});if(!ok&&SYNC.err&&/match/.test(SYNC.err))store.del(SYNC_SECRET);settingsCard();};
 }
 
+/* ---- read-only share view ---- */
+const VIEW=window.PE_VIEW||null;
+if(VIEW){
+  document.body.classList.add('viewing');
+  const bar=document.createElement('div');bar.id='view-bar';bar.innerHTML='<span>Loading the shared dashboard…</span>';document.body.appendChild(bar);
+  fetch('/api/share?t='+encodeURIComponent(VIEW),{cache:'no-store'}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('Error '+r.status));return d;}).then(d=>{
+    Object.entries(d.keys||{}).forEach(([k,v])=>{try{v&&v.d!=null?localStorage.setItem(k,v.d):localStorage.removeItem(k);}catch(e){}});
+    const h=parseFloat(store.raw('pe_hcp'));HCP_CURRENT=isNaN(h)?HCP_FILE:h;
+    syncDeviceRounds();refreshAll();
+    bar.innerHTML='<span><b>Shared view</b> · read only'+(d.updated?' · updated '+new Date(d.updated).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'')+'</span>';
+  }).catch(e=>{bar.classList.add('err');bar.innerHTML='<span>'+esc(e.message||'Could not load the shared dashboard')+'</span>';});
+}
+async function shareApi(method){
+  const r=await fetch('/api/share',{method,headers:{'x-sync-key':store.raw(SYNC_SECRET)||''}});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('Error '+r.status));return d;
+}
+async function shareLink(fresh){
+  try{let s=fresh?null:await shareApi('GET');if(!s||!s.on)s=await shareApi('POST');
+    const url=location.origin+'/?view='+s.token,text='My golf dashboard (read only): '+url;
+    if(navigator.share)navigator.share({title:'ROADTOSCRATCH',text,url}).catch(()=>{});else{copyText(url);toast('Link copied');}
+    settingsCard();
+  }catch(e){toast(e.message||'Could not make a link');}
+}
 if(SYNC.on){
   /* wrap the settings card so the sync row appears under Backup */
   const _sc=settingsCard;
