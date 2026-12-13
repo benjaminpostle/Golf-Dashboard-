@@ -1030,6 +1030,29 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 .tx-kgrid .tx-tile{background:var(--panel2);padding:8px 9px 7px;border-radius:9px;gap:1px}
 .tx-kgrid .tx-tile span{font-size:11px}.tx-kgrid .tx-tile b{font-size:19px}.tx-kgrid .tx-tile b small{font-size:10.5px}.tx-kgrid .tx-tile em{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx-ksum{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink2)}.tx-ksum b{color:var(--ink);font-weight:600}
+/* My bag v2 */
+.tx-bag .tx-bagt{text-align:center;margin:0;font:700 17px var(--head);letter-spacing:-.01em}
+.tx-bag .tx-ctl{justify-content:center;margin:10px 0 0}
+.tx-baglist{border-right:0;padding-right:0;gap:5px}
+.tx-baglist button{height:30px;padding:0 10px;align-items:center;line-height:1;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink2)}
+.tx-baglist button b{font:500 12px var(--font)}.tx-baglist button small{font:500 10px var(--mono)}
+.tx-baglist button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.tx-baglist button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tx-baglist button.on b{font-weight:700;color:var(--accent-ink)}.tx-baglist button.on small{color:var(--accent-ink)}
+.tx-bagin{grid-template-columns:112px minmax(0,1fr)}
+.tx-keyhd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.tx-keyhd .tx-hhead{grid-column:auto;grid-row:auto;justify-self:auto;width:auto;max-width:78%;max-height:72px}
+.tx-keyhd h2{font:700 26px/1.05 var(--head);margin:6px 0 0;text-align:center}
+.tx-keyhd .tx-meta{text-align:center}
+.tx-kgrid .tx-tile{align-items:center;text-align:center;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+.tx-kgrid .tx-tile span{font:700 11px var(--font);letter-spacing:.02em;text-transform:none;color:var(--ink2)}
+.tx-kgrid .tx-tile.ok,.tx-kgrid .tx-tile.warn{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+.tx-kgrid .tx-tile.warn span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-left:5px;vertical-align:1px}
+.tx-kgrid .tx-tile.ok span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-left:5px;vertical-align:1px}
+.tx-ksum{text-align:center}
+@media (min-width:700px){.tx-bagin{grid-template-columns:160px minmax(0,1fr)}.tx-keyhd .tx-hhead{max-height:100px}}
+.tx-more{margin-top:4px}.tx-more>summary{list-style:none;display:flex;justify-content:center;cursor:pointer;margin:0 auto 8px;width:max-content;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);font:600 13px var(--font);color:var(--ink)}
+.tx-more>summary::-webkit-details-marker{display:none}.tx-more .tx-more-c{display:none}.tx-more[open] .tx-more-c{display:inline}.tx-more[open] .tx-more-o{display:none}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -1819,7 +1842,7 @@ function bsRange(){
   const anyShots=clubs.some(c=>c.n);
   const tot=anyShots?`<div class="note" style="margin-top:6px">${clubs.reduce((a,c)=>a+(c.n||0),0)} shots · ${clubs.reduce((a,c)=>a+(c.nFull||0),0)} full swings · ${clubs.reduce((a,c)=>a+(c.nSolid||0),0)} solid. <b>Avg carry</b> = mean of solid strikes; <b>all</b> = mean of every full swing incl. mishits; <b>total</b> = avg carry + roll — measured from Trackman totals where exported, <b>≈</b> = estimated roll; flush = best solid carry.${all?' Clubs with a date beside them only have that summary session.':''}</div>`:'';
   const notes=all?'':clubs.filter(c=>c.note).map(c=>`<div class="note" style="margin-top:5px"><b style="color:${TM_COL[c.club]||'var(--ink2)'}">${c.club}:</b> ${c.note}</div>`).join('');
-  el.innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Club</th><th>Full/n</th><th>Solid</th><th>Avg carry</th><th>All</th><th>Total</th><th>Flush</th><th>Spin</th><th>Attack</th>${hasDl?'<th>Dyn loft</th>':''}<th>Path</th>${hasF2p?'<th>Face·Path</th>':''}<th>Side</th></tr></thead><tbody>${rows}</tbody></table></div>`+tot+gap+scatter+
+  el.innerHTML=`<details class="tx-more"${(()=>{try{return localStorage.getItem('pe_tbl_open')==='1'?' open':''}catch(e){return''}})()}><summary><span class="tx-more-o">Show all-clubs table</span><span class="tx-more-c">Hide all-clubs table</span></summary><div style="overflow-x:auto"><table><thead><tr><th>Club</th><th>Full/n</th><th>Solid</th><th>Avg carry</th><th>All</th><th>Total</th><th>Flush</th><th>Spin</th><th>Attack</th>${hasDl?'<th>Dyn loft</th>':''}<th>Path</th>${hasF2p?'<th>Face·Path</th>':''}<th>Side</th></tr></thead><tbody>${rows}</tbody></table></div>`+tot+'</details>'+gap+scatter+
     (all?'':`<div style="margin-top:12px;padding:11px 13px;background:var(--panel2);border-radius:10px;" class="note">${s.summary}</div>`)+
     (notes?`<div style="margin-top:8px">${notes}</div>`:'');
 }
@@ -3386,6 +3409,7 @@ function txShapeName(sCol,cRow){const H=txHand();
   const curve=cRow===1?'':((cRow===0?-1:1)===H.draw?'draw':'fade');
   if(!start&&!curve)return'Straight';if(!start)return curve[0].toUpperCase()+curve.slice(1);if(!curve)return start;return start+' '+curve;}
 
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('tx-more')){try{localStorage.setItem('pe_tbl_open',t.open?'1':'0')}catch(_){}}},true);
 // bag order: driver, woods, hybrids, irons by number, PW, then wedges by loft
 function txBagRank(c){if(c==='Driver')return 0;let m=c.match(/^(\d+) Wood/);if(m)return 10+ +m[1];m=c.match(/^(\d+) Hybrid/);if(m)return 30+ +m[1];m=c.match(/^(\d+) Iron/);if(m)return 50+ +m[1];if(c==='PW')return 70;m=c.match(/^(\d+)°/);if(m)return 70+ +m[1];return 200;}
 function viewShots(){
@@ -3409,12 +3433,12 @@ function viewShots(){
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
   el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
   <div class="panel s12 tx-bag">
-    <div class="ch"><h3>My bag</h3><div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
-    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div></div>
+    <h3 class="tx-bagt">My bag</h3><div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
+    <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
     <div class="tx-bagin">
       <div class="tx-baglist" role="listbox" aria-label="Clubs">${clubs.map(c=>[c,txMed(P.by[c].filter(x=>x.full&&x.carry!=null).map(x=>x.carry))]).sort((a,b)=>txBagRank(a[0])-txBagRank(b[0])).map(([c])=>{const fc=P.by[c].filter(x=>x.full&&x.carry!=null),mc=txMed(fc.map(x=>x.carry));return`<button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>`;}).join('')}</div>
       <div class="tx-key">
-        <div class="tx-keyhd"><div><div class="tx-meta">${full.length} full${out?` · ${out} partial`:''}</div><h2>${st.club}</h2></div>${txHeroHead(st.club)}</div>
+        <div class="tx-keyhd">${txHeroHead(st.club)}<h2>${st.club}</h2><div class="tx-meta">${full.length} full shots${out?` · ${out} partial`:''}</div></div>
         <div class="tx-kgrid">
           ${tile('Carry',r0(carry),'m',q1!=null?`${r0(q1)}–${r0(q3)} mid`:'',tgt&&carry!=null?(carry>=tgt.tc-3?'ok':''):'')}
           ${tile('Total',r0(total),'m',total!=null&&carry!=null?`${r0(total-carry)} m roll`:'No totals')}
