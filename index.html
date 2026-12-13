@@ -1292,6 +1292,12 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tx-kimg::before{content:"";position:absolute;inset:-8px -4px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none}
 .tx-bag .tx-kimg .tx-hhead{position:relative!important;width:auto!important;max-width:128px!important;max-height:80px!important;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 @media (min-width:700px){.tx-kimg{width:170px;height:96px}.tx-bag .tx-kimg .tx-hhead{max-width:170px!important;max-height:96px!important}.tx-bag .tx-kname h2{font-size:40px!important}}
+/* phone: club bubbles stretch so the list runs exactly as tall as the boxes beside it */
+@media (max-width:699px){
+  .tx-bagin:not(.editing) .tx-baglist{align-self:stretch;display:flex;flex-direction:column;gap:6px}
+  .tx-bagin:not(.editing) .tx-bagrow{flex:1 1 0;display:flex;align-items:stretch;min-height:38px}
+  .tx-bagin:not(.editing) .tx-bagrow>button[data-club]{flex:1;height:auto!important;min-height:0}
+}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
