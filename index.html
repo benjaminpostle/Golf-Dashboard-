@@ -1053,6 +1053,26 @@ details.sess>summary p b{font-family:var(--mono);color:var(--accent)}
 @media (min-width:700px){.tx-bagin{grid-template-columns:160px minmax(0,1fr)}.tx-keyhd .tx-hhead{max-height:100px}}
 .tx-more{margin-top:4px}.tx-more>summary{list-style:none;display:flex;justify-content:center;cursor:pointer;margin:0 auto 8px;width:max-content;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);font:600 13px var(--font);color:var(--ink)}
 .tx-more>summary::-webkit-details-marker{display:none}.tx-more .tx-more-c{display:none}.tx-more[open] .tx-more-c{display:inline}.tx-more[open] .tx-more-o{display:none}
+/* My bag v3: fit + edit */
+.tx-baghd{position:relative;display:flex;justify-content:center;align-items:center;min-height:30px}
+.tx-bagedit{position:absolute;right:0;top:50%;transform:translateY(-50%);height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font:600 12px var(--font);cursor:pointer}
+.tx-bag .tx-ctl{margin:8px 0 0}
+.tx-bagin{margin-top:12px;align-items:start}
+.tx-bagrow{display:flex;gap:4px;align-items:center}.tx-bagrow>button[data-club]{flex:1;min-width:0}
+.tx-baglist{gap:4px}.tx-baglist button[data-club]{height:28px}
+.tx-baglist .tx-bagdel,.tx-bagdel{flex:none;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid color-mix(in srgb,var(--loss) 45%,transparent);background:color-mix(in srgb,var(--loss) 14%,transparent);color:var(--loss);font:600 15px/1 var(--font);cursor:pointer;padding:0}
+.tx-baglist.edit button[data-club] small{display:none}
+.tx-bagadd{display:flex;gap:8px;justify-content:center;margin-top:12px}.tx-bagadd .btn{height:36px;padding:0 14px}
+.tx-bagnote{text-align:center;margin:8px 0 0}
+.tx-key{gap:8px}
+.tx-keyhd .tx-hhead{max-height:56px}
+.tx-keyhd h2{font-size:22px;margin-top:4px}
+.tx-keyhd .tx-meta{font-size:10px}
+.tx-kgrid{gap:5px}
+.tx-kgrid .tx-tile{padding:6px 6px 5px;gap:0}
+.tx-kgrid .tx-tile b{font-size:17px}.tx-kgrid .tx-tile span{font-size:10.5px}.tx-kgrid .tx-tile em{font-size:10px}
+.tx-keyempty{align-items:center;justify-content:center;text-align:center;min-height:160px}.tx-keyempty h2{font:700 22px var(--head);margin:0}
+@media (min-width:700px){.tx-keyhd .tx-hhead{max-height:90px}.tx-kgrid .tx-tile{padding:9px 8px 8px}.tx-kgrid .tx-tile b{font-size:20px}}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -3575,13 +3595,35 @@ function txShapeName(sCol,cRow){const H=txHand();
   if(!start&&!curve)return'Straight';if(!start)return curve[0].toUpperCase()+curve.slice(1);if(!curve)return start;return start+' '+curve;}
 
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('tx-more')){try{localStorage.setItem('pe_tbl_open',t.open?'1':'0')}catch(_){}}},true);
+// My bag: clubs the player has removed (off) or added without data yet (add); stored per device
+let TX_BAG_EDIT=false;
+const TX_STD_CLUBS=['Driver','3 Wood','5 Wood','7 Wood','2 Hybrid','3 Hybrid','4 Hybrid','5 Hybrid','2 Iron','3 Iron','4 Iron','5 Iron','6 Iron','7 Iron','8 Iron','9 Iron','PW','46°','48°','50°','52°','54°','56°','58°','60°','62°'];
+function txBagPrefs(){try{const v=JSON.parse(localStorage.getItem('pe_bag_v1')||'{}');return{off:Array.isArray(v.off)?v.off:[],add:Array.isArray(v.add)?v.add:[]};}catch(e){return{off:[],add:[]};}}
+function txBagSave(b){try{localStorage.setItem('pe_bag_v1',JSON.stringify(b));}catch(e){}}
 // bag order: driver, woods, hybrids, irons by number, PW, then wedges by loft
 function txBagRank(c){if(c==='Driver')return 0;let m=c.match(/^(\d+) Wood/);if(m)return 10+ +m[1];m=c.match(/^(\d+) Hybrid/);if(m)return 30+ +m[1];m=c.match(/^(\d+) Iron/);if(m)return 50+ +m[1];if(c==='PW')return 70;m=c.match(/^(\d+)°/);if(m)return 70+ +m[1];return 200;}
 function viewShots(){
   const el=$id('tx-root');if(!el)return;
-  const st=txState(),P=txPool(),clubs=TM_BAG.filter(c=>P.by[c]&&P.by[c].length).concat(Object.keys(P.by).filter(c=>!TM_BAG.includes(c)));
-  if(!clubs.length){el.innerHTML='<div class="panel s12"><p class="note">No Trackman shots yet. Import a SwingSync CSV below.</p></div>';return;}
+  const st=txState(),P=txPool(),BG=txBagPrefs();
+  const dclubs=TM_BAG.filter(c=>P.by[c]&&P.by[c].length).concat(Object.keys(P.by).filter(c=>!TM_BAG.includes(c)&&P.by[c].length));
+  const clubs=[...new Set(dclubs.concat(BG.add))].filter(c=>!BG.off.includes(c)).sort((a,b)=>txBagRank(a)-txBagRank(b));
+  if(!dclubs.length&&!clubs.length){el.innerHTML='<div class="panel s12"><p class="note">No Trackman shots yet. Import a SwingSync CSV below.</p></div>';return;}
   if(!st.club||!clubs.includes(st.club))st.club=clubs.includes('7 Iron')?'7 Iron':clubs[0];
+  const nShots=c=>(P.by[c]||[]).filter(x=>x.full&&x.carry!=null);
+  const bagList=`<div class="tx-baglist${TX_BAG_EDIT?' edit':''}" role="listbox" aria-label="Clubs">${clubs.map(c=>{const mc=txMed(nShots(c).map(x=>x.carry));return`<div class="tx-bagrow"><button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>${TX_BAG_EDIT?`<button class="tx-bagdel" data-del="${c}" aria-label="Remove ${c}">×</button>`:''}</div>`;}).join('')}</div>`;
+  const addable=TX_STD_CLUBS.concat(dclubs).filter((c,i,a)=>a.indexOf(c)===i&&!clubs.includes(c)).sort((a,b)=>txBagRank(a)-txBagRank(b));
+  const bagEdit=TX_BAG_EDIT?`<div class="tx-bagadd"><select class="minisel" id="tx-addsel" aria-label="Club to add">${addable.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn" id="tx-addbtn"${addable.length?'':' disabled'}>Add club</button></div><p class="note tx-bagnote">Removing a club only hides it here. Its shots are kept, and adding it back brings them back.</p>`:'';
+  const bagHead=`<div class="tx-baghd"><h3 class="tx-bagt">My bag</h3><button class="tx-bagedit" id="tx-bagedit">${TX_BAG_EDIT?'Done':'Edit'}</button></div>`;
+  const wireBag=()=>{
+    el.querySelectorAll('.tx-baglist [data-club],[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
+    el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const c=b.dataset.del,B=txBagPrefs();if(B.add.includes(c))B.add=B.add.filter(x=>x!==c);if(dclubs.includes(c)&&!B.off.includes(c))B.off.push(c);txBagSave(B);viewShots();});
+    const eb=$id('tx-bagedit');if(eb)eb.onclick=()=>{TX_BAG_EDIT=!TX_BAG_EDIT;viewShots();};
+    const ab=$id('tx-addbtn');if(ab)ab.onclick=()=>{const c=$id('tx-addsel').value;if(!c)return;const B=txBagPrefs();B.off=B.off.filter(x=>x!==c);if(!dclubs.includes(c)&&!B.add.includes(c))B.add.push(c);txBagSave(B);st.club=c;st.sess='all';txSave(st);viewShots();};
+  };
+  if(!clubs.length||!nShots(st.club).length&&!(P.by[st.club]||[]).length){
+    el.innerHTML=`<div class="panel s12 tx-bag">${bagHead}<div class="tx-bagin">${bagList}<div class="tx-key tx-keyempty">${clubs.length?`<h2>${st.club}</h2><p class="note">No shots with this club yet. Import a SwingSync session with it and its numbers show here.</p>`:'<p class="note">Your bag is empty. Tap Edit to add clubs.</p>'}</div></div>${bagEdit}</div>`;
+    wireBag();return;
+  }
   const allShots=P.by[st.club];
   const sessForClub=[...new Set(allShots.map(x=>x.rank))].sort((a,b)=>a-b).map(r=>P.sessions[r]);
   if(st.sess!=='all'&&!sessForClub.some(s=>String(s.i)===String(st.sess)))st.sess='all';
@@ -3598,10 +3640,10 @@ function viewShots(){
   const sessName=st.sess==='all'?'All sessions':(P.sessions.find(s=>String(s.i)===String(st.sess))||{}).date;
   el.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="tx-ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3e7e5"/><stop offset="1" stop-color="#a9b1ad"/></radialGradient></defs></svg>
   <div class="panel s12 tx-bag">
-    <h3 class="tx-bagt">My bag</h3><div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
+    ${bagHead}<div class="tx-ctl"><select class="minisel" id="tx-sess" aria-label="Sessions"><option value="all">All sessions</option>${sessForClub.map(s=>`<option value="${s.i}"${String(s.i)===String(st.sess)?' selected':''}>${s.date}</option>`).join('')}</select>
     <span class="cm-vt"><button data-y="carry" class="${ySel==='carry'?'on':''}">Carry</button><button data-y="total" class="${ySel==='total'?'on':''}">Total</button></span></div>
     <div class="tx-bagin">
-      <div class="tx-baglist" role="listbox" aria-label="Clubs">${clubs.map(c=>[c,txMed(P.by[c].filter(x=>x.full&&x.carry!=null).map(x=>x.carry))]).sort((a,b)=>txBagRank(a[0])-txBagRank(b[0])).map(([c])=>{const fc=P.by[c].filter(x=>x.full&&x.carry!=null),mc=txMed(fc.map(x=>x.carry));return`<button role="option" aria-selected="${c===st.club}" class="${c===st.club?'on':''}" data-club="${c}"><b>${c}</b><small>${mc!=null?Math.round(mc)+' m':'–'}</small></button>`;}).join('')}</div>
+      ${bagList}
       <div class="tx-key">
         <div class="tx-keyhd">${txHeroHead(st.club)}<h2>${st.club}</h2><div class="tx-meta">${full.length} full shots${out?` · ${out} partial`:''}</div></div>
         <div class="tx-kgrid">
@@ -3614,9 +3656,9 @@ function viewShots(){
           ${tile('Peak',r0(ht),'m','')}
           ${tile('Attack',aa!=null?(aa>0?'+':'')+r1(aa):'–','°',tgt?`Target ${tgt.aa[0]} to ${tgt.aa[1]}`:'',tgt&&aa!=null?(aa>=tgt.aa[0]&&aa<=tgt.aa[1]?'ok':'warn'):'')}
         </div>
-        ${carry!=null?`<p class="tx-ksum">Median carry <b>${r0(carry)} m</b>, landing ${txLR(side)}${sideSD!=null?`, spread <b>±${r0(sideSD)} m</b>`:''}.${st.sess==='all'?' Newest session in lime below.':''}</p>`:''}
       </div>
     </div>
+    ${bagEdit}
   </div>
   <div class="panel s12" id="tx-trend"></div>
   <div class="panel s6" id="tx-disp"></div>
@@ -3635,7 +3677,7 @@ function viewShots(){
   run('side',()=>txSideView(full));run('top',()=>txTopView(full));run('face',()=>txFace(full));run('low',()=>txLow(full,aa));
   run('time',()=>txTime(allShots,tgt));run('cmp',()=>txCompare(allShots,P));run('gap',()=>txGapping(st.club));
   // wiring
-  el.querySelectorAll('.tx-baglist button,[data-gclub]').forEach(b=>b.onclick=()=>{st.club=b.dataset.club||b.dataset.gclub;st.sess='all';txSave(st);viewShots();});
+  wireBag();
   $id('tx-sess').onchange=e=>{st.sess=e.target.value;txSave(st);viewShots();};
   el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{st.y=b.dataset.y;txSave(st);viewShots();});
 }
