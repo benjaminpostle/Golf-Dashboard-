@@ -944,6 +944,51 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .eyebrow{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .panel{border-radius:var(--r);border:1px solid var(--line)}
 .panel .ch h3{font-family:var(--head)}
+/* ===== Round entry · premium dashboard style (matches design/mockups/01-home.html) ===== */
+#ar-modal{background:var(--bg);border:1px solid var(--line)}
+#ar-modal .ar-head{border-bottom:1px solid var(--line);padding-bottom:12px}
+#ar-modal .ar-title{font:600 22px/1.1 var(--head);letter-spacing:-.035em;display:flex;flex-direction:column;gap:4px}
+#ar-modal .ar-title::before{content:"Round entry";font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+#ar-modal .ar-icon{border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+/* course drawing behind the hole is gone: the screen is data, not decoration */
+.ar-holebg{display:none!important}
+/* hole header: big mono number in an outlined ring, meta as an eyebrow */
+.ar-ring{background:none!important;box-shadow:none!important}
+.ar-holebadge{width:auto!important;height:auto!important;min-width:76px;padding:8px 14px;border-radius:14px!important;background:var(--panel)!important;border:1px solid var(--accent-line)!important;color:var(--ink)!important;font:600 34px/1 var(--mono)!important;letter-spacing:-.05em;box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+.ar-holebadge::before{content:"HOLE";display:block;font:600 9px var(--mono);letter-spacing:.16em;color:var(--accent);margin-bottom:4px}
+.ar-holemeta{font:600 10.5px var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)!important}
+.ar-strip>*{border-radius:3px!important}
+.rs-detchip{border-radius:999px!important;border:1px solid var(--line)!important;background:var(--panel)!important;font:500 11.5px var(--font)!important;color:var(--ink2)!important}
+#ar-mode{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+/* cards */
+#ar-modal .ar-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.19)}
+#ar-modal .ar-lbl,#ar-modal .rs-lbl{font:600 10px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)!important;text-align:left!important;margin-bottom:10px}
+#ar-modal .ar-sub,#ar-modal .ar-hint,#ar-modal .rs-hint{font-size:11px;color:var(--ink3)}
+/* score buttons: outlined chips, mono numbers; selected = lime outline + tint */
+#ar-scores button{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--ink)!important}
+#ar-scores button b,#ar-scores button{font-family:var(--mono)}
+#ar-scores button.on,#ar-scores button.sel,#ar-scores button[aria-pressed="true"]{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+.ar-sv{font:600 30px var(--mono)!important;letter-spacing:-.05em}
+.ar-sum{font:500 11px var(--mono)!important;color:var(--ink3)}.ar-sum b{color:var(--ink);font-weight:600}
+/* chips and fairway / putt buttons */
+#ar-modal .ar-chip,#ar-modal .fwb,#ar-putts button,#ar-modal .rs-quick .ar-chip{background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:9px!important;color:var(--ink2)!important;font-family:var(--mono)!important;box-shadow:none!important}
+#ar-modal .ar-chip.on,#ar-modal .ar-chip.sel,#ar-modal .fwb.on,#ar-modal .fwb.sel,#ar-putts button.on,#ar-putts button.sel{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+#ar-modal .fwb.hit{border-color:var(--accent-line)!important}
+#ar-modal .circ{background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}
+#ar-modal .circ.on,#ar-modal .circ.sel{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+.ar-num{font-family:var(--mono)!important}
+/* footer: lime primary, outlined secondary */
+#ar-modal .ar-foot{border-top:1px solid var(--line);background:rgba(16,21,17,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#ar-modal .ar-foot .askbtn:not(.ghost){background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:10px!important;font:600 14px var(--font)!important}
+#ar-modal .ar-foot .askbtn.ghost{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+/* basics step */
+.rs-hero .rs-kicker{font:600 10px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase}
+.rs-date{font-family:var(--head)!important;letter-spacing:-.035em}
+.rs-tee{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+.rs-tee.on,.rs-tee.sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.rs-go{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:12px!important}
+#ar-modal .seg{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#ar-modal .seg button.on{background:var(--panel3);color:var(--ink)}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
