@@ -2126,8 +2126,8 @@ function tmAll(){
    Face and path are stored in target terms (+ = right). Benny is left-handed: closed face / in-to-out path point left for a righty, right for a lefty. */
 const TM_KEY='pe_trackman_v1',TM_HAND='L';
 const TM_BAG=['Driver','3 Wood','5 Wood','4 Hybrid','2 Iron','3 Iron','4 Iron','5 Iron','6 Iron','7 Iron','8 Iron','9 Iron','PW','48°','52°','56°','60°'];
-// SwingSync wedge names: Approach = 48°, Gap = 52°, Sand = 56°, Lob = 60°
-const TM_MAP0={'Pitching Wedge':'PW','Approach Wedge':'48°','Gap Wedge':'52°','Sand Wedge':'56°','Lob Wedge':'60°','AW':'48°','GW':'52°','SW':'56°','LW':'60°','3 Hybrid':'4 Hybrid','4 Hybrid':'4 Hybrid'};
+// SwingSync wedge names: Gap = 52°, Sand = 56°. The 48° is logged as Lob Wedge (Trackman has no 48 button); Approach is also 48°
+const TM_MAP0={'Pitching Wedge':'PW','Approach Wedge':'48°','Gap Wedge':'52°','Sand Wedge':'56°','Lob Wedge':'48°','AW':'48°','GW':'52°','SW':'56°','LW':'48°','3 Hybrid':'4 Hybrid','4 Hybrid':'4 Hybrid'};
 const TM_SMASH={'Driver':1.40,'3 Wood':1.38,'5 Wood':1.37,'4 Hybrid':1.33,'2 Iron':1.30,'3 Iron':1.30,'4 Iron':1.30,'5 Iron':1.27,'6 Iron':1.25,'7 Iron':1.23,'8 Iron':1.24,'9 Iron':1.20,'PW':1.15,'48°':1.08,'52°':1.03,'56°':0.97,'60°':0.95};
 function tmImpState(){const s=store.get(TM_KEY,null)||{};return{sessions:s.sessions||[],del:s.del||[],map:s.map||{}};}
 function tmCsvRows(t){const out=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}else if(c==='"')q=true;else if(c===','){row.push(cur);cur='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);out.push(row);row=[];cur='';}else cur+=c;}if(cur||row.length){row.push(cur);out.push(row);}return out.filter(r=>r.some(x=>x.trim()!==''));}
@@ -2187,7 +2187,7 @@ function tmMergeImported(){
 function tmOpenImport(text){
   let parsed;try{parsed=tmParseCsv(text);}catch(e){toast(e.message);return;}
   const parts=tmSplit(parsed);if(parts.length>1){tmOpenMulti(parts);return;}parsed=parts[0];
-  const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='48°')delete st.map['Lob Wedge']; // old wrong default
+  const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='60°')delete st.map['Lob Wedge'];
   const map=Object.assign({},TM_MAP0,st.map),groups={};
   parsed.shots.forEach(s=>{(groups[s.club]=groups[s.club]||[]).push(s.x);});
   Object.keys(groups).forEach(c=>{if(!map[c])map[c]=TM_BAG.includes(c)?c:'Skip';});
@@ -2211,7 +2211,7 @@ function tmOpenImport(text){
   };draw();
 }
 function tmOpenMulti(parts){
-  const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='48°')delete st.map['Lob Wedge'];
+  const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='60°')delete st.map['Lob Wedge'];
   const map=Object.assign({},TM_MAP0,st.map),groups={};
   parts.forEach(p=>p.shots.forEach(s=>{(groups[s.club]=groups[s.club]||[]).push(s.x);}));
   Object.keys(groups).forEach(c=>{if(!map[c])map[c]=TM_BAG.includes(c)?c:'Skip';});
