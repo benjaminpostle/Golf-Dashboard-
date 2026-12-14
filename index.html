@@ -439,6 +439,25 @@ select.inp{padding-right:28px;}
 .drill.done{background:color-mix(in srgb,var(--good) 5%,transparent);}
 .logrow{display:flex;gap:6px;align-items:center;}
 .logrow .inp{width:70px;text-align:center;min-height:36px;}
+.shotrow{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:11.5px;font-weight:600;color:var(--ink3);margin-top:6px;}
+.shotrow .inp{width:118px;min-height:36px;text-align:center;font-family:var(--mono);}
+.shotrow span small{display:block;font-weight:500;}
+.tr-shots{justify-content:space-between;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;}
+.dtm-wrap{grid-column:1/-1;}
+.dtm-when{font-size:11.5px;color:var(--ink3);margin:2px 0 4px;}
+.dtm{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--fill-2);}
+.dtm-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;}
+.dtm-h b{font-size:13px;}
+.dtm-h span{font-size:12px;color:var(--ink3);}
+.dtm-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px;}
+@media (max-width:600px){.dtm-g{grid-template-columns:repeat(3,minmax(0,1fr));}.shotrow{justify-content:flex-start;}}
+.dtm-t span{display:block;font-size:11px;color:var(--ink3);font-weight:600;}
+.dtm-t b{display:block;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.dtm-t small{font-family:var(--mono);font-size:11px;color:var(--ink3);}
+.dtm-sc{font-size:12.5px;margin:8px 0 0;}
+.dtm-l summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--ink3);margin-top:8px;}
+.dtm-l .tbl td,.dtm-l .tbl th{padding:6px 7px;font-size:12px;}
+.dtm-l tr.mute td{color:var(--ink3);}
 .spark{display:block;width:96px!important;height:30px!important;}
 .habit{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;color:var(--ink);font:inherit;}
 .habit .bx{flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--panel3);color:var(--accent-ink);}
@@ -2081,7 +2100,7 @@ function tmClassify(s){
   return Object.entries(s.shots).map(([club,sh])=>{
     const mcs=tmMed(sh.map(x=>x[0])),mbs=tmMed(sh.map(x=>x[2]));
     return{club,shots:sh.map(x=>{const full=x[14]===1?false:x[0]!=null?x[0]>=0.8*mcs:x[2]>=0.6*mbs;const solid=full&&x[6]!=null&&x[6]>=s.smashMin[club]&&!(x[13]!=null&&x[13]<7);
-      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,face:x[11]??null,launch:x[13]??null,impX:x[15]??null,impY:x[16]??null,lowPt:x[17]??null,curve:x[18]??null,hla:x[19]??null,cls:x[20]??null,part:x[14]===1,full,solid,date:s.date};})};
+      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,face:x[11]??null,launch:x[13]??null,impX:x[15]??null,impY:x[16]??null,lowPt:x[17]??null,curve:x[18]??null,hla:x[19]??null,cls:x[20]??null,num:x[21]??null,tsec:x[22]??null,part:x[14]===1,full,solid,date:s.date};})};
   });
 }
 function tmAgg(club,shots,extra){
@@ -2152,7 +2171,7 @@ function tmParseCsv(text){
     const cs=get(r,'club speed',spd),bs=get(r,'ball speed',spd);let sm=get(r,'smash factor');if(sm==null&&cs&&bs)sm=bs/cs;
     const fc=face(r,'face to target'),pa=path(r,'club path');let f2p=face(r,'face to path');if(f2p==null&&fc!=null&&pa!=null)f2p=fc-pa;
     const est=/estimated/i.test(r[col('club speed source')]||'');
-    shots.push({club,x:[est?null:r1(cs),est?null:r1(get(r,'angle of attack')),r1(bs),Math.round(get(r,'backspin')??get(r,'spin rate')??0)||null,r1(carry),r1(lr(r,'offline')??lr(r,'side')),est?null:r2(sm),r1(get(r,'peak height',dst)),est?null:r1(pa),est?null:r1(f2p),est?null:r1(get(r,'dynamic loft')),est?null:r1(fc),r1(get(r,'total',dst)),r1(get(r,'vertical launch angle')??get(r,'launch angle')),0,r1(imp(r,'face impact x','toe','heel')),r1(imp(r,'face impact y','high','low')),r1(low(r)),r1(lr(r,'curve')),r1(lr(r,'horizontal launch angle')),(col('classification')>=0?String(r[col('classification')]||'').trim():'')||null],t:d?Date.parse(d):null});
+    shots.push({club,x:[est?null:r1(cs),est?null:r1(get(r,'angle of attack')),r1(bs),Math.round(get(r,'backspin')??get(r,'spin rate')??0)||null,r1(carry),r1(lr(r,'offline')??lr(r,'side')),est?null:r2(sm),r1(get(r,'peak height',dst)),est?null:r1(pa),est?null:r1(f2p),est?null:r1(get(r,'dynamic loft')),est?null:r1(fc),r1(get(r,'total',dst)),r1(get(r,'vertical launch angle')??get(r,'launch angle')),0,r1(imp(r,'face impact x','toe','heel')),r1(imp(r,'face impact y','high','low')),r1(low(r)),r1(lr(r,'curve')),r1(lr(r,'horizontal launch angle')),(col('classification')>=0?String(r[col('classification')]||'').trim():'')||null,get(r,'shot number')??shots.length+1,d&&!isNaN(Date.parse(d))?Math.round(Date.parse(d)/1000):null],t:d?Date.parse(d):null});
   });
   if(!shots.length)throw new Error('No shots found in that file');
   const when=first?new Date(first):new Date();
@@ -4459,18 +4478,18 @@ function trSetup(){
     $id('tr-go').onclick=()=>{TR={date:todayIso(),started:true,t0:Date.now(),where:trPick.where,plan:b.plan.filter(id=>on.has(id)),i:0,res:{}};trSaveState();trRender();};
   };draw();
 }
-function trUpsert(id,score){
+function trUpsert(id,score,shots){
   const s=prState(),r=TR.res[id],d=drillCfg(s,DRILLS.find(x=>x.id===id));
   if(r&&r.t){const i=s.log.findIndex(l=>l.t===r.t&&l.id===id);if(i>=0)s.log.splice(i,1);}
   if(score==null){delete TR.res[id];}
-  else{const t=r&&r.t||Date.now();s.log.push({id,date:TR.date,score,max:d.max,t});TR.res[id]={score,t,max:d.max};}
+  else{const t=r&&r.t||Date.now(),e={id,date:TR.date,score,max:d.max,t};if(shots)e.shots=shots;s.log.push(e);TR.res[id]={score,t,max:d.max,shots:shots||undefined};}
   prSave(s);trSaveState();
 }
 function trRender(){
   if(TR.i>=TR.plan.length)return trSummary();
   const st=prState(),id=TR.plan[TR.i],d=drillCfg(st,DRILLS.find(x=>x.id===id)),S=SESS[d.s],why=practiceInsights().why[id];
   const logs=st.log.filter(l=>l.id===id&&!(TR.res[id]&&l.t===TR.res[id].t)),sc=logs.map(l=>normScore(l,d.max)),best=sc.length?Math.max(...sc):null,last=logs[logs.length-1];
-  let v=TR.res[id]?TR.res[id].score:null;
+  let v=TR.res[id]?TR.res[id].score:null,shv=TR.res[id]&&TR.res[id].shots||'';
   $id('tr-title').textContent=TR_WHERE[TR.where]?TR_WHERE[TR.where].name:'Training';
   const draw=()=>{
     $id('tr-body').innerHTML=`<div class="tr-top"><span>Drill ${TR.i+1} of ${TR.plan.length}</span><span class="sp"></span><span>⏱ <b id="tr-clock">${trElapsed()}</b></span></div>
@@ -4482,13 +4501,14 @@ function trRender(){
     <div class="ar-card"><div class="tr-val"><b>${v==null?'–':v}</b><small>${v==null?`score out of ${d.max}`:v>=d.target?'target hit':`${d.target-v} short of target`}</small></div>
     ${d.max<=20?`<div class="ar-scores">${[...Array(d.max+1)].map((_,n)=>`<button data-v="${n}" class="${n===v?'on':''} ${n===d.target?'tgt':''}"><b>${n}</b><small>${n===d.target?'target':n===d.max?'all':'&nbsp;'}</small></button>`).join('')}</div>`
       :`<div class="ar-stepper"><button class="circ dim" data-step="-1" aria-label="One less">−</button><button class="circ big" data-step="1" aria-label="One more">+</button></div>`}
-    </div>
+    </div>${isTmDrill(d)?`<label class="shotrow tr-shots"><span>Trackman shot numbers<small>From the shot list, e.g. 13–24. Optional.</small></span><input class="inp" id="tr-shotin" inputmode="text" autocomplete="off" placeholder="13–24" value="${esc(shv||'')}"></label>`:''}
     <div class="tr-foot"><button class="btn" id="tr-back" ${TR.i?'':'disabled'} aria-label="Previous drill">←</button><button class="btn" id="tr-skip">Skip</button><button class="askbtn" id="tr-next" ${v==null?'disabled':''}>${TR.i===TR.plan.length-1?'Finish':'Next drill'} ▸</button></div>`;
     $id('tr-body').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=+b.dataset.v;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}draw();});
     $id('tr-body').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{v=Math.max(0,Math.min(d.max,(v==null?0:v)+ +b.dataset.step));draw();});
     $id('tr-back').onclick=()=>{TR.i=Math.max(0,TR.i-1);trSaveState();trRender();};
     $id('tr-skip').onclick=()=>{if(TR.res[id])trUpsert(id,null);TR.i++;trSaveState();trRender();};
-    $id('tr-next').onclick=()=>{trUpsert(id,v);toast(`${d.name}: ${v} of ${d.max} logged`);TR.i++;trSaveState();trRender();$id('tr-modal').scrollTop=0;};
+    {const si=$id('tr-shotin');if(si)si.oninput=()=>{shv=si.value;};}
+    $id('tr-next').onclick=()=>{const sv=String(shv||'').trim();if(sv&&!shotSet(sv).size){toast('Shots like 13–24, or 3, 5, 9');return;}trUpsert(id,v,sv?shotTxt(sv):null);toast(`${d.name}: ${v} of ${d.max} logged`);TR.i++;trSaveState();trRender();$id('tr-modal').scrollTop=0;};
   };draw();
 }
 function trSummary(){
@@ -4502,6 +4522,43 @@ function trSummary(){
     <div class="tr-foot"><button class="btn" id="tr-edit">← Edit</button><button class="askbtn" id="tr-done">Done</button></div>`;
   $id('tr-edit').onclick=()=>{TR.i=Math.max(0,TR.plan.length-1);trRender();};
   $id('tr-done').onclick=()=>{TR=null;trSaveState();closeTraining();toast('Session saved');};
+}
+/* ---------- Trackman shots for a drill: enter the shot numbers (from the SwingSync / Trackman shot list) when you log a range drill ---------- */
+const TM_DRILL_SESS=['C','F'];
+const isTmDrill=d=>TM_DRILL_SESS.includes(d.s);
+function shotSet(txt){const out=new Set();String(txt||'').split(/[,\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);if(!m)return;let a=+m[1],b=m[2]!=null?+m[2]:a;if(b<a)[a,b]=[b,a];for(let n=a;n<=Math.min(b,a+300);n++)out.add(n);});return out;}
+function shotTxt(txt){return String(txt||'').trim().replace(/\s*[-–]\s*/g,'–').replace(/\s*,\s*/g,', ');}
+function bneDate(iso){try{return new Date(iso).toLocaleDateString('en-CA',{timeZone:'Australia/Brisbane'});}catch(e){return null;}}
+// the Trackman session(s) from the day a drill was logged; numbered shots only (sessions imported before shot numbers were kept have none)
+function drillTm(l){
+  if(!l||!l.shots||typeof RANGE==='undefined')return null;const want=shotSet(l.shots);if(!want.size)return null;
+  const day=RANGE.filter(s=>s.shots&&s.iso&&bneDate(s.iso)===l.date);if(!day.length)return{want,shots:[],none:'nosess'};
+  const numbered=day.filter(s=>Object.values(s.shots).some(a=>a.some(x=>x[21]!=null)));if(!numbered.length)return{want,shots:[],none:'nonum',sess:day[0]};
+  const sess=l.tmS&&numbered.find(s=>s.id===l.tmS)||numbered[0];
+  const shots=tmClassify(sess).flatMap(c=>c.shots.map(x=>Object.assign({club:c.club},x))).filter(x=>x.num!=null&&want.has(x.num)).sort((a,b)=>a.num-b.num);
+  return{want,shots,sess};
+}
+// a count the drill's own rule allows Trackman to score; null where the rule needs something Trackman can't see (a called target, a divot)
+const TM_RULE={
+  face:{t:'face between 3° left and 1° right',f:x=>x.face!=null?x.face>=-3&&x.face<=1:null},
+  strike:{t:'within 10 mm of centre, smash 1.20+',f:x=>x.impX!=null&&x.smash!=null?Math.abs(x.impX)<=10&&x.smash>=1.2:null},
+  driver:{t:'finishes within 15 m of the line',f:x=>x.side!=null?Math.abs(x.side)<=15:null},
+  tighttee:{t:'finishes within 12.5 m of the line',f:x=>x.side!=null?Math.abs(x.side)<=12.5:null}
+};
+function drillTmScore(d,T){const R=TM_RULE[d.id];if(!R||!T||!T.shots.length)return null;const v=T.shots.map(R.f).filter(x=>x!=null);return v.length?{n:v.filter(Boolean).length,of:v.length,t:R.t}:null;}
+function drillTmHtml(d,l){
+  const T=drillTm(l);if(!T)return'';
+  if(T.none==='nosess')return`<div class="dtm"><div class="dtm-h"><b>Trackman shots ${esc(shotTxt(l.shots))}</b><span>No Trackman session imported for ${esc(fmtD(l.date))} yet. Import it and these shots link up.</span></div></div>`;
+  if(T.none==='nonum')return`<div class="dtm"><div class="dtm-h"><b>Trackman shots ${esc(shotTxt(l.shots))}</b><span>The ${esc(T.sess.date)} session was imported before shot numbers were kept. Import the CSV again to link them.</span></div></div>`;
+  const sh=T.shots;if(!sh.length)return`<div class="dtm"><div class="dtm-h"><b>Trackman shots ${esc(shotTxt(l.shots))}</b><span>None of those numbers are in the ${esc(T.sess.date)} session.</span></div></div>`;
+  const md=k=>{const v=sh.map(x=>x[k]).filter(x=>x!=null).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null;},sdv=k=>{const v=sh.map(x=>x[k]).filter(x=>x!=null);return v.length>1?sd(v):null;};
+  const lr=v=>v==null?'–':Math.abs(v)<0.5?'on line':`${Math.round(Math.abs(v))} m ${v<0?'L':'R'}`,deg=v=>v==null?'–':Math.abs(v)<0.05?'square':`${Math.abs(v).toFixed(1)}° ${v<0?'L':'R'}`,f2p=v=>v==null?'–':Math.abs(v)<0.05?'square':`${Math.abs(v).toFixed(1)}° ${(v>0)===(TM_HAND==='L')?'closed':'open'}`,imp=v=>v==null?'–':Math.abs(v)<1?'centre':`${Math.round(Math.abs(v))} mm ${v<0?'heel':'toe'}`;
+  const clubs=[...new Set(sh.map(x=>x.club))],miss=[...T.want].filter(n=>!sh.some(x=>x.num===n)),sc=drillTmScore(d,T),solid=sh.filter(x=>x.solid).length;
+  const tile=(k,v,sub)=>`<div class="dtm-t"><span>${k}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  return`<div class="dtm"><div class="dtm-h"><b>Trackman shots ${esc(shotTxt(l.shots))}</b><span>${esc(T.sess.date)} · ${sh.length} shot${sh.length===1?'':'s'} · ${esc(clubs.map(c=>typeof txShort==='function'?txShort(c):c).join(', '))}${miss.length?` · ${miss.length} number${miss.length===1?'':'s'} not found`:''}</span></div>
+    <div class="dtm-g">${tile('Carry',md('carry')!=null?Math.round(md('carry'))+' m':'–',sdv('carry')!=null?'±'+Math.round(sdv('carry')):'')}${tile('Finish',lr(md('side')),sdv('side')!=null?'±'+Math.round(sdv('side'))+' m':'')}${tile('Face',deg(md('face')),sdv('face')!=null?'±'+sdv('face').toFixed(1):'')}${tile('Face to path',f2p(md('f2p')),'')}${tile('Strike',imp(md('impX')),'')}${tile('Solid',`${solid}/${sh.length}`,'')}</div>
+    ${sc?`<p class="dtm-sc">Trackman counts <b>${sc.n} of ${sc.of}</b> (${esc(sc.t)})${l.score!=null?`; you logged ${l.score}/${l.max||d.max}`:''}.</p>`:''}
+    <details class="dtm-l"><summary>Shot list</summary><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Club</th><th>Carry</th><th>Finish</th><th>Face</th><th>F to P</th><th>Strike</th><th>Smash</th><th></th></tr></thead><tbody>${sh.map(x=>`<tr${x.solid?'':' class="mute"'}><td>${x.num}</td><td>${esc(typeof txShort==='function'?txShort(x.club):x.club)}</td><td>${x.carry!=null?Math.round(x.carry):'–'}</td><td>${lr(x.side)}</td><td>${deg(x.face)}</td><td>${f2p(x.f2p)}</td><td>${imp(x.impX)}</td><td>${x.smash!=null?x.smash.toFixed(2):'–'}</td><td>${esc(x.cls||'')}</td></tr>`).join('')}</tbody></table></div><p class="note">Face and finish are left or right of the target line; face to path says whether the face was closed or open to the swing. Greyed rows weren't solid strikes.</p></details></div>`;
 }
 function prOpen(raw){try{const v=JSON.parse(localStorage.getItem('pe_prac_open'));return raw?v:(Array.isArray(v)?v:[]);}catch(e){return raw?null:[];}}
 function renderPractice(){
@@ -4533,13 +4590,15 @@ function renderPractice(){
       return `<div class="drill ${tl.length?'done':''}"><div style="min-width:0"><h4>${d.name}${ins.focus.includes(d.id)?'<span class="chip acc">Focus</span>':''}</h4><div class="how">${d.how}</div>${d.id==='callshot'?`<div class="callrow"><button class="btn sm" data-callshot>Call a shot</button><b class="callout" id="call-out"></b></div>`:''}${ins.why[d.id]?`<div class="why">${ins.why[d.id]}</div>`:''}
         <div class="meta"><label class="chip reps">Reps <select class="repsel" data-reps="${d.id}" aria-label="${d.name} reps">${repOptions(d0).map(n=>`<option value="${n}" ${n===d.max?'selected':''}>${n}</option>`).join('')}</select></label><span class="chip">Target ${d.target} of ${d.max}</span>${best!=null?`<span class="chip ${best>=d.target?'good':''}">Best ${best}</span>`:''}${logs.length?`<span class="chip">${logs.length} logged</span>`:''}</div></div>
         <div class="act"><div class="last">${last?`Last <b>${last.score}/${last.max||d.max}</b><br>${last.date===today?'today':fmtD(last.date)}`:'Not logged yet'}</div>${sparkSvg(sc.slice(-10),d.max,d.target)}
-        <div class="logrow"><label for="log-${d.id}" style="position:absolute;left:-9999px">${d.name} score</label><input class="inp" id="log-${d.id}" type="number" inputmode="numeric" min="0" max="${d.max}" placeholder="/${d.max}" data-d="${d.id}"><button class="btn sm pri" data-log="${d.id}">Log</button></div>${tl.length?`<button class="btn sm ghost" data-undo="${d.id}">Undo today</button>`:''}</div></div>`;}).join('')}</details>`;}).join('');
+        <div class="logrow"><label for="log-${d.id}" style="position:absolute;left:-9999px">${d.name} score</label><input class="inp" id="log-${d.id}" type="number" inputmode="numeric" min="0" max="${d.max}" placeholder="/${d.max}" data-d="${d.id}"><button class="btn sm pri" data-log="${d.id}">Log</button></div>${isTmDrill(d)?`<label class="shotrow"><span>Trackman shots</span><input class="inp" id="shots-${d.id}" data-shots="${d.id}" inputmode="text" autocomplete="off" placeholder="e.g. 13–24" value="${tl.length&&tl[tl.length-1].shots?esc(shotTxt(tl[tl.length-1].shots)):''}"></label>`:''}${tl.length?`<button class="btn sm ghost" data-undo="${d.id}">Undo today</button>`:''}</div>${isTmDrill(d)?(()=>{const lt=[...logs].reverse().find(l=>l.shots);return lt?`<div class="dtm-wrap">${lt.date!==today?`<div class="dtm-when">Last with shots: ${esc(fmtD(lt.date))}</div>`:''}${drillTmHtml(d,lt)}</div>`:'';})():''}</div>`;}).join('')}</details>`;}).join('');
   $id('pr-sessions').querySelectorAll('details[data-sess]').forEach(d=>d.addEventListener('toggle',()=>{const o=[...$id('pr-sessions').querySelectorAll('details[data-sess]')].filter(x=>x.open).map(x=>x.dataset.sess);try{localStorage.setItem('pe_prac_open',JSON.stringify(o));}catch(e){}}));
-  const logIt=id=>{const d=drillCfg(prState(),DRILLS.find(x=>x.id===id)),inp=$id('log-'+id),v=parseInt(inp.value,10);if(isNaN(v)||v<0||v>d.max){inp.focus();inp.style.borderColor='var(--loss)';toast(`Enter a score from 0 to ${d.max}`);return;}const s=prState();s.log.push({id,date:today,score:v,max:d.max,t:Date.now()});prSave(s);renderPractice();toast(`${d.name}: ${v} of ${d.max} logged`);};
+  const logIt=id=>{const d=drillCfg(prState(),DRILLS.find(x=>x.id===id)),inp=$id('log-'+id),v=parseInt(inp.value,10);if(isNaN(v)||v<0||v>d.max){inp.focus();inp.style.borderColor='var(--loss)';toast(`Enter a score from 0 to ${d.max}`);return;}const s=prState(),si=$id('shots-'+id),sv=si?si.value.trim():'',e={id,date:today,score:v,max:d.max,t:Date.now()};if(sv){if(!shotSet(sv).size){si.focus();si.style.borderColor='var(--loss)';toast('Shots like 13–24, or 3, 5, 9');return;}e.shots=shotTxt(sv);}s.log.push(e);prSave(s);renderPractice();toast(`${d.name}: ${v} of ${d.max} logged${e.shots?' · shots '+e.shots:''}`);};
   $id('pr-sessions').querySelectorAll('[data-reps]').forEach(sel=>sel.onchange=()=>{const s=prState(),d=DRILLS.find(x=>x.id===sel.dataset.reps),n=+sel.value;s.cfg.reps=Object.assign({},s.cfg.reps);if(n===d.max)delete s.cfg.reps[d.id];else s.cfg.reps[d.id]=n;prSave(s);renderPractice();toast(`${d.name}: ${n} reps`);});
   $id('pr-sessions').querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>logIt(b.dataset.log));
   const cs=$id('pr-sessions').querySelector('[data-callshot]');if(cs)cs.onclick=()=>{const H=['Low','Stock','High'],S=['fade','straight','draw'],h=H[Math.floor(Math.random()*3)],t=S[Math.floor(Math.random()*3)];$id('call-out').textContent=(h==='Stock'?'Stock height':h)+' '+t;try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}};
   $id('pr-sessions').querySelectorAll('input[data-d]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')logIt(i.dataset.d);});
+  // after logging, changing the shot numbers updates today's latest score for that drill
+  $id('pr-sessions').querySelectorAll('input[data-shots]').forEach(i=>i.onchange=()=>{const s=prState(),id=i.dataset.shots,v=i.value.trim();let k=-1;for(let j=s.log.length-1;j>=0;j--)if(s.log[j].id===id&&s.log[j].date===today){k=j;break;}if(k<0)return;if(v&&!shotSet(v).size){i.style.borderColor='var(--loss)';toast('Shots like 13–24, or 3, 5, 9');return;}const l=Object.assign({},s.log[k]);if(v)l.shots=shotTxt(v);else delete l.shots;l.t=Date.now();s.log[k]=l;prSave(s);renderPractice();toast(v?`Shots ${shotTxt(v)} saved`:'Shots cleared');});
   $id('pr-sessions').querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const s=prState();for(let i=s.log.length-1;i>=0;i--)if(s.log[i].id===b.dataset.undo&&s.log[i].date===today){s.log.splice(i,1);break;}prSave(s);renderPractice();});
   try{prTrends(st);}catch(e){console.error('practice trends',e);}
 }
