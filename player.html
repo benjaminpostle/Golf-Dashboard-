@@ -1298,6 +1298,11 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
   .tx-bagin:not(.editing) .tx-bagrow{flex:1 1 0;display:flex;align-items:stretch;min-height:38px}
   .tx-bagin:not(.editing) .tx-bagrow>button[data-club]{flex:1;height:auto!important;min-height:0}
 }
+.tm-sess{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:46vh;overflow:auto}
+.tm-srow{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.tm-srow input{margin-top:3px;accent-color:var(--accent)}
+.tm-srow span{display:flex;flex-direction:column;gap:1px}.tm-srow b{font:600 13.5px var(--font)}.tm-srow small{font:500 11.5px var(--font);color:var(--ink3)}
+.tm-srow.had{opacity:.7}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .cm-vt{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--panel2);border:1px solid var(--bd)}.cm-vt button{border:0;background:none;color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}.cm-vt button.on{background:var(--panel3);color:var(--ink)}
 .cm-key{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px}
@@ -1913,7 +1918,7 @@ function tmClassify(s){
   return Object.entries(s.shots).map(([club,sh])=>{
     const mcs=tmMed(sh.map(x=>x[0])),mbs=tmMed(sh.map(x=>x[2]));
     return{club,shots:sh.map(x=>{const full=x[14]===1?false:x[0]!=null?x[0]>=0.8*mcs:x[2]>=0.6*mbs;const solid=full&&x[6]!=null&&x[6]>=s.smashMin[club]&&!(x[13]!=null&&x[13]<7);
-      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,face:x[11]??null,launch:x[13]??null,impX:x[15]??null,impY:x[16]??null,lowPt:x[17]??null,part:x[14]===1,full,solid,date:s.date};})};
+      return{cs:x[0],aa:x[1],bs:x[2],spin:x[3],carry:x[4],side:x[5],smash:x[6],ht:x[7],path:x[8],f2p:x[9],dl:x[10]??null,total:x[12]??null,face:x[11]??null,launch:x[13]??null,impX:x[15]??null,impY:x[16]??null,lowPt:x[17]??null,curve:x[18]??null,hla:x[19]??null,cls:x[20]??null,part:x[14]===1,full,solid,date:s.date};})};
   });
 }
 function tmAgg(club,shots,extra){
@@ -1979,43 +1984,52 @@ function tmParseCsv(text){
   const r1=v=>v==null||isNaN(v)?null:Math.round(v*10)/10,r2=v=>v==null||isNaN(v)?null:Math.round(v*100)/100;
   const shots=[];let first=null;
   rows.slice(hasUnits?2:1).forEach(r=>{
-    const club=(r[col('club type')]||r[col('club')]||'').trim(),carry=get(r,'carry',dst);if(!club||carry==null)return;
+    const club=(r[col('club type')]||r[col('club')]||'').trim()||'(no club)',carry=get(r,'carry',dst);if(carry==null)return;
     const d=col('date')>=0?r[col('date')]:null;if(d&&!first)first=d;
     const cs=get(r,'club speed',spd),bs=get(r,'ball speed',spd);let sm=get(r,'smash factor');if(sm==null&&cs&&bs)sm=bs/cs;
     const fc=face(r,'face to target'),pa=path(r,'club path');let f2p=face(r,'face to path');if(f2p==null&&fc!=null&&pa!=null)f2p=fc-pa;
     const est=/estimated/i.test(r[col('club speed source')]||'');
-    shots.push({club,x:[est?null:r1(cs),est?null:r1(get(r,'angle of attack')),r1(bs),Math.round(get(r,'backspin')??get(r,'spin rate')??0)||null,r1(carry),r1(lr(r,'offline')??lr(r,'side')),est?null:r2(sm),r1(get(r,'peak height',dst)),est?null:r1(pa),est?null:r1(f2p),est?null:r1(get(r,'dynamic loft')),est?null:r1(fc),r1(get(r,'total',dst)),r1(get(r,'vertical launch angle')??get(r,'launch angle')),0,r1(imp(r,'face impact x','toe','heel')),r1(imp(r,'face impact y','high','low')),r1(low(r))]});
+    shots.push({club,x:[est?null:r1(cs),est?null:r1(get(r,'angle of attack')),r1(bs),Math.round(get(r,'backspin')??get(r,'spin rate')??0)||null,r1(carry),r1(lr(r,'offline')??lr(r,'side')),est?null:r2(sm),r1(get(r,'peak height',dst)),est?null:r1(pa),est?null:r1(f2p),est?null:r1(get(r,'dynamic loft')),est?null:r1(fc),r1(get(r,'total',dst)),r1(get(r,'vertical launch angle')??get(r,'launch angle')),0,r1(imp(r,'face impact x','toe','heel')),r1(imp(r,'face impact y','high','low')),r1(low(r)),r1(lr(r,'curve')),r1(lr(r,'horizontal launch angle')),(col('classification')>=0?String(r[col('classification')]||'').trim():'')||null],t:d?Date.parse(d):null});
   });
   if(!shots.length)throw new Error('No shots found in that file');
   const when=first?new Date(first):new Date();
   return{when,shots};
 }
+function tmSplit(parsed){
+  const sh=parsed.shots.slice();if(!sh.every(x=>x.t))return[parsed];
+  sh.sort((a,b)=>a.t-b.t);const out=[];let cur=[];
+  sh.forEach(x=>{if(cur.length&&x.t-cur[cur.length-1].t>45*60000){out.push(cur);cur=[];}cur.push(x);});if(cur.length)out.push(cur);
+  return out.map(a=>({when:new Date(a[0].t),shots:a}));
+}
 function tmBuildSession(parsed,map){
   const byClub={};parsed.shots.forEach(s=>{const c=map[s.club];if(!c||c==='Skip')return;(byClub[c]=byClub[c]||[]).push(s.x.slice());});
   Object.values(byClub).forEach(a=>{const sp=a.map(x=>x[0]).filter(v=>v!=null).sort((p,q)=>p-q);if(sp.length<3)return;const p75=sp[Math.floor(sp.length*0.75)];a.forEach(x=>{if(x[0]!=null&&x[0]<0.88*p75)x[14]=1;});});
-  const date=parsed.when.toLocaleDateString('en-AU',{day:'2-digit',month:'short',timeZone:'Australia/Brisbane'});
+  const date=parsed.when.toLocaleDateString('en-AU',{day:'2-digit',month:'short',timeZone:'Australia/Brisbane'}).replace('Sept','Sep');
   const smashMin={};Object.keys(byClub).forEach(c=>smashMin[c]=TM_SMASH[c]??1.2);
-  return{id:'tm_'+parsed.when.toISOString(),iso:parsed.when.toISOString(),date,ball:'ProV1x',device:'Trackman',units:'m/s',src:'SwingSync',smashMin,shots:byClub};
+  return{id:'tm_'+parsed.when.toISOString(),iso:parsed.when.toISOString(),date,dateUtc:parsed.when.toLocaleDateString('en-AU',{day:'2-digit',month:'short',timeZone:'UTC'}).replace('Sept','Sep'),n:parsed.shots.length,ball:'ProV1x',device:'Trackman',units:'m/s',src:'SwingSync',smashMin,shots:byClub};
 }
 function tmMergeImported(){
   if(!window.TM_BUILTIN)window.TM_BUILTIN=RANGE.slice();
   const st=tmImpState();if(!st.sessions.length){if(RANGE.some(r=>r._imp)){RANGE.length=0;window.TM_BUILTIN.forEach(r=>RANGE.push(r));}if(RANGE_IDX>=RANGE.length)RANGE_IDX=-1;return;}
+  st.sessions.forEach(x=>{if(x.date)x.date=x.date.replace('Sept','Sep');if(x.dateUtc)x.dateUtc=x.dateUtc.replace('Sept','Sep');});
   const base=window.TM_BUILTIN,dates=new Set(st.sessions.map(x=>x.date));
   const key=s=>s.iso?Date.parse(s.iso):Date.parse(s.date+' 2026');
   const imp=st.sessions.map(x=>{const b=base.find(r=>r.date===x.date);return Object.assign({},x,{_imp:true,notes:x.notes||(b&&b.notes),summary:x.summary||(b&&b.summary)});});
-  const keep=base.filter(r=>!dates.has(r.date));
+  const alias=r=>st.sessions.some(x=>x.dateUtc&&x.dateUtc===r.date&&x.dateUtc!==x.date&&Object.keys(r.shots||{}).some(c=>(x.shots||{})[c]));
+  const keep=base.filter(r=>!dates.has(r.date)&&!alias(r));
   const all=[...keep,...imp].sort((a,b)=>key(b)-key(a));
   RANGE.length=0;all.forEach(r=>RANGE.push(r));
   if(RANGE_IDX>=RANGE.length)RANGE_IDX=-1;
 }
 function tmOpenImport(text){
   let parsed;try{parsed=tmParseCsv(text);}catch(e){toast(e.message);return;}
+  const parts=tmSplit(parsed);if(parts.length>1){tmOpenMulti(parts);return;}parsed=parts[0];
   const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='48°')delete st.map['Lob Wedge']; // old wrong default
   const map=Object.assign({},TM_MAP0,st.map),groups={};
   parsed.shots.forEach(s=>{(groups[s.club]=groups[s.club]||[]).push(s.x);});
   Object.keys(groups).forEach(c=>{if(!map[c])map[c]=TM_BAG.includes(c)?c:'Skip';});
   const date=parsed.when.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'Australia/Brisbane'}),time=parsed.when.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:'Australia/Brisbane'});
-  const ov=$id('tm-overlay');ov.style.display='block';document.body.style.overflow='hidden';
+  const ov=$id('tm-overlay');ov.style.display='block';{const t=ov.querySelector('.ar-title');if(t)t.textContent='Import session';}document.body.style.overflow='hidden';
   const close=()=>{ov.style.display='none';document.body.style.overflow='';};$id('tm-close').onclick=close;
   const dup=st.sessions.find(x=>x.id==='tm_'+parsed.when.toISOString());
   const draw=()=>{
@@ -2031,6 +2045,35 @@ function tmOpenImport(text){
       s2.sessions=s2.sessions.filter(x=>x.id!==ses.id).concat(ses);s2.del=s2.del.filter(d=>d!==ses.id);s2.map=Object.assign({},s2.map,keepMap);
       store.set(TM_KEY,s2);close();tmMergeImported();RANGE_IDX=RANGE.findIndex(r=>r.id===ses.id);refreshAll();
       const n=Object.values(ses.shots).reduce((a,b)=>a+b.length,0);toast(`Imported ${n} shots · ${Object.keys(ses.shots).length} clubs`);};
+  };draw();
+}
+function tmOpenMulti(parts){
+  const st=tmImpState();if(st.map&&st.map['Lob Wedge']==='48°')delete st.map['Lob Wedge'];
+  const map=Object.assign({},TM_MAP0,st.map),groups={};
+  parts.forEach(p=>p.shots.forEach(s=>{(groups[s.club]=groups[s.club]||[]).push(s.x);}));
+  Object.keys(groups).forEach(c=>{if(!map[c])map[c]=TM_BAG.includes(c)?c:'Skip';});
+  const base=window.TM_BUILTIN||RANGE.filter(r=>!r._imp);
+  const fmt=(d,o)=>d.toLocaleDateString('en-AU',Object.assign({timeZone:'Australia/Brisbane'},o));
+  const rows=parts.map(p=>{const id='tm_'+p.when.toISOString(),had=st.sessions.find(x=>x.id===id),dl=fmt(p.when,{day:'2-digit',month:'short'}).replace('Sept','Sep'),du=p.when.toLocaleDateString('en-AU',{day:'2-digit',month:'short',timeZone:'UTC'}).replace('Sept','Sep');
+    const clubs=[...new Set(p.shots.map(x=>x.club))];
+    const bi=base.find(r=>r.date===dl||(r.date===du&&Object.keys(r.shots||{}).some(c=>clubs.some(k=>map[k]===c))));
+    return{p,id,had,bi,on:!had,label:fmt(p.when,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+p.when.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:'Australia/Brisbane'}),clubs};});
+  const ov=$id('tm-overlay');ov.style.display='block';{const t=ov.querySelector('.ar-title');if(t)t.textContent='Import sessions';}document.body.style.overflow='hidden';
+  const close=()=>{ov.style.display='none';document.body.style.overflow='';};$id('tm-close').onclick=close;
+  const draw=()=>{
+    const nOn=rows.filter(r=>r.on).length,nNew=rows.filter(r=>!r.had).length,nShots=rows.reduce((a,r)=>a+r.p.shots.length,0);
+    $id('tm-body').innerHTML=`<p class="tr-intro">${nShots} shots in ${rows.length} sessions, ${fmt(rows[0].p.when,{day:'numeric',month:'short',year:'numeric'})} to ${fmt(rows[rows.length-1].p.when,{day:'numeric',month:'short',year:'numeric'})}. ${nNew} new, ${rows.length-nNew} already imported (left unticked so nothing doubles up). Check the club matches once for all of them.</p>
+    <table class="tm-map"><thead><tr><th>Trackman</th><th>Your club</th><th>Shots</th><th>Carry</th></tr></thead><tbody>${Object.entries(groups).map(([c,a])=>{const car=a.map(x=>x[4]).filter(v=>v!=null).sort((x,y)=>x-y),md=car.length?Math.round(car[Math.floor(car.length/2)]):'–';
+      return `<tr><td>${esc(c)}</td><td><select class="minisel" data-map="${esc(c)}">${['Skip',...TM_BAG].map(o=>`<option${o===map[c]?' selected':''}>${o}</option>`).join('')}</select></td><td>${a.length}</td><td>${md} m</td></tr>`;}).join('')}</tbody></table>
+    <div class="tm-sess">${rows.map((r,i)=>`<label class="tm-srow${r.had?' had':''}"><input type="checkbox" data-si="${i}"${r.on?' checked':''}><span><b>${r.label}</b><small>${r.p.shots.length} shots · ${r.clubs.length} club${r.clubs.length===1?'':'s'}${r.had?' · already imported, tick to replace':r.bi?' · replaces the built-in '+esc(r.bi.date)+' session':' · new'}</small></span></label>`).join('')}</div>
+    <div class="tr-foot"><button class="btn" id="tm-cancel">Cancel</button><button class="askbtn" id="tm-go"${nOn?'':' disabled'}>Import ${nOn} session${nOn===1?'':'s'}</button></div>`;
+    $id('tm-body').querySelectorAll('[data-map]').forEach(x=>x.onchange=()=>{map[x.dataset.map]=x.value;});
+    $id('tm-body').querySelectorAll('[data-si]').forEach(x=>x.onchange=()=>{rows[+x.dataset.si].on=x.checked;draw();});
+    $id('tm-cancel').onclick=close;
+    $id('tm-go').onclick=()=>{const s2=tmImpState(),keepMap={};Object.keys(groups).forEach(c=>keepMap[c]=map[c]);let n=0,k=0;
+      rows.filter(r=>r.on).forEach(r=>{const ses=tmBuildSession(r.p,map);if(!Object.keys(ses.shots).length)return;s2.sessions=s2.sessions.filter(x=>x.id!==ses.id).concat(ses);s2.del=s2.del.filter(d=>d!==ses.id);k++;n+=Object.values(ses.shots).reduce((a,b)=>a+b.length,0);});
+      s2.map=Object.assign({},s2.map,keepMap);store.set(TM_KEY,s2);close();tmMergeImported();RANGE_IDX=-1;refreshAll();
+      toast(`Imported ${k} session${k===1?'':'s'} · ${n} shots`);};
   };draw();
 }
 function tmRemoveImported(id){const s=tmImpState();s.sessions=s.sessions.filter(x=>x.id!==id);s.del=[...new Set(s.del.concat(id))];store.set(TM_KEY,s);RANGE_IDX=-1;tmMergeImported();refreshAll();toast('Imported session removed');}
