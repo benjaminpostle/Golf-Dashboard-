@@ -2445,6 +2445,8 @@ async function askClaude(messages,opts){
     document.querySelectorAll('[data-details]').forEach(b=>b.innerHTML=`<i style="background:${TEE_COL[t]}"></i>${ds} · ${t[0].toUpperCase()+t.slice(1)} · HC ${$('af-hcp').value||'—'}${LAYID!=='std'?` · <span style="color:var(--gold)">par ${LPAR()}</span>`:''} <b>✎ edit</b>`);
   }
   function openModal(){ov.style.display='block';document.body.classList.add('lock');loadDraft();
+    /* a draft that never got past the first screen keeps no date: a fresh round always starts on today (an old draft's date was carrying over onto new rounds) */
+    if(!started){const t=new Date(),z=n=>String(n).padStart(2,'0');setVal('af-date',`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`);}
     if(started){ if(mode==='totals')showStep('totals'); else {render();showStep('holes');} } else showStep('basics');}
   function closeModal(){ov.style.display='none';document.body.classList.remove('lock');}
   window.arClose=closeModal;
