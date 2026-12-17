@@ -1874,7 +1874,9 @@ const RANGE=[];
 const SOCIAL=[];
 const HCP_HISTORY=[{before:true,hcp:18}];
 const HCP_FILE=18; // set your own index in Settings
-let HCP_CURRENT=(()=>{try{const v=parseFloat(localStorage.getItem('pe_hcp'));return isNaN(v)?HCP_FILE:v;}catch(e){return HCP_FILE;}})();
+/* a synced index that matches an older GA index in the file is stale: the file's newer one wins */
+const hcpPick=raw=>{const v=parseFloat(raw);if(isNaN(v))return HCP_FILE;return v!==HCP_FILE&&HCP_HISTORY.slice(0,-1).some(x=>x.hcp===v)?HCP_FILE:v;};
+let HCP_CURRENT=(()=>{try{return hcpPick(localStorage.getItem('pe_hcp'));}catch(e){return HCP_FILE;}})();
 const PAR_TOTAL=72, CR=73, SLOPE=129;
 const TEE_COL={blue:'#3987e5',white:'#aab4c2',yellow:'#e0a43a',red:'#e8605a'};
 
@@ -3604,7 +3606,7 @@ function myData(){
   $id('bk-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{let o;try{o=JSON.parse(rd.result);}catch(err){o=null;}
     if(!o||!o.data){uiAlert('That file is not a Postle backup.');return;}const n=Object.keys(o.data).filter(BACKUP_KEYS);
     uiConfirm(`Restore ${n.length} saved item${n.length===1?'':'s'} from ${o.saved?o.saved.slice(0,10):'this backup'}? This replaces what is on this device.`,'Restore').then(ok=>{if(!ok)return;n.forEach(k=>{try{localStorage.setItem(k,o.data[k]);}catch(e){}});
-      const h=parseFloat(store.raw('pe_hcp'));if(!isNaN(h))HCP_CURRENT=h;syncDeviceRounds();applyTheme();refreshAll();toast('Backup restored');});};rd.readAsText(f);e.target.value='';};
+      HCP_CURRENT=hcpPick(store.raw('pe_hcp'));syncDeviceRounds();applyTheme();refreshAll();toast('Backup restored');});};rd.readAsText(f);e.target.value='';};
   const bc=$id('bk-code');if(bc)bc.onclick=e=>copyText(dev.map(roundCode).join('\n'),e.currentTarget);
 }
 
@@ -5505,7 +5507,7 @@ async function syncNow(opts={}){
     if(!p.ok)throw new Error('Cloud save returned '+p.status);
     SYNC.err=null;store.set(SYNC_LAST,Date.now());
     if(changedLocal){
-      const h=parseFloat(store.raw('pe_hcp'));HCP_CURRENT=isNaN(h)?HCP_FILE:h;
+      HCP_CURRENT=hcpPick(store.raw('pe_hcp'));
       syncDeviceRounds();refreshAll();
       if(!opts.quiet)toast('Synced from the cloud');
     }else if(opts.loud)toast('Up to date');
@@ -5619,7 +5621,7 @@ if(VIEW){
   const bar=document.createElement('div');bar.id='view-bar';bar.innerHTML='<span>Loading the shared dashboard…</span>';document.body.appendChild(bar);
   fetch('/api/share?t='+encodeURIComponent(VIEW),{cache:'no-store'}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('Error '+r.status));return d;}).then(d=>{
     Object.entries(d.keys||{}).forEach(([k,v])=>{try{v&&v.d!=null?localStorage.setItem(k,v.d):localStorage.removeItem(k);}catch(e){}});
-    const h=parseFloat(store.raw('pe_hcp'));HCP_CURRENT=isNaN(h)?HCP_FILE:h;
+    HCP_CURRENT=hcpPick(store.raw('pe_hcp'));
     syncDeviceRounds();refreshAll();
     bar.innerHTML='<span><b>Shared view</b> · read only'+(d.updated?' · updated '+new Date(d.updated).toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'')+'</span>';
   }).catch(e=>{bar.classList.add('err');bar.innerHTML='<span>'+esc(e.message||'Could not load the shared dashboard')+'</span>';});
