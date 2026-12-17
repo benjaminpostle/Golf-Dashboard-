@@ -5515,7 +5515,10 @@ function crsPhotoSvg(h,tee,top,st,clubs){
   const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
   const pl=L=>'M'+L.map(S).map(q=>q.join(',')).join('L');
   const sh=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','PW':'PW'}[t]||t.replace(' Iron','i'));
-  const src=st.img==='esri'?'esri':'qld',z=src==='qld'?19:(len<230?19:18),m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
+  const src=st.img==='esri'?'esri':'qld',
+    // pick the tile zoom so a photo pixel is never bigger than a screen pixel (aerial to zoom 20, Esri to 19)
+    z=(()=>{const hp=window.CRS_HPX||760,wp=Math.min(innerWidth,1136),dpm=Math.max(wp/W,hp/H)*Math.min(3,window.devicePixelRatio||2);
+      const want=Math.ceil(Math.log2(156543*Math.cos(27.52*Math.PI/180)*dpm));return Math.max(17,Math.min(src==='qld'?20:19,want));})(),m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
   const k=W/360; // label scale: keeps pills the same size on screen whatever the hole length
   const pill=(x,y,t,side,cls)=>{const fs=13*k,w=(t.length*7.6+22)*k,hgt=26*k,lead=34*k,px=side<0?x-lead-w:x+lead;
     return`<g class="ph-pill ${cls||''}"><line x1="${x}" y1="${y}" x2="${(side<0?px+w:px).toFixed(1)}" y2="${y}" stroke-width="${(1.6*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.4*k).toFixed(2)}"/><rect x="${px.toFixed(1)}" y="${(y-hgt/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hgt.toFixed(1)}" rx="${(hgt/2).toFixed(1)}" stroke-width="${(1*k).toFixed(2)}"/><text x="${(px+w/2).toFixed(1)}" y="${(y+fs*0.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;};
@@ -5636,7 +5639,7 @@ function crsHoleStats(n,par){
 }
 function renderCourse(){
   const pg=$id('page-course');if(!pg)return;
-  window.CRS_AR=Math.max(.42,Math.min(1.4,Math.min(innerWidth,1136)/Math.max(420,innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120)));
+  window.CRS_HPX=innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120;window.CRS_AR=Math.max(.42,Math.min(1.4,Math.min(innerWidth,1136)/Math.max(420,innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120)));
   const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort(crsHoleOrder);st.wind=0;st.cross=0;
   if(!CRS.H[st.hole])st.hole='1';
   const h=CRS.H[st.hole],ti=Math.min(st.tee[st.hole]||0,h.tees.length-1),tP=h.tees[ti],tee=CRS.cen(tP);tee._P=tP;
