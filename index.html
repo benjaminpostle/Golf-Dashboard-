@@ -5097,6 +5097,20 @@ const CRS=(()=>{
     h.tees.sort((a,b)=>Math.hypot(cen(b)[0]-h.gc[0],cen(b)[1]-h.gc[1])-Math.hypot(cen(a)[0]-h.gc[0],cen(a)[1]-h.gc[1]));});
   return {F,H:F.H,cen,lineD};
 })();
+/* temporary holes (not in OSM), placed from the player's description and Garmin shots:
+   5A plays from the 5 tee to a temporary green long and left of the fairway bunker (an unassigned OSM green);
+   5B plays from a tee by the lake, on its right, to the 5 green. */
+const CRS_TEMP=[
+  {n:'5A',base:5,par:4,line:[[1525,500],[1440,380],[1414,285]],tees:'5',green:[1414,285]},
+  {n:'5B',base:5,par:3,line:[[1347,377],[1210,306]],tees:[[[1347,377]]],green:[1210,306]}
+];
+(()=>{const F=CRS.F;CRS_TEMP.forEach(t=>{
+  let g=null,gd=1e9;F.G.forEach(P=>{const c=CRS.cen(P),d=Math.hypot(c[0]-t.green[0],c[1]-t.green[1]);if(d<gd){gd=d;g=P;}});
+  const h={n:t.n,par:t.par,line:t.line,temp:true,base:t.base,green:g,gc:CRS.cen(g)};
+  h.tees=typeof t.tees==='string'?CRS.H[t.tees].tees.slice():t.tees;
+  h.bunkers=F.B.filter(P=>CRS.lineD(CRS.cen(P),h.line)<45);h.water=F.W.filter(P=>CRS.lineD(CRS.cen(P),h.line)<60);h.fw=[];
+  CRS.H[t.n]=h;});})();
+const crsHoleOrder=(a,b)=>(parseInt(a)-parseInt(b))||(a<b?-1:a>b?1:0);
 const crsPIP=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
 const crsPolyD=(p,P)=>{let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[j],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));m=Math.min(m,Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy));}return crsPIP(p,P)?0:m;};
 
@@ -5452,9 +5466,11 @@ const GARMIN_ROUNDS=[{"id":394758192,"date":"2026-12-17","tee":"Blue","holes":[[
 const CRS_LAY0={tee:true,appr:true,path:false,sd1:true,sd2:true,plan:true,dist:true};
 const crsLayOf=st=>Object.assign({},CRS_LAY0,st.lay||{});
 function crsMyShots(n){
-  const out=[];
-  GARMIN_ROUNDS.forEach(r=>{if((r.skip||[]).includes(+n))return;const ph=r.holes.find(x=>x[0]==+n);const pin=ph?[ph[4],ph[5]]:null;
-    r.shots.filter(x=>x[0]==+n).sort((a,b)=>a[1]-b[1]).forEach((x,i)=>{
+  const out=[],H=CRS.H[n],tmp=H&&H.temp,base=tmp?H.base:+n,sibs=tmp?Object.values(CRS.H).filter(x=>x.temp&&x.base===base):[];
+  const mine=x=>{if(!tmp)return true;const p=[x[3],x[4]];let b=null,bd=1e9;sibs.forEach(t=>{const d=CRS.lineD(p,t.line);if(d<bd){bd=d;b=t;}});return b===H;};
+  GARMIN_ROUNDS.forEach(r=>{const sk=(r.skip||[]).includes(base);if(tmp?!sk:sk)return;const ph=r.holes.find(x=>x[0]==base);let pin=ph?[ph[4],ph[5]]:null;
+    if(tmp&&(!pin||Math.hypot(pin[0]-H.gc[0],pin[1]-H.gc[1])>25))pin=H.gc;
+    r.shots.filter(x=>x[0]==base&&mine(x)).sort((a,b)=>a[1]-b[1]).forEach((x,i)=>{
       const o={date:r.date,club:x[2],a:[x[3],x[4]],b:[x[6],x[7]],lb:x[8],m:x[9],type:x[10],pin};
       const fromPin=pin?Math.hypot(o.a[0]-pin[0],o.a[1]-pin[1]):999;
       o.kind=i===0?'tee':(fromPin>=40&&(o.lb==='Green'||o.type==='APPROACH'))?'appr':'other';out.push(o);});});
@@ -5496,7 +5512,7 @@ function crsMineNote(h,st,clubs,top){
   if(!all.length)return`No Garmin shots on hole ${h.n} yet. They'll show here as you play with the watch.`;
   if(tee_.length){const side=tee_.map(x=>crsSideOf(h,x)),avgS=side.reduce((a,b)=>a+b,0)/side.length,avgD=tee_.reduce((a,x)=>a+x.m,0)/tee_.length;
     const good=tee_.filter(x=>h.par===3?x.lb==='Green':x.lb==='Fairway').length;
-    parts.push(`<b>You:</b> ${tee_.length} tee shot${tee_.length>1?'s':''}${lc==='All'?'':' with '+esc(lc)}, ${Math.round(avgD)} m, ${crsSide(avgS)} of the middle, ${good} ${h.par===3?'on the green':'in the fairway'}.`);}
+    parts.push(`<b>You:</b> ${tee_.length} tee shot${tee_.length>1?'s':''}${lc==='All'?'':' with '+esc(lc)}, ${Math.round(avgD)} m, ${Math.abs(avgS)<2?'down the middle':crsSide(avgS)+' of the middle'}, ${good} ${h.par===3?'on the green':'in the fairway'}.`);}
   else if(lc!=='All')parts.push(`<b>You:</b> no tee shots with ${esc(lc)} here yet.`);
   const zc=lc!=='All'?lc:top&&top.m.club,zm=zc&&clubs[zc];
   if(zm)parts.push(`<b>Trackman ${esc(zc)}:</b> ${Math.round(zm.carry+zm.roll)} m with roll, ${crsSide(zm.sMean)} on average. 1 SD is ±${Math.round(zm.sSD)} m side to side and ±${Math.round(zm.cSD)} m in length; about two thirds of shots finish inside it, and 19 in 20 inside 2 SD.`);
@@ -5505,7 +5521,7 @@ function crsMineNote(h,st,clubs,top){
 }
 function renderCourse(){
   const pg=$id('page-course');if(!pg)return;
-  const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort((a,b)=>a-b);st.wind=0;st.cross=0;
+  const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort(crsHoleOrder);st.wind=0;st.cross=0;
   if(!CRS.H[st.hole])st.hole='1';
   const h=CRS.H[st.hole],ti=Math.min(st.tee[st.hole]||0,h.tees.length-1),tP=h.tees[ti],tee=CRS.cen(tP);tee._P=tP;
   const plan=crsPlan(h,tee,clubs,st),top=plan.res[0];
