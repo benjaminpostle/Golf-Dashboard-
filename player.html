@@ -1337,6 +1337,7 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tm-srow span{display:flex;flex-direction:column;gap:1px}.tm-srow b{font:600 13.5px var(--font)}.tm-srow small{font:500 11.5px var(--font);color:var(--ink3)}
 .tm-srow.had{opacity:.7}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
+.ph-qld image{filter:saturate(1.3) contrast(1.06) brightness(1.03)}
 .cm-lay{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.cm-lay>span{font-size:11.5px;color:var(--ink3);width:38px}
 .cm-lay button{border:1px solid var(--bd);background:var(--panel2);color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}.cm-lay button.on{background:var(--panel3);color:var(--ink);border-color:var(--ink3)}
 .cm-my{stroke:#fff}.cm-my.tee{fill:#ffb020}.cm-my.appr{fill:#4fc3ff}.cm-my-path{fill:none;stroke:#fff;stroke-opacity:.8}
@@ -5023,13 +5024,14 @@ function crsApproach(d,clubs,st){ // club whose plays-like carry is nearest d (m
 const CRS_O=[153.0975,-27.5215],CRS_KX=111320*Math.cos(CRS_O[1]*Math.PI/180),CRS_KY=110574;
 const crsLL=(x,y)=>[CRS_O[0]+x/CRS_KX,CRS_O[1]+y/CRS_KY];
 const crsXY=(lon,lat)=>[(lon-CRS_O[0])*CRS_KX,(lat-CRS_O[1])*CRS_KY];
-function crsTiles(corners,z){
+const CRS_ESRI=(z,y,x)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,CRS_QLD=(z,y,x)=>`https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer/tile/${z}/${y}/${x}`;
+function crsTiles(corners,z,src){
   const n=2**z,tx=lon=>(lon+180)/360*n,ty=lat=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;};
   const ll=corners.map(p=>crsLL(p[0],p[1]));
   const X0=Math.floor(Math.min(...ll.map(p=>tx(p[0]))))-1,X1=Math.floor(Math.max(...ll.map(p=>tx(p[0]))))+1,Y0=Math.floor(Math.min(...ll.map(p=>ty(p[1]))))-1,Y1=Math.floor(Math.max(...ll.map(p=>ty(p[1]))))+1;
   const lonOf=x=>x/n*360-180,latOf=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
   const out=[];for(let x=X0;x<=X1;x++)for(let y=Y0;y<=Y1;y++){const [w,nn]=crsXY(lonOf(x),latOf(y)),[e,s]=crsXY(lonOf(x+1),latOf(y+1));
-    out.push(`<g transform="translate(${w.toFixed(2)},${nn.toFixed(2)}) scale(1,-1)"><image href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}" width="${(e-w+0.4).toFixed(2)}" height="${(nn-s+0.4).toFixed(2)}" preserveAspectRatio="none" onerror="this.closest('svg').classList.add('nosat')"/></g>`);}
+    out.push(`<g transform="translate(${w.toFixed(2)},${nn.toFixed(2)}) scale(1,-1)"><image href="${src==='qld'?CRS_QLD(z,y,x):CRS_ESRI(z,y,x)}" width="${(e-w+0.4).toFixed(2)}" height="${(nn-s+0.4).toFixed(2)}" preserveAspectRatio="none" onerror="${src==='qld'?`this.onerror=function(){this.closest('svg').classList.add('nosat')};this.setAttribute('href','${CRS_ESRI(Math.min(z,19),z>19?y>>1:y,z>19?x>>1:x)}')`:`this.closest('svg').classList.add('nosat')`}"/></g>`);}
   return out.join('');
 }
 function crsHoleSvg(h,tee,top,st,clubs){
@@ -5056,7 +5058,7 @@ function crsHoleSvg(h,tee,top,st,clubs){
   g+=`<rect class="cm-bg" width="${W.toFixed(0)}" height="${H.toFixed(0)}"/>`;
   g+=`<g class="cm-plan"><path class="cm-rough" d="${pl(line)}" stroke-width="70"/>${h.fw.length?h.fw.map(P=>`<path class="cm-fw" d="${poly(P)}"/>`).join(''):`<path class="cm-fwc" d="${pl(line.map((p,i)=>i===0?crsAlong(line,40):p))}" stroke-width="30"/>`}</g>`;
   if(sat){const z=len<230?19:18;const m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
-    g+=`<g class="cm-sat" transform="${m}">${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z)}</g><rect class="cm-tint" width="${W.toFixed(0)}" height="${H.toFixed(0)}"/>`;}
+    g+=`<g class="cm-sat" transform="${m}">${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z,'esri')}</g><rect class="cm-tint" width="${W.toFixed(0)}" height="${H.toFixed(0)}"/>`;}
   g+=h.water.map(P=>`<path class="cm-water" d="${poly(P)}"/>`).join('');
   g+=h.bunkers.map(P=>`<path class="cm-sand" d="${poly(P)}"/>`).join('');
   g+=`<path class="cm-green" d="${poly(h.green)}"/>`;
@@ -5225,13 +5227,13 @@ function crsPhotoSvg(h,tee,top,st,clubs){
   const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
   const pl=L=>'M'+L.map(S).map(q=>q.join(',')).join('L');
   const sh=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H','PW':'PW'}[t]||t.replace(' Iron','i'));
-  const z=len<230?19:18,m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
+  const src=st.img==='esri'?'esri':'qld',z=src==='qld'?19:(len<230?19:18),m=`matrix(${ca},${-sa},${-sa},${-ca},${(-ca*tee[0]+sa*tee[1]-x0).toFixed(3)},${(y1+sa*tee[0]+ca*tee[1]).toFixed(3)})`;
   const k=W/360; // label scale: keeps pills the same size on screen whatever the hole length
   const pill=(x,y,t,side,cls)=>{const fs=13*k,w=(t.length*7.6+22)*k,hgt=26*k,lead=34*k,px=side<0?x-lead-w:x+lead;
     return`<g class="ph-pill ${cls||''}"><line x1="${x}" y1="${y}" x2="${(side<0?px+w:px).toFixed(1)}" y2="${y}" stroke-width="${(1.6*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.4*k).toFixed(2)}"/><rect x="${px.toFixed(1)}" y="${(y-hgt/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hgt.toFixed(1)}" rx="${(hgt/2).toFixed(1)}" stroke-width="${(1*k).toFixed(2)}"/><text x="${(px+w/2).toFixed(1)}" y="${(y+fs*0.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;};
   let g=`<defs><radialGradient id="ph-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
     <filter id="cm-heat2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(7*k).toFixed(1)}"/></filter><filter id="ph-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${(1*k).toFixed(2)}" stdDeviation="${(1.4*k).toFixed(2)}" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
-  g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#1d3322"/><g transform="${m}">${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z)}</g>`;
+  g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#1d3322"/><g transform="${m}"${src==='qld'?' class="ph-qld"':''}>${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z,src)}</g>`;
   g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#0b1a10" opacity=".08"/><rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="url(#ph-vig)"/>`;
   // tee boxes (tap to choose) and the hole line
   g+=h.tees.map((T,i)=>{const Q=T.length>2?T:[[T[0][0]-3,T[0][1]-3],[T[0][0]+3,T[0][1]-3],[T[0][0]+3,T[0][1]+3],[T[0][0]-3,T[0][1]+3]];return`<path class="cm-tee ph-tee${T===tee._P?' on':''}" data-tee="${i}" d="M${Q.map(S).map(q=>q.join(',')).join('L')}Z" stroke-width="${(1.2*k).toFixed(2)}"/>`;}).join('');
@@ -5335,7 +5337,7 @@ function crsMineNote(h,st,clubs,top){
 }
 function renderCourse(){
   const pg=$id('page-course');if(!pg)return;
-  const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort((a,b)=>a-b);
+  const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort((a,b)=>a-b);st.wind=0;st.cross=0;
   if(!CRS.H[st.hole])st.hole='1';
   const h=CRS.H[st.hole],ti=Math.min(st.tee[st.hole]||0,h.tees.length-1),tP=h.tees[ti],tee=CRS.cen(tP);tee._P=tP;
   const plan=crsPlan(h,tee,clubs,st),top=plan.res[0];
@@ -5350,8 +5352,8 @@ function renderCourse(){
   <div class="ph"><div><h1>Course</h1><p>Pacific hole maps from OpenStreetMap, played with your Trackman spread. Pick a tee box on the map.</p></div></div>
   <div class="cm-holes" id="cm-holes">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>P${CRS.H[n].par}</small></button>`).join('')}</div>
   <div class="grid">
-    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3>${st.sat?'':`<span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span>`}<span class="cm-vt"><button data-v="sat" class="${st.sat?'on':''}">Photo</button><button data-v="plan" class="${st.sat?'':'on'}">Map</button></span></div>
-      <div style="position:relative">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div><span class="cm-attr">Imagery Esri, Maxar · © OpenStreetMap</span></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
+    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3>${st.sat?'':`<span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span>`}${st.sat?`<span class="cm-vt"><button data-img="qld" class="${st.img==='esri'?'':'on'}" title="Queensland Government aerial photo: sharper, a few years old">Aerial</button><button data-img="esri" class="${st.img==='esri'?'on':''}" title="Esri satellite: newer, softer">Satellite</button></span>`:''}<span class="cm-vt"><button data-v="sat" class="${st.sat?'on':''}">Photo</button><button data-v="plan" class="${st.sat?'':'on'}">Map</button></span></div>
+      <div style="position:relative">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div><span class="cm-attr">${st.img==='esri'?'Imagery Esri, Maxar':'Imagery © State of Queensland, CC BY 4.0'} · © OpenStreetMap</span></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
       <p class="note" style="margin-top:6px">Tap a tee box to change tees. Tap anywhere else to measure from the tee and to the pin.</p>
       ${(()=>{const L=crsLayOf(st),lc=st.lc||'All',used=[...new Set(crsMyShots(h.n).map(x=>x.club).filter(Boolean))];
         const opts=[...new Set(['All',...Object.values(clubs).sort((a,b)=>b.carry-a.carry).map(m=>m.club).filter(c=>used.includes(c)||(top&&c===top.m.club)),...used.filter(c=>!clubs[c]),...(lc!=='All'?[lc]:[])])];
@@ -5377,23 +5379,7 @@ function renderCourse(){
       ${hz.length?`<div class="tblwrap"><table class="tbl"><thead><tr><th>Hazard</th><th>Side</th><th>Reach</th><th>Carry</th></tr></thead><tbody>${hz.map(x=>`<tr><td class="lbl">${x.kind}${x.green?' (green)':''}</td><td>${x.side==='C'?'on line':x.side==='L'?'left':'right'}${x.side==='C'?'':' '+x.off+' m'}</td><td>${x.from}</td><td>${x.to}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No mapped water or sand on this hole.</p>'}
       <p class="note" style="margin-top:10px">Green ${gd.depth} m deep × ${gd.width} m wide: front ${Math.round(Math.hypot(h.gc[0]-tee[0],h.gc[1]-tee[1])-gd.front)}, middle ${Math.round(Math.hypot(h.gc[0]-tee[0],h.gc[1]-tee[1]))}, back ${Math.round(Math.hypot(h.gc[0]-tee[0],h.gc[1]-tee[1])+gd.back)} straight-line from the tee. ${typeof TM_HAND!=='undefined'&&TM_HAND==='L'?'Right':'Left'} is your hook side.</p>
     </div>
-    <div class="panel s6"><div class="ch"><h3>Today</h3><span class="sub">plays-like and bag</span></div>
-      <div class="cm-ctl"><label>Wind into (+) / down (−) <b id="cm-wv">${st.wind} km/h</b><input type="range" min="-40" max="40" step="2" value="${st.wind}" id="cm-wind"></label>
-      <label>Cross wind, + blows to the right <b id="cm-cv">${st.cross} km/h</b><input type="range" min="-40" max="40" step="2" value="${st.cross}" id="cm-cross"></label>
-      <label>Range → course spread <b id="cm-sv">×${st.spread.toFixed(2)}</b><input type="range" min="0.8" max="1.8" step="0.05" value="${st.spread}" id="cm-spread"></label></div>
-      <div class="cm-bag">${Object.values(clubs).sort((a,b)=>b.carry-a.carry).map(m=>`<button class="${(st.off||[]).includes(m.club)?'':'on'}" data-club="${m.club}" title="${m.n} full shots · ${m.src}">${m.club}<small>${Math.round(m.carry)} · ±${Math.round(m.sSD)}</small></button>`).join('')}</div>
-      <p class="note">Carry is your playing number (newest session with 3+ solid strikes). Spread is the median-based SD of full swings, widened by the slider for the course. Tap a club to leave it out.</p>
-    </div>
-    <div class="panel s12"><div class="ch"><h3>Round plan</h3><span class="sub">every hole from tee 1, today's conditions</span></div><div class="tblwrap" id="cm-round"></div></div>
   </div>`;
-  // round plan table (deferred so the hole renders first)
-  setTimeout(()=>{const el=$id('cm-round');if(!el)return;
-    const rows=ids.map(n=>{const H=CRS.H[n],tt=CRS.cen(H.tees[Math.min(st.tee[n]||0,H.tees.length-1)]);const p=crsPlan(H,tt,clubs,st),t=p.res[0];if(!t)return`<tr><td class="lbl">${n}</td><td>${H.par}</td><td>${Math.round(p.len)}</td><td colspan="5">–</td></tr>`;
-      const lv=Math.max(0,Math.round(p.len-(crsAdj(t.m,st).carry+crsAdj(t.m,st).roll))),ap=H.par>3&&lv>20?crsApproach(lv,clubs,st):null;const y=(window.TEE_PLAN_ALL||{})[n];
-      return`<tr class="click" data-h="${n}"><td class="lbl">${n}</td><td>${H.par}</td><td>${Math.round(p.len)}</td><td>${t.m.club}</td><td>${y||'–'}</td><td>${crsSide(t.off)}</td><td>${H.par>3?lv+' m'+(lv>235?' · 2 shots':' · '+(ap?ap.club:'–')):'–'}</td><td>${t.exp.toFixed(2)}</td><td>${(t.exp-H.par>=0?'+':'')}${(t.exp-H.par).toFixed(2)}</td></tr>`;});
-    el.innerHTML=`<table class="tbl"><thead><tr><th>Hole</th><th>Par</th><th>m</th><th>Tee club</th><th>Your plan</th><th>Aim</th><th>Leaves</th><th>Exp</th><th>vs par</th></tr></thead><tbody>${rows.join('')}</tbody></table>
-      <p class="note" style="margin-top:8px">Temporary holes (5A, 5B, 15A, 15A-L, 15B) aren't in OpenStreetMap yet, so they're not mapped here. Expected strokes use a scratch-amateur baseline; trees aren't mapped, so anything 35 m+ off the line counts as trouble.</p>`;
-    el.querySelectorAll('tr[data-h]').forEach(tr=>tr.onclick=()=>{st.hole=tr.dataset.h;crsSave(st);renderCourse();window.scrollTo({top:0,behavior:'smooth'});});},30);
   // wiring
   pg.querySelectorAll('#cm-holes button').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-vt button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='d3'||v==='top')st.d3=v==='d3';else st.sat=v==='sat';crsSave(st);renderCourse();});
@@ -5402,9 +5388,8 @@ function renderCourse(){
   pg.querySelectorAll('.cm-tee').forEach(t=>t.onclick=()=>{st.tee[st.hole]=+t.dataset.tee;crsSave(st);renderCourse();});
   pg.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{const L=crsLayOf(st);L[b.dataset.lay]=!L[b.dataset.lay];st.lay=L;crsSave(st);renderCourse();});
   pg.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{st.lc=b.dataset.lc;crsSave(st);renderCourse();});
-  pg.querySelectorAll('.cm-bag button').forEach(b=>b.onclick=()=>{const c=b.dataset.club;st.off=(st.off||[]).includes(c)?st.off.filter(x=>x!==c):(st.off||[]).concat(c);crsSave(st);renderCourse();});
-  const sl=(id,k,lab,fmt)=>{const i=$id(id);i.oninput=()=>{$id(lab).textContent=fmt(+i.value);};i.onchange=()=>{st[k]=+i.value;crsSave(st);renderCourse();};};
-  sl('cm-wind','wind','cm-wv',v=>v+' km/h');sl('cm-cross','cross','cm-cv',v=>v+' km/h');sl('cm-spread','spread','cm-sv',v=>'×'+v.toFixed(2));
+  pg.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{st.img=b.dataset.img;crsSave(st);renderCourse();});
+  if(0)pg.querySelectorAll('.cm-bag button').forEach(b=>b.onclick=()=>{const c=b.dataset.club;st.off=(st.off||[]).includes(c)?st.off.filter(x=>x!==c):(st.off||[]).concat(c);crsSave(st);renderCourse();});
 }
 
 const RENDER={home:renderHome,rounds:renderRounds,practice:renderPractice,stats:renderStats,course:renderCourse,coach:renderCoach};
