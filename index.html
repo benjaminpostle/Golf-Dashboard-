@@ -1338,6 +1338,54 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .tm-srow.had{opacity:.7}
 .cm-attr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:rgba(255,255,255,.55);pointer-events:none}
 .ph-qld image{filter:saturate(1.3) contrast(1.06) brightness(1.03)}
+#page-course{position:relative}
+.hud{position:relative;height:calc(100dvh - 120px - env(safe-area-inset-bottom,0px));min-height:520px;margin:-18px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;overflow:hidden;background:#0b1510;color:#fff}
+@media (min-width:900px){.hud{margin:0;border-radius:22px;height:min(860px,calc(100dvh - 140px))}}
+.hud-map,.hud-map>*{position:absolute;inset:0}
+.hud-map .cm-mapwrap{position:absolute;inset:0}
+.hud-map .ph-stage,.hud-map .cm-stage{position:absolute;inset:0;margin:0;border-radius:0;box-shadow:none;padding:0}
+.hud-map .cm-svg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important}
+.hud.drawn .hud-map .cm-stage.art{background:#2f6630}
+.hud-map .ph-key,.hud-map .cm-attr{display:none}
+.hud-map .cm-nav{top:50%;width:34px;height:34px;background:rgba(10,14,12,.55);color:#fff;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud .ph-qld image{filter:saturate(1.38) contrast(1.16) brightness(.9) sepia(.06)}
+.hud-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,8,.55) 0%,rgba(5,10,8,0) 22%,rgba(5,10,8,0) 70%,rgba(5,10,8,.6) 100%),radial-gradient(120% 80% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+.hud-card{background:rgba(12,17,14,.74);border:1px solid rgba(255,255,255,.09);border-radius:18px;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.hud-top{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.hud-top>*{pointer-events:auto}
+.hud-id{display:flex;align-items:center;gap:12px;padding:10px 14px;white-space:nowrap}.hud-pill{white-space:nowrap;flex:none}
+.hud-club{display:flex;align-items:center;gap:7px}.hud-club svg{width:30px;height:18px}
+.hud-club span{font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.1}.hud-club small{display:block;font-size:8.5px;letter-spacing:.2em;font-weight:600;opacity:.8}
+.hud-no{border-left:1px solid rgba(255,255,255,.16);border-right:1px solid rgba(255,255,255,.16);padding:0 12px;text-align:center}
+.hud-no b{display:block;font-size:30px;font-weight:700;line-height:1}.hud-no small{font-size:10px;letter-spacing:.08em;opacity:.85}
+.hud-tees{display:flex;flex-direction:column;gap:2px}
+.hud-tees button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7)}
+.hud-tees button i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.hud-tees button.on{color:#fff}.hud-tees button.on i{background:var(--accent);box-shadow:0 0 0 3px rgba(197,243,107,.25)}
+.hud-pill{border:1px solid rgba(255,255,255,.12);background:rgba(12,17,14,.74);color:#fff;font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:999px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.hud-stats{position:absolute;right:12px;top:96px;width:112px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(12,17,14,.74);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none}
+.hud-stat{padding:11px 12px 11px 14px;position:relative;border-top:1px solid rgba(255,255,255,.08)}.hud-stat:first-child{border-top:0}
+.hud-stat:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--accent)}
+.hud-stat b{display:block;font-size:24px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}.hud-stat b sup{font-size:13px;vertical-align:8px;margin-left:1px}
+.hud-stat span{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.hud-stat em{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:2px}.hud-stat em.g{color:var(--accent);opacity:1}.hud-stat em.b{color:#ff9b7a;opacity:1}
+.hud-strat{position:absolute;left:12px;bottom:14px;max-width:min(64%,330px);padding:12px 14px}
+.hud-k{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.hud-strat p{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.92)}
+.hud-btns{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:10px}
+.hud-btns button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(12,17,14,.78);color:#fff;font:inherit;font-size:12px;font-weight:700;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hud-sheet{position:absolute;left:10px;right:10px;bottom:10px;max-height:72%;overflow:auto;padding:12px 14px 14px;border-radius:20px;background:rgba(12,17,14,.92);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:5;color:#fff}
+.hud-sheet[hidden]{display:none}
+.hud-sheet .note{color:rgba(255,255,255,.72)}
+.hud-sheet .cm-lay>span{color:rgba(255,255,255,.6)}
+.hud-sheet .cm-lay button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.hud-sheet .cm-lay button.on{background:rgba(197,243,107,.16);border-color:var(--accent);color:#fff}
+.hud-sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.hud-sh-h b{font-size:15px}
+.hud-sh-h button{border:0;background:rgba(255,255,255,.08);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer}
+.hud-hgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.hud-hgrid button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:8px 0;font:inherit;cursor:pointer}
+.hud-hgrid button b{display:block;font-size:17px}.hud-hgrid button small{font-size:10.5px;opacity:.7}
+.hud-hgrid button.on{background:var(--accent);color:#14200f;border-color:var(--accent)}
 .cm-lay{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.cm-lay>span{font-size:11.5px;color:var(--ink3);width:38px}
 .cm-lay button{border:1px solid var(--bd);background:var(--panel2);color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}.cm-lay button.on{background:var(--panel3);color:var(--ink);border-color:var(--ink3)}
 .cm-my{stroke:#fff}.cm-my.tee{fill:#ffb020}.cm-my.appr{fill:#4fc3ff}.cm-my-path{fill:none;stroke:#fff;stroke-opacity:.8}
@@ -5401,7 +5449,9 @@ function crsArtSvg(h,tee,top,st,clubs){
   const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
   const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  const x0=Math.min(...xs,-62)-34,x1=Math.max(...xs,62)+34,y0=Math.min(...ys)-30,y1=Math.max(...ys)+(st.d3?64:34);
+  let x0=Math.min(...xs,-62)-34,x1=Math.max(...xs,62)+34;const y0=Math.min(...ys)-30,y1=Math.max(...ys)+(st.d3?64:34);
+  // as wide as the screen it fills
+  {const ar=window.CRS_AR||0;if(ar&&(x1-x0)<(y1-y0)*ar){const c=(x0+x1)/2,w=(y1-y0)*ar;x0=c-w/2;x1=c+w/2;}}
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
@@ -5442,7 +5492,7 @@ function crsArtSvg(h,tee,top,st,clubs){
   g+=`<g transform="translate(${gS[0]},${gS[1]})" class="cm-flg"><ellipse cx="2" cy=".6" rx="3" ry="1" fill="#173016" opacity=".3"/><line y2="-18"/><path d="M0,-18L11,-14.2L0,-10.4Z"/><circle r="1.5"/></g>`;
   g+=`<g id="cm-meas"></g>`;
   const head=`<button class="cm-nav p" data-step="-1" aria-label="Previous hole">‹</button><button class="cm-nav n" data-step="1" aria-label="Next hole">›</button>`;
-  return `<div class="cm-stage art${st.d3?' d3':''}">${head}<svg class="cm-svg" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+  return `<div class="cm-stage art${st.d3?' d3':''}">${head}<svg class="cm-svg" preserveAspectRatio="xMidYMid meet" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)};overflow:visible">${g}</svg></div>`;
 }
 function crsMeasure(svg,ev){
   const [ca,sa,x0,y1,tx,ty,gx,gy]=svg.dataset.geo.split(',').map(Number);const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
@@ -5459,7 +5509,7 @@ function crsPhotoSvg(h,tee,top,st,clubs){
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
   let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-105,y1=Math.max(...ys)+95;
   // portrait frame, never narrower than 0.46 of its height
-  const minW=(y1-y0)*0.46;if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;}
+  const minW=(y1-y0)*Math.max(0.46,window.CRS_AR||0);if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;}
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
@@ -5497,7 +5547,7 @@ function crsPhotoSvg(h,tee,top,st,clubs){
     <div class="ph-bot"><b>HOLE ${h.n}</b><i></i><span>PAR ${h.par}<em>|</em>${Math.round(len)}m</span></div>
     ${(()=>{const it=[];if(top&&LY.plan)it.push(`<span><em class="k1"></em>Plan · ${top.m.club}</span>`);if(LY.tee)it.push(`<span><em class="k3"></em>Your tee shots</span>`);if(LY.appr)it.push(`<span><em class="k4"></em>Your approaches</span>`);if(LY.sd1||LY.sd2)it.push(`<span><em class="k5"></em>Trackman ${[LY.sd1?'1':'',LY.sd2?'2':''].filter(Boolean).join(' and ')} SD</span>`);return it.length?`<div class="ph-key">${it.join('')}</div>`:'';})()}
     <button class="cm-nav p" data-step="-1" aria-label="Previous hole">‹</button><button class="cm-nav n" data-step="1" aria-label="Next hole">›</button>`;
-  return `<div class="ph-stage">${html}<svg class="cm-svg ph-svg" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
+  return `<div class="ph-stage">${html}<svg class="cm-svg ph-svg" preserveAspectRatio="xMidYMid slice" data-geo="${[ca,sa,x0,y1,tee[0],tee[1],gc[0],gc[1]].map(v=>(+v).toFixed(4)).join(',')}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="aspect-ratio:${W.toFixed(0)}/${H.toFixed(0)}">${g}</svg></div>`;
 }
 function crsHazards(h,tee){
   const gc=h.gc,dx=gc[0]-tee[0],dy=gc[1]-tee[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
@@ -5575,8 +5625,18 @@ function crsMineNote(h,st,clubs,top){
   parts.push(`${all.length} Garmin shot${all.length>1?'s':''} from ${rounds} round${rounds>1?'s':''} on this hole.`);
   return parts.join(' ');
 }
+/* your scoring on a hole, from every full round that played it (temporary holes by their card label) */
+function crsHoleStats(n,par){
+  const o={n:0,sum:0,fwh:0,fwn:0,girh:0,girn:0};
+  fullRounds().forEach(r=>{const i=layOf(r).findIndex(x=>x.h===String(n)&&x.p===par);if(i<0)return;const sc=r.strokes[i];if(!sc)return;
+    o.n++;o.sum+=sc;
+    if(par>3&&Array.isArray(r.fwDir)&&r.fwDir[i]!=null){o.fwn++;if(r.fwDir[i]==='hit')o.fwh++;}
+    const p=Array.isArray(r.ph)?r.ph[i]:null;if(p!=null){o.girn++;if(sc-p<=par-2)o.girh++;}});
+  o.avg=o.n?o.sum/o.n:null;o.fw=o.fwn?o.fwh/o.fwn:null;o.gir=o.girn?o.girh/o.girn:null;return o;
+}
 function renderCourse(){
   const pg=$id('page-course');if(!pg)return;
+  window.CRS_AR=Math.max(.42,Math.min(1.4,Math.min(innerWidth,1136)/Math.max(420,innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120)));
   const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort(crsHoleOrder);st.wind=0;st.cross=0;
   if(!CRS.H[st.hole])st.hole='1';
   const h=CRS.H[st.hole],ti=Math.min(st.tee[st.hole]||0,h.tees.length-1),tP=h.tees[ti],tee=CRS.cen(tP);tee._P=tP;
@@ -5589,19 +5649,47 @@ function renderCourse(){
   const pct=(r,k)=>Math.round(100*(r.lies[k]||0)/CRS_Z.length);
   const missWord=r=>{const L=(r.lies.water||0)+(r.lies.trees||0)+(r.lies.sand||0);return L?Math.round(100*L/CRS_Z.length)+'% in trouble or sand':'clean';};
   pg.innerHTML=`
-  <div class="ph"><div><h1>Course</h1><p>Pacific hole maps from OpenStreetMap, played with your Trackman spread. Pick a tee box on the map.</p></div></div>
-  <div class="cm-holes" id="cm-holes">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>P${CRS.H[n].par}</small></button>`).join('')}</div>
-  <div class="grid">
-    <div class="panel s5 cm-mapp"><div class="ch"><h3>Hole ${h.n} · par ${h.par} · ${Math.round(plan.len)} m</h3>${st.sat?'':`<span class="cm-vt"><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></span>`}${st.sat?`<span class="cm-vt"><button data-img="qld" class="${st.img==='esri'?'':'on'}" title="Queensland Government aerial photo: sharper, a few years old">Aerial</button><button data-img="esri" class="${st.img==='esri'?'on':''}" title="Esri satellite: newer, softer">Satellite</button></span>`:''}<span class="cm-vt"><button data-v="sat" class="${st.sat?'on':''}">Photo</button><button data-v="plan" class="${st.sat?'':'on'}">Map</button></span></div>
-      <div style="position:relative">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div><span class="cm-attr">${st.img==='esri'?'Imagery Esri, Maxar':'Imagery © State of Queensland, CC BY 4.0'} · © OpenStreetMap</span></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
-      <p class="note" style="margin-top:6px">Tap a tee box to change tees. Tap anywhere else to measure from the tee and to the pin.</p>
+  <div class="hud${st.sat?' photo':' drawn'}" id="cm-hud">
+    <div class="hud-map">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
+    <div class="hud-shade"></div>
+    <div class="hud-top">
+      <div class="hud-card hud-id">
+        <div class="hud-club"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M2 15C10 4 22 3 38 9" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><path d="M4 19C13 11 24 10 36 14" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span>PACIFIC<small>GOLF CLUB</small></span></div>
+        <div class="hud-no"><b>${esc(h.n)}</b><small>PAR ${h.par}</small></div>
+        <div class="hud-tees">${h.tees.map((T,i)=>{const c=CRS.cen(T.length>2?T:[T[0],T[0],T[0]]);const d=Math.round(crsLen([c].concat(h.line.slice(1))));return`<button data-tsel="${i}" class="${i===ti?'on':''}"><i></i>${d} m</button>`;}).join('')}</div>
+      </div>
+      <button class="hud-pill" id="hud-pick">Hole ${esc(h.n)} <svg viewBox="0 0 12 8" width="11" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    ${(()=>{const S=crsHoleStats(h.n,h.par);if(!S.n)return`<div class="hud-stats"><div class="hud-stat"><b>–</b><span>No rounds on this hole yet</span></div></div>`;
+      const vs=S.avg-h.par;
+      return`<div class="hud-stats">
+        <div class="hud-stat"><b>${S.avg.toFixed(1)}</b><span>Avg score</span><em class="${vs<=0.3?'g':vs>=1?'b':''}">${vs>=0?'+':''}${vs.toFixed(1)} vs par</em><em>${S.n} rounds</em></div>
+        ${h.par>3?`<div class="hud-stat"><b>${S.fw==null?'–':Math.round(S.fw*100)+'<sup>%</sup>'}</b><span>Fairways</span>${S.fwn?`<em>${S.fwh} of ${S.fwn}</em>`:''}</div>`:''}
+        <div class="hud-stat"><b>${S.gir==null?'–':Math.round(S.gir*100)+'<sup>%</sup>'}</b><span>Greens</span>${S.girn?`<em>${S.girh} of ${S.girn}</em>`:''}</div>
+      </div>`;})()}
+    ${top?`<div class="hud-card hud-strat"><div class="hud-k"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="6.5" r="4.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M6 13.5h4" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></svg>STRATEGY</div>
+      <p>${esc(top.m.club)} ${Math.abs(top.off)<3?'at the middle':`aimed ${crsSide(top.off)} of centre`}${h.par===3?'':`, ${pct(top,'fw')}% fairway`}.${leave&&h.par>3?` Leaves ${leave} m${leave>235?'':appr?` · ${esc(appr.club)}`:''}.`:''}</p></div>`:''}
+    <div class="hud-btns">
+      <button data-hud="layers" aria-label="Layers"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l9 5-9 5-9-5 9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      <button data-hud="view" aria-label="Switch map">${st.sat?'Map':'Photo'}</button>
+    </div>
+    <div class="hud-sheet" id="hud-layers" hidden>
+      <div class="hud-sh-h"><b>Layers</b><button data-hud="close" aria-label="Close">✕</button></div>
+      ${st.sat?`<div class="cm-lay"><span>Photo</span><button data-img="qld" class="${st.img==='esri'?'':'on'}">Aerial · sharper</button><button data-img="esri" class="${st.img==='esri'?'on':''}">Satellite · newer</button></div>`:`<div class="cm-lay"><span>View</span><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></div>`}
       ${(()=>{const L=crsLayOf(st),lc=st.lc||'All',used=[...new Set(crsMyShots(h.n).map(x=>x.club).filter(Boolean))];
         const opts=[...new Set(['All',...Object.values(clubs).sort((a,b)=>b.carry-a.carry).map(m=>m.club).filter(c=>used.includes(c)||(top&&c===top.m.club)),...used.filter(c=>!clubs[c]),...(lc!=='All'?[lc]:[])])];
         return`<div class="cm-lay"><span>Show</span>${[['tee','Your tee shots'],['appr','Your approaches'],['path','Shot lines'],['sd1','Trackman 1 SD'],['sd2','Trackman 2 SD'],['plan','Plan'],['dist','Distances']].map(([k_,t])=>`<button data-lay="${k_}" class="${L[k_]?'on':''}">${t}</button>`).join('')}</div>
         <div class="cm-lay"><span>Club</span>${opts.map(c=>`<button data-lc="${esc(c)}" class="${lc===c?'on':''}">${c==='All'?'All':esc(c==='Driver'?'Driver':crsShort(c))}</button>`).join('')}</div>
-        <p class="note" style="margin-top:8px">${crsMineNote(h,st,clubs,top)}</p>`;})()}
-      <div class="cm-key"><span>Where ${top?top.m.club:'it'} finishes:</span><span><i class="k-g"></i>fairway or green</span><span><i class="k-r"></i>rough</span><span><i class="k-s"></i>sand</span><span><i class="k-t"></i>trees or water</span></div>
+        <p class="note" style="margin-top:10px">${crsMineNote(h,st,clubs,top)}</p>
+        <p class="note">Orange dots are your tee shots, blue your approaches, the lime rings Trackman's average with 1 and 2 SD. Tap the map to measure.</p>`;})()}
+      ${st.sat?`<p class="note">${st.img==='esri'?'Imagery Esri, Maxar':'Imagery © State of Queensland, CC BY 4.0'} · © OpenStreetMap</p>`:''}
     </div>
+    <div class="hud-sheet hud-holes" id="cm-holes" hidden>
+      <div class="hud-sh-h"><b>Holes</b><button data-hud="close" aria-label="Close">✕</button></div>
+      <div class="hud-hgrid">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>Par ${CRS.H[n].par}</small></button>`).join('')}</div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
     <div class="panel s7"><div class="ch"><h3>Game plan</h3><span class="sub">${st.wind?`${st.wind>0?'into':'down'} wind ${Math.abs(st.wind)} km/h · `:''}${st.cross?`cross ${Math.abs(st.cross)} km/h ${st.cross>0?'L→R':'R→L'} · `:''}spread ×${st.spread.toFixed(2)}</span></div>
       ${top?`<div class="kpis cm-k">
         <div class="kpi"><span>Club</span><b>${top.m.club}</b><small>plays ${Math.round(crsAdj(top.m,st).carry)} carry</small></div>
@@ -5621,7 +5709,13 @@ function renderCourse(){
     </div>
   </div>`;
   // wiring
-  pg.querySelectorAll('#cm-holes button').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
+  const hud=$id('cm-hud'),sheet=id=>{hud.querySelectorAll('.hud-sheet').forEach(x=>x.hidden=x.id!==id||!x.hidden);};
+  hud.querySelectorAll('[data-hud]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.hud;if(k==='layers')sheet('hud-layers');else if(k==='close')sheet(null);else if(k==='view'){st.sat=!st.sat;crsSave(st);renderCourse();}});
+  $id('hud-pick').onclick=e=>{e.stopPropagation();sheet('cm-holes');};
+  hud.querySelectorAll('[data-tsel]').forEach(b=>b.onclick=()=>{st.tee[st.hole]=+b.dataset.tsel;crsSave(st);renderCourse();});
+  if(window._crsSheet){const x=$id(window._crsSheet);if(x)x.hidden=false;window._crsSheet=null;}
+  hud.querySelectorAll('#hud-layers button[data-lay],#hud-layers button[data-lc],#hud-layers button[data-img],#hud-layers button[data-v]').forEach(b=>b.addEventListener('click',()=>{window._crsSheet='hud-layers';},true));
+  pg.querySelectorAll('#cm-holes [data-h]').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-vt button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='d3'||v==='top')st.d3=v==='d3';else st.sat=v==='sat';crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-stage.art .cm-svg,.ph-svg').forEach(sv=>sv.addEventListener('click',e=>{if(e.target.closest('.cm-tee'))return;crsMeasure(sv,e);const t=pg.querySelector('.cm-tip');if(t)t.remove();}));
   pg.querySelectorAll('.cm-nav').forEach(b=>b.onclick=()=>{const i=ids.indexOf(st.hole);st.hole=ids[(i+(+b.dataset.step)+ids.length)%ids.length];crsSave(st);renderCourse();});
