@@ -5524,7 +5524,7 @@ function crsPhotoSvg(h,tee,top,st,clubs){
   // one screen pixel in viewBox units (the photo fills the screen, cropping its edges)
   const k=1/Math.max(Math.min(innerWidth,1136)/W,(window.CRS_HPX||760)/H);
   const pill=(x,y,t,side,cls)=>{const big=cls==='gold',fs=(big?13:11)*k,w=(t.length*(big?7.4:6.2)+(big?20:14))*k,hgt=(big?25:19)*k,lead=(big?16:9)*k,px=side<0?x-lead-w:x+lead;
-    return`<g class="ph-pill ${cls||''}"><line x1="${x}" y1="${y}" x2="${(side<0?px+w:px).toFixed(1)}" y2="${y}" stroke-width="${(1.6*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.4*k).toFixed(2)}"/><rect x="${px.toFixed(1)}" y="${(y-hgt/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hgt.toFixed(1)}" rx="${(hgt/2).toFixed(1)}" stroke-width="${(1*k).toFixed(2)}"/><text x="${(px+w/2).toFixed(1)}" y="${(y+fs*0.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;};
+    return`<g class="ph-pill ${cls||''}"><line x1="${x}" y1="${y}" x2="${(side<0?px+w:px).toFixed(1)}" y2="${y}" stroke-width="${(1*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(3*k).toFixed(1)}" stroke-width="${(1*k).toFixed(2)}"/><rect x="${px.toFixed(1)}" y="${(y-hgt/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hgt.toFixed(1)}" rx="${(hgt/2).toFixed(1)}" stroke-width="${(.75*k).toFixed(2)}"/><text x="${(px+w/2).toFixed(1)}" y="${(y+fs*0.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;};
   let g=`<defs><radialGradient id="ph-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
     <filter id="cm-heat2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(7*k).toFixed(1)}"/></filter><radialGradient id="cm-tmg"><stop offset="0" stop-color="#C5F36B" stop-opacity=".38"/><stop offset="1" stop-color="#C5F36B" stop-opacity=".08"/></radialGradient><filter id="ph-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(3*k).toFixed(1)}"/></filter><filter id="ph-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${(1*k).toFixed(2)}" stdDeviation="${(1.4*k).toFixed(2)}" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
   g+=`<rect width="${W.toFixed(0)}" height="${H.toFixed(0)}" fill="#1d3322"/><g transform="${m}"${src==='qld'?' class="ph-qld"':''}>${crsTiles([inv(0,0),inv(W,0),inv(0,H),inv(W,H)],z,src)}</g>`;
@@ -5532,18 +5532,18 @@ function crsPhotoSvg(h,tee,top,st,clubs){
   // tee boxes (tap to choose) and the hole line
   g+=h.tees.map((T,i)=>{const Q=T.length>2?T:[[T[0][0]-3,T[0][1]-3],[T[0][0]+3,T[0][1]-3],[T[0][0]+3,T[0][1]+3],[T[0][0]-3,T[0][1]+3]];return`<path class="cm-tee ph-tee${T===tee._P?' on':''}" data-tee="${i}" d="M${Q.map(S).map(q=>q.join(',')).join('L')}Z" stroke-width="${(1.2*k).toFixed(2)}"/>`;}).join('');
   let PL=null;const LY=crsLayOf(st);
-  if(!(top&&LY.plan))g+=`<path class="ph-line" d="${pl(line)}" stroke-width="${(1.6*k).toFixed(2)}" stroke-dasharray="${(5*k).toFixed(1)} ${(6*k).toFixed(1)}" opacity=".75"/>`;
+  if(!(top&&LY.plan))g+=`<path class="ph-line" d="${pl(line)}" stroke-width="${(1*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(5*k).toFixed(1)}" opacity=".75"/>`;
   // plan: gold tee shot to where it finishes
   if(top&&LY.plan){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],L=Math.hypot(dx,dy),sd=top.m.sMean*sp*0.6+A.drift;
     const land=[tee[0]+dx/L*(A.carry+A.roll)+dy/L*sd,tee[1]+dy/L*(A.carry+A.roll)-dx/L*sd],[lx,ly]=S(land),[tx,ty]=S(tee);PL=[lx,ly];
     const [gx,gy]=S(gc);
-    g+=`<path d="M${lx},${ly}L${gx},${gy}" class="ph-line" stroke-width="${(1.6*k).toFixed(2)}" stroke-dasharray="${(5*k).toFixed(1)} ${(6*k).toFixed(1)}" filter="url(#ph-sh)"/>`;
-    g+=`<path d="M${tx},${ty}L${lx},${ly}" stroke="#C5F36B" stroke-width="${(8*k).toFixed(2)}" stroke-linecap="round" opacity=".28" filter="url(#ph-glow)"/><path class="ph-plan" d="M${tx},${ty}L${lx},${ly}" stroke-width="${(2.6*k).toFixed(2)}"/>`;
-    g+=`<circle class="ph-ring" cx="${lx}" cy="${ly}" r="${(8*k).toFixed(1)}" stroke-width="${(2.2*k).toFixed(2)}"/><circle cx="${lx}" cy="${ly}" r="${(2.6*k).toFixed(1)}" fill="#fff"/><circle cx="${tx}" cy="${ty}" r="${(4*k).toFixed(1)}" fill="#C5F36B" stroke="#0d140f" stroke-width="${(1.5*k).toFixed(2)}"/>`;
-    g+=pill(lx,ly,`${sh(top.m.club)} · ${Math.round(A.carry)}m`,lx>W/2?-1:1,'gold').replace('<circle','<circle style="display:none"');
+    g+=`<path d="M${lx},${ly}L${gx},${gy}" class="ph-line" stroke-width="${(1*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(5*k).toFixed(1)}" filter="url(#ph-sh)"/>`;
+    g+=`<path d="M${tx},${ty}L${lx},${ly}" stroke="#C5F36B" stroke-width="${(5*k).toFixed(2)}" stroke-linecap="round" opacity=".2" filter="url(#ph-glow)"/><path class="ph-plan" d="M${tx},${ty}L${lx},${ly}" stroke-width="${(1.5*k).toFixed(2)}"/>`;
+    g+=`<circle class="ph-ring" cx="${lx}" cy="${ly}" r="${(6.5*k).toFixed(1)}" stroke-width="${(1.2*k).toFixed(2)}"/><circle cx="${lx}" cy="${ly}" r="${(2*k).toFixed(1)}" fill="#fff"/><circle cx="${tx}" cy="${ty}" r="${(3*k).toFixed(1)}" fill="#C5F36B" stroke="#0d140f" stroke-width="${(1*k).toFixed(2)}"/>`;
+    const pt=`${sh(top.m.club)} · ${Math.round(A.carry)}m`,pw=(pt.length*7.4+20+16)*k,wv=Math.min(innerWidth,1136)*k,xr=(W-wv)/2+wv-136*k;g+=pill(lx,ly,pt,lx+pw>xr?-1:1,'gold').replace('<circle','<circle style="display:none"');
   }
   // distances to the middle of the green, pills alternating to the open side
-  if(LY.dist)[100,150,200,250,300].forEach(d=>{const s=len-d;if(s<45)return;const [x,y]=S(crsAlong(line,s));if(PL&&Math.abs(y-PL[1])<34*k)return;g+=pill(x,y,`${d}m`,x>W*0.55?-1:x<W*0.45?1:-1);});
+  if(LY.dist)[100,150,200,250,300].forEach(d=>{const s=len-d;if(s<45)return;const [x,y]=S(crsAlong(line,s));if(PL&&(Math.abs(y-PL[1])<30*k||(y>PL[1]&&y-PL[1]<64*k)))return;g+=pill(x,y,`${d}m`,x>W*0.55?-1:x<W*0.45?1:-1);});
   g+=crsLayersSvg(h,tee,S,ang,k,st,clubs,top);
   // flag
   const [fx,fy]=S(gc);g+=`<g transform="translate(${fx},${fy}) scale(${k.toFixed(3)})" filter="url(#ph-sh)" class="ph-flag"><line y2="-26"/><path d="M0,-26L15,-21L0,-16Z"/><circle r="2.6"/></g>`;
@@ -5607,7 +5607,7 @@ function crsLayersSvg(h,tee,S,ang,k,st,clubs,top){
   const L=crsLayOf(st),lc=st.lc||'All';
   const vis=crsMyShots(h.n).filter(x=>(lc==='All'||x.club===lc)&&((x.kind==='tee'&&L.tee)||(x.kind==='appr'&&L.appr)));
   let g='';
-  if(L.path)g+=vis.map(x=>{const [a,b]=S(x.a),[c,d]=S(x.b);return`<path d="M${a},${b}L${c},${d}" class="cm-my-path" stroke-width="${(1.3*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(3*k).toFixed(1)}"/>`;}).join('');
+  if(L.path)g+=vis.map(x=>{const [a,b]=S(x.a),[c,d]=S(x.b);return`<path d="M${a},${b}L${c},${d}" class="cm-my-path" stroke-width="${(.9*k).toFixed(2)}" stroke-dasharray="${(3*k).toFixed(1)} ${(3*k).toFixed(1)}"/>`;}).join('');
   // a heat glow once there are enough shots of a kind; dots always
   ['tee','appr'].forEach(kind=>{const pts=vis.filter(x=>x.kind===kind);if(pts.length<6)return;
     g+=`<g filter="url(#cm-heat2)" opacity=".8">${pts.map(x=>{const [a,b]=S(x.b);return`<circle cx="${a}" cy="${b}" r="${(14*k).toFixed(1)}" fill="${kind==='tee'?'#ffb020':'#4fc3ff'}" fill-opacity=".3"/>`;}).join('')}</g>`;});
@@ -5619,13 +5619,13 @@ function crsLayersSvg(h,tee,S,ang,k,st,clubs,top){
     if(top&&L.plan&&top.m.club===zc){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,sd=top.m.sMean*sp*0.6+A.drift,r_=A.carry+A.roll;
       z={c:[tee[0]+ux*r_+uy*sd,tee[1]+uy*r_-ux*sd],ux,uy};}
     const [cx,cy]=S(z.c),rot=(Math.atan2(z.ux,z.uy)-ang)*180/Math.PI,tf=`transform="rotate(${rot.toFixed(1)} ${cx} ${cy})"`;
-    if(L.sd2)g+=`<ellipse class="cm-tm2" cx="${cx}" cy="${cy}" rx="${(2*zm.sSD).toFixed(1)}" ry="${(2*zm.cSD).toFixed(1)}" ${tf} stroke-width="${(1.3*k).toFixed(2)}" stroke-dasharray="${(6*k).toFixed(1)} ${(5*k).toFixed(1)}"/>`;
-    if(L.sd1)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} fill="url(#cm-tmg)"/><ellipse class="cm-tm1" cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} stroke-width="${(1.2*k).toFixed(2)}"/>`;
+    if(L.sd2)g+=`<ellipse class="cm-tm2" cx="${cx}" cy="${cy}" rx="${(2*zm.sSD).toFixed(1)}" ry="${(2*zm.cSD).toFixed(1)}" ${tf} stroke-width="${(.9*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(4*k).toFixed(1)}"/>`;
+    if(L.sd1)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} fill="url(#cm-tmg)"/><ellipse class="cm-tm1" cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} stroke-width="${(.9*k).toFixed(2)}"/>`;
     // label: a small dark chip beside the zone, on the open side
-    const ex=(L.sd2?2:1)*Math.max(zm.sSD*Math.abs(Math.cos(rot*Math.PI/180))+zm.cSD*Math.abs(Math.sin(rot*Math.PI/180)),4),t=`TM ${crsShort(zc)}`,fs=11*k,w=(t.length*6.4+14)*k,hh=19*k;
-    const left=cx-ex-6*k-w>4*k,bx=left?cx-ex-6*k-w:cx+ex+6*k;
-    g+=`<g class="cm-chip"><rect x="${bx.toFixed(1)}" y="${(cy-hh/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}"/><text x="${(bx+w/2).toFixed(1)}" y="${(cy+fs*.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;}
-  g+=vis.map(x=>{const [a,b]=S(x.b);return`<circle class="cm-my ${x.kind}" cx="${a}" cy="${b}" r="${(4.6*k).toFixed(1)}" stroke-width="${(1.5*k).toFixed(2)}"><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></circle>`;}).join('');
+    // label: a small dark chip just below the zone, clear of the plan label beside it
+    const rr=rot*Math.PI/180,ey=(L.sd2?2:1)*(zm.sSD*Math.abs(Math.sin(rr))+zm.cSD*Math.abs(Math.cos(rr))),t=`TM ${crsShort(zc)}`,fs=10.5*k,w=(t.length*6.2+14)*k,hh=18*k,by=cy+ey+5*k;
+    g+=`<g class="cm-chip"><rect x="${(cx-w/2).toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(by+hh/2+fs*.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;}
+  g+=vis.map(x=>{const [a,b]=S(x.b);return`<circle class="cm-my ${x.kind}" cx="${a}" cy="${b}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.1*k).toFixed(2)}"><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></circle>`;}).join('');
   return g;
 }
 function crsMineNote(h,st,clubs,top){
