@@ -103,6 +103,7 @@ sub("showing on your right (lead) hand.", "showing on your lead hand.")
 sub("Club in your right (lead) hand only, left hand on your chest.", "Club in your lead hand only, other hand on your chest.")
 sub("aimed at the left edge so your current right miss works back to the middle.", "aimed at the side of the fairway away from your usual miss.")
 sub("mostly with 2-iron.", "lately.")
+sub("/* phone copies saved with a stale date (the old draft-date bug); the baked rounds r35_19nov and r37_05dec replace them */\nconst SUPERSEDED=new Set(['r35_12nov','r38_28nov']);", "const SUPERSEDED=new Set();")
 
 # guard: nothing personal may survive
 leaks = re.findall(r"Benny|Ben Postle|left-handed|JPX|Qi10|Tensei|Golf Pride|r3\d_\d\d[a-z]{3}|swingsync-20", s)

@@ -294,6 +294,16 @@ select.inp{padding-right:28px;}
 .b80done b{display:block;color:var(--ink);font-size:15px;}
 .b80done span{display:block;color:var(--ink2,var(--ink3));font-size:12.5px;}
 .cps li b{font-size:14.5px;font-weight:600;}
+.b80h{font-size:12.5px;font-weight:600;color:var(--ink3);margin:18px 0 6px;}
+.b80work{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+.b80work div{background:var(--fill);border-radius:10px;padding:10px 8px;text-align:center;}
+.b80work b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;}
+.b80work span{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px;}
+.b80tn{margin-top:6px;font-variant-numeric:tabular-nums;}
+.b80tn>div{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline;}
+.b80tn>div.h{border-top:0;padding:0 0 4px;font-size:11.5px;color:var(--ink3);}
+.b80tn>div span:not(.k){text-align:right;}
+.b80tn .k{font-size:13.5px;}.b80tn .o{color:var(--ink3);font-size:14px;}.b80tn .n{font-weight:700;font-size:15px;}
 .cps li .st{font-size:12.5px;white-space:nowrap;}
 .levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-top:16px;}
 .lever{background:var(--fill);border-radius:13px;padding:10px 12px;}
@@ -3215,6 +3225,54 @@ function b80Track(form,best){
   return `<svg viewBox="0 0 ${W} 86" style="width:100%;max-width:520px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Average of your last five rounds ${form!=null?form.toFixed(1):''}, goal 79">${s}</svg>`;
 }
 function b80Hit(){const start=new Date(B80.start+'T00:00:00');return fullRounds().filter(r=>{const d=rDate(r);return d&&d>=start&&r.gross<=B80.goal&&r.tee!=='red';}).sort((a,b)=>rDate(a)-rDate(b))[0]||null;}
+/* the road to the goal: every round with a five-round average, the practice underneath, then and now */
+function b80Path(hitR){
+  const start=new Date(B80.start+'T00:00:00'),end=new Date(B80.end+'T00:00:00'),day=864e5;
+  const all=fullRounds().filter(r=>r.tee!=='red'&&rDate(r)).sort((a,b)=>rDate(a)-rDate(b));
+  const before=all.filter(r=>rDate(r)<start).slice(-10),since=all.filter(r=>rDate(r)>=start),last5=all.slice(-5);
+  if(!before.length||!since.length)return '';
+  const x0=rDate(before[0]),W=340,L=26,Rr=W-8,top=10,ph=112,lane=ph+top+14;
+  const X=d=>L+(d-x0)/(end-x0)*(Rr-L);
+  const sh=all.filter(r=>rDate(r)>=x0),gs=sh.map(r=>r.gross),lo=Math.min(76,...gs)-1,hi=Math.max(...gs)+1,Y=g=>top+(hi-g)/(hi-lo)*ph;
+  const roll=all.map((r,i)=>{const w=all.slice(Math.max(0,i-4),i+1);return{d:rDate(r),v:w.length>=3?w.reduce((a,x)=>a+x.gross,0)/w.length:null};}).filter(p=>p.d>=x0&&p.v!=null);
+  let g=`<rect x="${X(start)}" y="${top-4}" width="${Rr-X(start)}" height="${ph+8}" rx="6" style="fill:var(--fill)"/>`;
+  [80,85,90,95].filter(v=>v>lo&&v<hi).forEach(v=>{g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" style="font-size:10.5px;fill:var(--ink3)">${v}</text>`;});
+  g+=`<line x1="${L}" x2="${Rr}" y1="${Y(B80.goal+.5)}" y2="${Y(B80.goal+.5)}" style="stroke:var(--accent-text);stroke-width:1.2;stroke-dasharray:3 4"/><text x="${L+4}" y="${Y(B80.goal+.5)-5}" style="font-size:10.5px;fill:var(--accent-text)">break 80</text>`;
+  g+=`<text x="${X(start)+5}" y="${top+8}" style="font-size:10.5px;fill:var(--ink3)">Goal set ${start.getDate()} Oct</text>`;
+  g+=`<path d="${roll.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+','+Y(p.v).toFixed(1)).join('')}" style="fill:none;stroke:var(--ink2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>`;
+  sh.forEach(r=>{const hit=r===hitR;g+=`<circle cx="${X(rDate(r))}" cy="${Y(r.gross)}" r="${hit?6:4}" style="fill:${hit?'var(--accent)':'var(--panel,var(--bg))'};stroke:${hit?'var(--panel,var(--bg))':'var(--ink3)'};stroke-width:${hit?2.5:1.5}"><title>${esc(r.label)}: ${r.gross}</title></circle>`;});
+  if(hitR)g+=`<text x="${X(rDate(hitR))-9}" y="${Y(hitR.gross)+4}" text-anchor="end" style="font-size:12.5px;font-weight:700;fill:var(--accent-text)">${hitR.gross}</text>`;
+  /* practice lane */
+  const tm=RANGE.filter(s=>s.shots).map(s=>({d:rDate({label:s.date}),n:tmClassify(s).reduce((a,c)=>a+c.shots.length,0)})).filter(s=>s.d&&s.d>=x0);
+  const drillDays=[...new Set(prState().log.map(e=>e.date))].map(d=>new Date(d+'T00:00:00')).filter(d=>d>=x0);
+  g+=`<text x="${L-6}" y="${lane+4}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">sim</text><line x1="${L}" x2="${Rr}" y1="${lane}" y2="${lane}" style="stroke:var(--line)"/>`;
+  tm.forEach(s=>{const h=Math.max(4,Math.min(14,s.n/7));g+=`<rect x="${X(s.d)-1.5}" y="${lane-h/2}" width="3" height="${h}" rx="1.5" style="fill:var(--gain)"><title>Trackman ${s.d.getDate()}/${s.d.getMonth()+1}: ${s.n} shots</title></rect>`;});
+  g+=`<text x="${L-6}" y="${lane+15}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">drills</text>`;
+  drillDays.forEach(d=>{g+=`<circle cx="${X(d)}" cy="${lane+12}" r="2.5" style="fill:var(--good)"><title>Drills logged</title></circle>`;});
+  const mo=[];for(let m=new Date(x0.getFullYear(),x0.getMonth()+1,1);m<=end;m=new Date(m.getFullYear(),m.getMonth()+1,1))mo.push(m);
+  mo.forEach(m=>{g+=`<text x="${X(m)}" y="${lane+32}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink3)">${m.toLocaleString('en-AU',{month:'short'})}</text>`;});
+  const svg=`<svg viewBox="0 0 ${W} ${lane+36}" style="width:100%;max-width:560px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Every round since ${esc(before[0].label)}, with a five-round average falling to ${(last5.reduce((a,r)=>a+r.gross,0)/last5.length).toFixed(1)}">${g}</svg>`;
+  /* then and now */
+  const B=b80Stats(before),N=b80Stats(last5),gir=rs=>{const v=rs.map(r=>r.gir).filter(v=>v!=null);return v.length?v.reduce((a,x)=>a+x,0)/v.length:null;};
+  const idx0=idxAt({label:`${start.getDate()} Oct`}),idx1=HCP_CURRENT;
+  const drv=sess=>{const so=sess.flatMap(s=>tmClassify(s).filter(c=>c.club==='Driver').flatMap(c=>c.shots.filter(x=>x.solid&&x.carry!=null)));return so.length>=5?so.reduce((a,x)=>a+x.carry,0)/so.length:null;};
+  const tmS=RANGE.filter(s=>s.shots&&rDate({label:s.date})),withDr=tmS.filter(s=>tmClassify(s).some(c=>c.club==='Driver'));
+  const dOld=drv(withDr.filter(s=>rDate({label:s.date})<new Date(2026,10,1))),dNew=drv(withDr.slice(0,3));
+  const rows=[
+    ['Average score',B.avg,N.avg,1,true],['Doubles a round',B.dbl,N.dbl,1,true],['Putts a round',B.putts,N.putts,1,true],
+    ['Greens hit',gir(before),gir(last5),0,false,'%'],['Handicap',idx0,idx1,1,true],
+    ...(dOld&&dNew?[['Driver carry, sim',dOld,dNew,0,false,' m']]:[])
+  ].filter(r=>r[1]!=null&&r[2]!=null);
+  const tbl=`<div class="b80tn"><div class="h"><span></span><span>Before</span><span>Last 5</span></div>${rows.map(r=>{const better=r[4]?r[2]<r[1]:r[2]>r[1],u=r[5]||'';return `<div><span class="k">${r[0]}</span><span class="o">${r[1].toFixed(r[3])}${u}</span><span class="n" style="color:${better?'var(--good)':'var(--ink)'}">${r[2].toFixed(r[3])}${u}</span></div>`;}).join('')}</div>
+    <p class="note" style="margin-top:6px">Before is your ${before.length} rounds up to ${esc(before[before.length-1].label)}. Handicap is your GA index on ${start.getDate()} Oct and now.${dOld&&dNew?' Driver carry compares your October sim sessions with your last three, which are on the new driver.':''}</p>`;
+  const tmSince=tmS.filter(s=>rDate({label:s.date})>=start),shots=tmSince.reduce((a,s)=>a+tmClassify(s).reduce((x,c)=>x+c.shots.length,0),0);
+  const drills=prState().log.filter(e=>new Date(e.date+'T00:00:00')>=start).length,rounds=fullRounds().filter(r=>{const d=rDate(r);return d&&d>=start;}).length;
+  const work=`<div class="b80work"><div><b>${rounds}</b><span>rounds</span></div><div><b>${tmSince.length}</b><span>sim sessions</span></div><div><b>${shots}</b><span>sim shots</span></div><div><b>${drills}</b><span>drills logged</span></div></div>`;
+  return `<div class="b80h">The road here</div>${svg}
+    <p class="note" style="margin-top:2px">Dots are rounds and the line is your five-round average. Underneath, each bar is a sim session (taller means more shots) and each dot is a day you logged drills.</p>
+    <div class="b80h">Since ${start.getDate()} October</div>${work}
+    <div class="b80h">Then and now</div>${tbl}`;
+}
 function homeB80(){
   const all=fullRounds(),since=all.filter(r=>{const d=rDate(r);return d&&d>=new Date(B80.start+'T00:00:00');}),last5=all.slice(-5);
   const S=b80Stats(last5),best=Math.min(...all.map(r=>r.gross)),bestSince=since.length?Math.min(...since.map(r=>r.gross)):null;
@@ -3225,11 +3283,11 @@ function homeB80(){
     ['Doubles a round',S.dbl,3,1],['Putts a round',S.putts,33,1],['Chips per missed green',S.cpm,1.3,2],['Par 3s, over par',S.p3,0.8,2],['Penalties a round',S.pen,0.7,1]
   ].filter(l=>l[1]!=null);
   $id('b80').innerHTML=`<div class="ch"><h3>Break 80 by Christmas</h3><span class="sub">${hitR?`Done, ${daysToXmas()} days early`:`${daysToXmas()} days`}</span></div>
-    ${hitR?`<div class="b80done"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><div><b>${hitR.gross} on ${esc(hitR.label)}</b><span>Goal reached. Best since October: ${bestSince}.</span></div></div>`:''}
-    ${b80Track(S.avg,best)}
+    ${hitR?`<div class="b80done"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg><div><b>${hitR.gross} on ${esc(hitR.label)}</b><span>Goal reached${(()=>{const w=whsRounds(),me=w.find(x=>x.r===hitR);return me&&w.every(x=>x.diff>=me.diff)?`, with your best differential of the year (${me.diff})`:'';})()}.</span></div></div>`:''}
+    ${hitR?b80Path(hitR):b80Track(S.avg,best)}
     <ul class="cps">${cps.map((c,i)=>`<li class="${i===nowIdx?'now':''}${hitR&&c.best!=null&&c.avg==null?' done':''}"><span class="w">${c.label==='End Oct'?'End of October':c.label==='End Nov'?'End of November':'Christmas'}</span><div><b>${c.avg!=null?`Average ${c.avg}`:''}${c.avg!=null&&(c.dbl!=null||c.best!=null)?', ':''}${c.dbl!=null?`${c.dbl} doubles or fewer`:''}${c.best!=null?(c.avg!=null?'break 85 once':`Shoot ${c.best} or better`):''}</b>${i===nowIdx?`<span class="st">${status(c)}</span>`:''}${hitR&&c.best!=null&&c.avg==null?`<span class="st">Done: ${hitR.gross} on ${esc(hitR.label)}</span>`:''}</div></li>`).join('')}</ul>
-    <div class="levers">${lev.map(l=>{const ok=l[1]<=l[2];return `<div class="lever"><div class="k">${l[0]}</div><div class="v" style="color:${ok?'var(--good)':'var(--ink)'}">${l[1].toFixed(l[3])}</div><div class="t">target ${l[2]} or less</div></div>`;}).join('')}</div>
-    <p class="note" style="margin-top:10px">Levers use your last ${S.n} rounds.</p>`;
+    ${hitR?'':`<div class="levers">${lev.map(l=>{const ok=l[1]<=l[2];return `<div class="lever"><div class="k">${l[0]}</div><div class="v" style="color:${ok?'var(--good)':'var(--ink)'}">${l[1].toFixed(l[3])}</div><div class="t">target ${l[2]} or less</div></div>`;}).join('')}</div>
+    <p class="note" style="margin-top:10px">Levers use your last ${S.n} rounds.</p>`}`;
 }
 function homeHead(){
   const h=new Date().getHours(),m=sgMeasured();
@@ -3260,11 +3318,12 @@ function prepRound(r){
   r.out=half(r.strokes.slice(0,9));r.inn=half(r.strokes.slice(9));r.gross=(r.out??0)+(r.inn??0);
   r.blow=r.strokes.reduce((a,s,i)=>a+Math.max(0,(s||0)-parOf(r,i)-1),0);return r;
 }
+const SUPERSEDED=new Set();
 function syncDeviceRounds(){
   for(let i=R.length-1;i>=0;i--)if(R[i]._device)R.splice(i,1);
   SOCIAL_R.length=0;AWAY_R.length=0;
   const saved=store.get(ROUNDS_KEY,[]);
-  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key)return;if(r.away){r._device=true;AWAY_R.push(prepRound(r));return;}if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
+  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key||SUPERSEDED.has(r.key))return;if(r.away){r._device=true;AWAY_R.push(prepRound(r));return;}if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
   R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
 }
 const teeName=t=>t?t[0].toUpperCase()+t.slice(1):'';
