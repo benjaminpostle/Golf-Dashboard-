@@ -2537,6 +2537,8 @@ async function askClaude(messages,opts){
   const saveCustom=o=>{try{localStorage.setItem(LKEY,JSON.stringify(o));}catch(e){}};
   const BUILTIN_DEF={'temp-oct26':{name:'Temp · H1 out, 5 split 5A/5B',out:[1,5],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4}],rating:{cr:71,sl:124,tees:{blue:{cr:71,sl:124},white:{cr:69,sl:123},red:{cr:67,sl:117}}}},
     'temp-oct31':{name:'Temp · 6 & 13 out, 5A/5B & 15A/15B in (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:116,tees:{blue:{cr:70,sl:116},red:{cr:66,sl:110}}}},
+    /* Wynnum Golf Club, members' (blue) tees, 5353 m, par 70. Par and index from a published scorecard (allsquaregolf); check against the club's card and edit after the round */
+    'away-wynnum':{name:'Wynnum',away:true,holesAway:[{h:'1',p:4,si:18},{h:'2',p:5,si:9},{h:'3',p:4,si:6},{h:'4',p:4,si:15},{h:'5',p:3,si:16},{h:'6',p:3,si:12},{h:'7',p:4,si:14},{h:'8',p:4,si:7},{h:'9',p:3,si:11},{h:'10',p:4,si:2},{h:'11',p:4,si:17},{h:'12',p:5,si:8},{h:'13',p:5,si:13},{h:'14',p:4,si:4},{h:'15',p:3,si:1},{h:'16',p:3,si:5},{h:'17',p:4,si:3},{h:'18',p:4,si:10}],rating:{cr:68,sl:121}},
     'temp-dec05':{name:'Temp · 15A long tee (210 m), else as Oct 31 (par 70)',out:[5,6,13,15],temps:[{h:'5A',p:4,after:4},{h:'5B',p:3,after:4},{h:'15A-L',p:3,after:14},{h:'15B',p:3,after:14}],rating:{cr:70,sl:116,tees:{blue:{cr:70,sl:116},red:{cr:66,sl:110}}}}};
   function allLayouts(){ // std + built-ins (with any saved edits) + custom
     const c=loadCustom(),list=[{id:'std',name:'Standard',out:[],temps:[],rating:null,builtin:true}];
@@ -2597,7 +2599,7 @@ async function askClaude(messages,opts){
   $('lay-new-btn').onclick=()=>openEditor('std');
   // away course editor: name, par and stroke index per hole, rating
   let AED=null;
-  function openAway(id){const c=loadCustom(),d=id&&c[id];
+  function openAway(id){const c=loadCustom(),d=id&&(c[id]||(BUILTIN_DEF[id]&&BUILTIN_DEF[id].away?BUILTIN_DEF[id]:null));
     AED=d?{id,name:d.name,holes:d.holesAway.map(h=>({...h})),cr:d.rating?d.rating.cr:'',sl:d.rating?d.rating.sl:''}:{id:'away-'+Date.now(),name:'',holes:[...Array(18).keys()].map(i=>({h:String(i+1),p:4,si:null})),cr:'',sl:''};
     $('lay-editor').style.display='block';paintAway();}
   function paintAway(){
