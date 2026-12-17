@@ -94,7 +94,7 @@ s=_re.sub(r"const CLUB_PHOTO=\{.*?\};\n", "const CLUB_PHOTO={};\n", s, count=1, 
 assert 'data:image/webp' not in s, 'club photos left in player.html'
 
 sub("left-handed, Pacific GC blue tees. Known leaks: approach proximity, lag putting/3-putts, up-and-down conversion. Currently playing a cut shape and often 2-iron off the tee.", "Pacific GC member.")
-sub("Ben Postle (Benny), left-handed golfer, Pacific Golf Club Brisbane. GA handicap ${HCP_CURRENT} (from 18 in April). Goal: break 80 by Christmas, long term scratch.",
+sub("Ben Postle (Benny), left-handed golfer, Pacific Golf Club Brisbane. GA handicap ${HCP_CURRENT} (from 18 in April). Goal: break 80 by Christmas${(()=>{try{const h=b80Hit();return h?` (done: ${h.gross} on ${h.label})`:'';}catch(e){return '';}})()}, long term scratch.",
     "Golfer at Pacific Golf Club Brisbane. GA handicap ${HCP_CURRENT}.")
 sub(" Uses 2-iron off most tees. Golf Pride reverse taper pistol putter grip, 35 inch putter.", "")
 sub("(+ = closed, ball right for him); path near neutral; misses are pull-hooks right from a closed face.", "(+ = right of target).")
