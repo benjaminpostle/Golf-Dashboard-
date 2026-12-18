@@ -4281,15 +4281,19 @@ function txCompare(all){
 
 /* ---- on-course distances by club (Garmin), next to Trackman carry + roll ----
    A shot measures to where the next one was hit; the last full shot on a hole measures to the pin.
-   Chips, putts and recoveries are left out. A shot under 70% of the club's Trackman total counts as short
-   (a mishit, punch-out or the watch merging shots) and stays out of the median. */
+   Only full swings count, worked out automatically: chips, putts and recoveries are dropped, and so is any shot
+   outside 85–120% of the club's Trackman carry + roll (punch-outs, bump-and-runs, shanks, or the watch merging shots).
+   Clubs with no Trackman number use 85–120% of their own on-course median. */
 function ocClubs(){
   const tm=(()=>{try{return crsClubs();}catch(e){return {};}})(),by={};
   GARMIN_ROUNDS.forEach(r=>r.shots.forEach(x=>{const club=x[2],m=x[9],type=x[10];
     if(!club||club==='Putter'||['CHIP','PUTT','RECOVERY'].includes(type)||m<40)return;
-    const t=tm[club],full=t?m>=0.7*(t.carry+t.roll):true,o=by[club]||(by[club]={club,full:[],short:[],tm:t?Math.round(t.carry+t.roll):null,carry:t?Math.round(t.carry):null});
-    (full?o.full:o.short).push({m,where:r.course||'Pacific',date:r.date});}));
-  return Object.values(by).map(o=>{const v=o.full.map(x=>x.m).sort((a,b)=>a-b),med=v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null;return Object.assign(o,{med});})
+    const t=tm[club],o=by[club]||(by[club]={club,all:[],full:[],short:[],tm:t?Math.round(t.carry+t.roll):null,carry:t?Math.round(t.carry):null});
+    o.all.push({m,where:r.course||'Pacific',date:r.date});}));
+  const median=v=>{v=v.slice().sort((a,b)=>a-b);return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null;};
+  return Object.values(by).map(o=>{const ref=o.tm||median(o.all.map(x=>x.m));
+      o.all.forEach(x=>(x.m>=0.85*ref&&x.m<=1.2*ref?o.full:o.short).push(x));
+      return Object.assign(o,{med:median(o.full.map(x=>x.m))});})
     .sort((a,b)=>(b.tm||b.med||0)-(a.tm||a.med||0));
 }
 function txOnCourse(){
@@ -4297,8 +4301,8 @@ function txOnCourse(){
   if(!rows.length){el.innerHTML='';return;}
   el.innerHTML=`<div class="ch"><h3>On course vs Trackman</h3><span class="sub">${rounds} Garmin round${rounds>1?'s':''}: ${[...new Set(GARMIN_ROUNDS.map(r=>r.course||'Pacific'))].join(', ')}</span></div>
   <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Trackman<br><small>carry + roll</small></th><th>On course<br><small>median</small></th><th>Diff</th><th>Shots</th></tr></thead><tbody>
-  ${rows.map(o=>{const d=o.med!=null&&o.tm!=null?Math.round(o.med-o.tm):null;return`<tr><td class="lbl">${esc(txShort(o.club))}</td><td>${o.tm??'–'}</td><td><b>${o.med!=null?Math.round(o.med):'–'}</b></td><td class="${d==null?'':d<=-8?'bad':d>=8?'good':''}">${d==null?'':(d>=0?'+':'−')+Math.abs(d)}</td><td>${o.full.length}${o.short.length?` <span class="muted">+${o.short.length} short</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
-  <p class="note">From your Garmin shot tracking. A shot measures to where you hit the next one, and a shot that finishes on the green measures to the pin. "Short" ones (under 70% of the Trackman number: mishits, punch-outs, or the watch merging shots) stay out of the median.</p>`;
+  ${rows.map(o=>{const d=o.med!=null&&o.tm!=null?Math.round(o.med-o.tm):null;return`<tr><td class="lbl">${esc(txShort(o.club))}</td><td>${o.tm??'–'}</td><td><b>${o.med!=null?Math.round(o.med):'–'}</b></td><td class="${d==null?'':d<=-8?'bad':d>=8?'good':''}">${d==null?'':(d>=0?'+':'−')+Math.abs(d)}</td><td>${o.full.length}${o.short.length?` <span class="muted">+${o.short.length} not full</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
+  <p class="note">From your Garmin shot tracking. A shot measures to where you hit the next one, and a shot that finishes on the green measures to the pin. Only full swings count: anything outside 85–120% of the club's Trackman number (punch-outs, bump-and-runs, shanks, or the watch merging shots) is left out automatically and shown as "not full".</p>`;
 }
 /* ---- gapping ladder ---- */
 function txGapping(sel){
