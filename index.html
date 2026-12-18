@@ -1387,16 +1387,24 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .hud-hgrid button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:8px 0;font:inherit;cursor:pointer}
 .hud-hgrid button b{display:block;font-size:17px}.hud-hgrid button small{font-size:10.5px;opacity:.7}
 .hud-hgrid button.on{background:var(--accent);color:#14200f;border-color:var(--accent)}
-.oc-svg{display:block;margin-top:8px;font-family:var(--font)}
-.oc-grid{stroke:var(--grid)}.oc-zero{stroke:#6fb4f0;stroke-width:1.5;stroke-dasharray:3 3}.oc-short{fill:#f08a6a;fill-opacity:.04}.oc-sep{stroke:var(--line,rgba(255,255,255,.06))}
-.oc-ax{font-size:11px;fill:var(--ink3)}.oc-axz{fill:#6fb4f0;font-weight:600}.oc-club{font-size:14px;font-weight:700;fill:var(--ink)}
-.oc-tmb{fill:#4A9BE0;fill-opacity:.25;stroke:#4A9BE0;stroke-opacity:.45}
-.oc-rng{stroke:var(--accent);stroke-opacity:.5;stroke-width:2}.oc-dot{fill:var(--accent);stroke:var(--panel,#111);stroke-width:1.5}
-.oc-med{fill:var(--ink)}.oc-med.neg{fill:#f08a6a}.oc-med.pos{fill:var(--accent)}
-.oc-v{font-size:16px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums}.oc-v.neg{fill:#f08a6a}.oc-v.pos{fill:var(--accent)}
-.oc-s{font-size:11px;fill:var(--ink3);font-variant-numeric:tabular-nums}
-.oc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--ink3)}.oc-leg span{display:inline-flex;align-items:center;gap:6px}
-.oc-k{display:inline-block}.oc-k.tm{width:18px;height:11px;border-radius:3px;background:rgba(74,155,224,.3);border:1px solid rgba(74,155,224,.6)}.oc-k.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.oc-k.med{width:4px;height:14px;border-radius:2px;background:var(--ink)}
+.ocl{margin-top:10px;font-variant-numeric:tabular-nums}
+.ocl-h,.ocl-r{display:grid;grid-template-columns:minmax(58px,1fr) 52px 34px 36px minmax(96px,1.6fr);align-items:center;column-gap:8px}
+.ocl-h{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.ocl-h span:nth-child(2),.ocl-h span:nth-child(3),.ocl-h span:nth-child(4){text-align:right}
+.ocl-r{padding:9px 0;border-bottom:1px solid var(--line)}
+.ocl-c{font-size:14px;font-weight:600}
+.ocl-n{text-align:right;line-height:1.05}.ocl-n b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}.ocl-n small{font-size:10.5px;color:var(--ink3)}
+.ocl-t{text-align:right;font-size:14px;color:var(--ink3)}
+.ocl-d{text-align:right;font-size:13px;font-weight:600;color:var(--ink3)}.ocl-d.neg{color:#E8876E}.ocl-d.pos{color:var(--accent-text,var(--accent))}
+.ocl-s{width:100%;height:24px;display:block;overflow:visible}
+.ocl-s .b{stroke:var(--line);stroke-width:1}
+.ocl-s .t{fill:none;stroke:var(--ink3);stroke-opacity:.7;stroke-width:1}
+.ocl-s .k{stroke:var(--ink);stroke-opacity:.55;stroke-width:1.5}
+.ocl-s .m{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.ocl-s .m.neg{stroke:#E8876E}.ocl-s .m.pos{stroke:var(--accent)}
+.ocl-x{display:grid;grid-template-columns:minmax(58px,1fr) 52px 34px 36px minmax(96px,1.6fr);column-gap:8px;font-size:10.5px;color:var(--ink3);padding-top:5px}
+.ocl-x span{grid-row:1;grid-column:5}.ocl-x span:nth-child(1){justify-self:start}.ocl-x span:nth-child(2){justify-self:center}.ocl-x span:nth-child(3){justify-self:end}
+.ocl-s .z{stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 2}
+.ocl-f{margin-top:10px}
 .cm-lay{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.cm-lay>span{font-size:11.5px;color:var(--ink3);width:38px}
 .cm-lay button{border:1px solid var(--bd);background:var(--panel2);color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}.cm-lay button.on{background:var(--panel3);color:var(--ink);border-color:var(--ink3)}
 .cm-my{stroke:#fff}.cm-my.tee{fill:#ffb020}.cm-my.appr{fill:#4fc3ff}.cm-my-path{fill:none;stroke:#fff;stroke-opacity:.8}
@@ -4478,30 +4486,31 @@ function txOnCourse(){
   const el=$id('tx-oc');if(!el)return;
   const tm=(()=>{try{return crsClubs();}catch(e){return {};}})();
   const rows=ocClubs().filter(o=>o.full.length&&o.tm!=null);if(!rows.length){el.innerHTML='';return;}
-  const rounds=GARMIN_ROUNDS.length,courses=[...new Set(GARMIN_ROUNDS.map(r=>r.course||'Pacific'))].join(', ');
-  const sd=v=>{if(v.length<2)return null;const m=v.reduce((a,b)=>a+b,0)/v.length;return Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/(v.length-1));};
-  rows.forEach(o=>{const t=tm[o.club];o.tsd=t?Math.round(t.cSD):0;o.sd=sd(o.full.map(x=>x.m));o.d=Math.round(o.med-o.tm);});
-  // everything is drawn relative to Trackman: 0 is your sim number for that club
-  const R=40,Wd=Math.max(300,Math.min(640,(el.clientWidth||360)-28)),L=46,Rt=Wd-88,rh=46,top=26,H=top+rows.length*rh+20;
-  const X=v=>L+(Math.max(-R,Math.min(R,v))+R)/(2*R)*(Rt-L);
-  let g=`<rect x="${L}" y="${top-6}" width="${X(0)-L}" height="${H-top-14}" class="oc-short"/>`;
-  [-40,-20,0,20,40].forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top-6}" y2="${H-14}" class="${v===0?'oc-zero':'oc-grid'}"/><text x="${X(v)}" y="${H-1}" class="oc-ax${v===0?' oc-axz':''}" text-anchor="middle">${v===0?'Trackman':(v>0?'+':'−')+Math.abs(v)}</text>`;});
-  g+=`<text x="${X(-R)}" y="${top-11}" class="oc-ax">← shorter on course</text><text x="${X(R)}" y="${top-11}" class="oc-ax" text-anchor="end">longer →</text>`;
-  rows.forEach((o,i)=>{const y=top+i*rh+rh/2,cls=o.d<=-8?'neg':o.d>=8?'pos':'';
-    if(i)g+=`<line x1="8" x2="${Wd-4}" y1="${y-rh/2}" y2="${y-rh/2}" class="oc-sep"/>`;
-    g+=`<text x="${L-10}" y="${y+5}" class="oc-club" text-anchor="end">${esc(txShort(o.club))}</text>`;
-    g+=`<rect x="${X(-o.tsd)}" y="${y-11}" width="${Math.max(3,X(o.tsd)-X(-o.tsd))}" height="22" rx="5" class="oc-tmb"><title>${esc(o.club)} Trackman ${o.tm} m, ±${o.tsd} m (1 SD)</title></rect>`;
-    const v=o.full.map(x=>x.m-o.tm);
-    if(v.length>1)g+=`<line x1="${X(Math.min(...v))}" x2="${X(Math.max(...v))}" y1="${y}" y2="${y}" class="oc-rng"/>`;
-    o.full.forEach(x=>{const dv=x.m-o.tm;g+=`<circle cx="${X(dv)}" cy="${y}" r="5" class="oc-dot"><title>${esc(o.club)} ${Math.round(x.m)} m (${dv>=0?'+':'−'}${Math.abs(Math.round(dv))} vs Trackman) · ${esc(x.where)} ${x.date.slice(8)}/${x.date.slice(5,7)}</title></circle>`;});
-    g+=`<rect x="${X(o.d)-2}" y="${y-12}" width="4" height="24" rx="2" class="oc-med ${cls}"/>`;
-    g+=`<text x="${Wd-6}" y="${y+1}" class="oc-v ${cls}" text-anchor="end">${o.d>=0?'+':'−'}${Math.abs(o.d)} m</text>
-      <text x="${Wd-6}" y="${y+16}" class="oc-s" text-anchor="end">${Math.round(o.med)} vs ${o.tm} · ${o.full.length}</text>`;});
-  const left=ocClubs().reduce((a,o)=>a+o.short.length,0);
-  el.innerHTML=`<div class="ch"><h3>On course vs Trackman</h3><span class="sub">${rounds} Garmin round${rounds>1?'s':''}: ${esc(courses)}</span></div>
-    <div class="legend oc-leg"><span><i class="oc-k tm"></i>Trackman ±1 SD</span><span><i class="oc-k dot"></i>Course shot</span><span><i class="oc-k med"></i>Course median</span></div>
-    <svg viewBox="0 0 ${Wd} ${H}" width="100%" class="oc-svg" role="img" aria-label="On-course distance per club relative to Trackman">${g}</svg>
-    <p class="note">Each row is one club, lined up on its Trackman number (the centre line). Dots left of it went shorter on the course, right went longer. The right column is the median gap, then your on-course median vs Trackman and the number of full swings. ${left?`${left} punch-outs, bump-and-runs and mishits are left out automatically.`:''}</p>`;
+  const rounds=GARMIN_ROUNDS.length;
+  rows.forEach(o=>{const t=tm[o.club];o.tsd=t?Math.round(t.cSD):0;o.d=Math.round(o.med-o.tm);});
+  // the spread strip is centred on each club's Trackman number, ±30 m either side
+  const R=30,P=v=>((Math.max(-R,Math.min(R,v))+R)/(2*R)*100).toFixed(2)+'%';
+  const name=c=>c==='3 Wood'?'3 wood':/ Iron$/.test(c)?c.replace(' Iron',' iron'):c;
+  el.innerHTML=`<div class="ch"><h3>Club distances</h3><span class="sub">On course vs Trackman · ${rounds} round${rounds>1?'s':''}</span></div>
+  <div class="ocl">
+    <div class="ocl-h"><span>Club</span><span>Course</span><span>Sim</span><span></span><span>Spread</span></div>
+    ${rows.map(o=>{const cls=o.d<=-8?'neg':o.d>=8?'pos':'';
+      return`<div class="ocl-r">
+        <span class="ocl-c">${esc(name(o.club))}</span>
+        <span class="ocl-n"><b>${Math.round(o.med)}</b><small>${o.full.length} shot${o.full.length>1?'s':''}</small></span>
+        <span class="ocl-t">${o.tm}</span>
+        <span class="ocl-d ${cls}">${o.d===0?'0':(o.d>0?'+':'−')+Math.abs(o.d)}</span>
+        <svg class="ocl-s" role="img" aria-label="${esc(o.club)}: course shots against Trackman">
+          <line x1="0" x2="100%" y1="50%" y2="50%" class="b"/>
+          <rect x="${P(-o.tsd)}" width="${(Math.max(2,2*Math.min(o.tsd,R))/(2*R)*100).toFixed(2)}%" y="5" height="14" rx="7" class="t"><title>Trackman ${o.tm} m ±${o.tsd}</title></rect>
+          <line x1="50%" x2="50%" y1="3" y2="21" class="z"/>
+          ${o.full.map(x=>`<line x1="${P(x.m-o.tm)}" x2="${P(x.m-o.tm)}" y1="7" y2="17" class="k"><title>${Math.round(x.m)} m · ${esc(x.where)} ${x.date.slice(8)}/${x.date.slice(5,7)}</title></line>`).join('')}
+          <line x1="${P(o.d)}" x2="${P(o.d)}" y1="1" y2="23" class="m ${cls}"/>
+        </svg>
+      </div>`;}).join('')}
+    <div class="ocl-x"><span>−30</span><span>sim</span><span>+30</span></div>
+  </div>
+  <p class="note ocl-f">Course is your median full swing, with roll, from Garmin. The spread is centred on your sim number: each tick is a course shot, the outline is the sim's normal spread (±1 SD), the long tick is your course median. Punch-outs and mishits are left out.</p>`;
 }
 /* ---- gapping ladder ---- */
 function txGapping(sel){
