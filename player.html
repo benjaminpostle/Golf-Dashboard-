@@ -3958,11 +3958,12 @@ function viewShots(){
   <div class="s12 tx-sec"><h2>Delivery over time</h2><span class="sub">Median per session, newest in lime</span></div>
   <div class="s12 tx-spark" id="tx-time"></div>
   <div class="panel s6" id="tx-cmp"></div>
-  <div class="panel s6" id="tx-gap"></div>`;
+  <div class="panel s6" id="tx-gap"></div>
+  <div class="panel s6" id="tx-oc"></div>`;
   const run=(n,f)=>{try{f();}catch(e){console.error('shots '+n,e);}};
   run('trend',()=>txTrend(allShots,st.club));run('disp',()=>txDisp(full,ySel,newest,st.sess==='all'));run('flight',()=>txFlight(full));run('grid',()=>txGrid(full));
   run('side',()=>txSideView(full));run('top',()=>txTopView(full));run('face',()=>txFace(full));run('low',()=>txLow(full,aa));
-  run('time',()=>txTime(allShots,tgt));run('cmp',()=>txCompare(allShots,P));run('gap',()=>txGapping(st.club));
+  run('time',()=>txTime(allShots,tgt));run('cmp',()=>txCompare(allShots,P));run('gap',()=>txGapping(st.club));run('oc',()=>txOnCourse());
   // wiring
   wireBag();
   $id('tx-sess').onchange=e=>{st.sess=e.target.value;txSave(st);viewShots();};
@@ -4278,6 +4279,27 @@ function txCompare(all){
     return`<tr><td class="lbl">${k}</td><td>${fx(b)}</td><td><b>${fx(a)}</b></td><td class="${good==null||Math.abs(d)<Math.pow(10,-dp)?'':good?'good':'bad'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(dp)}</td></tr>`;}).join('')}</tbody></table></div>`;
 }
 
+/* ---- on-course distances by club (Garmin), next to Trackman carry + roll ----
+   A shot measures to where the next one was hit; the last full shot on a hole measures to the pin.
+   Chips, putts and recoveries are left out. A shot under 70% of the club's Trackman total counts as short
+   (a mishit, punch-out or the watch merging shots) and stays out of the median. */
+function ocClubs(){
+  const tm=(()=>{try{return crsClubs();}catch(e){return {};}})(),by={};
+  GARMIN_ROUNDS.forEach(r=>r.shots.forEach(x=>{const club=x[2],m=x[9],type=x[10];
+    if(!club||club==='Putter'||['CHIP','PUTT','RECOVERY'].includes(type)||m<40)return;
+    const t=tm[club],full=t?m>=0.7*(t.carry+t.roll):true,o=by[club]||(by[club]={club,full:[],short:[],tm:t?Math.round(t.carry+t.roll):null,carry:t?Math.round(t.carry):null});
+    (full?o.full:o.short).push({m,where:r.course||'Pacific',date:r.date});}));
+  return Object.values(by).map(o=>{const v=o.full.map(x=>x.m).sort((a,b)=>a-b),med=v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null;return Object.assign(o,{med});})
+    .sort((a,b)=>(b.tm||b.med||0)-(a.tm||a.med||0));
+}
+function txOnCourse(){
+  const el=$id('tx-oc');if(!el)return;const rows=ocClubs(),rounds=GARMIN_ROUNDS.length;
+  if(!rows.length){el.innerHTML='';return;}
+  el.innerHTML=`<div class="ch"><h3>On course vs Trackman</h3><span class="sub">${rounds} Garmin round${rounds>1?'s':''}: ${[...new Set(GARMIN_ROUNDS.map(r=>r.course||'Pacific'))].join(', ')}</span></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Trackman<br><small>carry + roll</small></th><th>On course<br><small>median</small></th><th>Diff</th><th>Shots</th></tr></thead><tbody>
+  ${rows.map(o=>{const d=o.med!=null&&o.tm!=null?Math.round(o.med-o.tm):null;return`<tr><td class="lbl">${esc(txShort(o.club))}</td><td>${o.tm??'–'}</td><td><b>${o.med!=null?Math.round(o.med):'–'}</b></td><td class="${d==null?'':d<=-8?'bad':d>=8?'good':''}">${d==null?'':(d>=0?'+':'−')+Math.abs(d)}</td><td>${o.full.length}${o.short.length?` <span class="muted">+${o.short.length} short</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
+  <p class="note">From your Garmin shot tracking. A shot measures to where you hit the next one, and a shot that finishes on the green measures to the pin. "Short" ones (under 70% of the Trackman number: mishits, punch-outs, or the watch merging shots) stay out of the median.</p>`;
+}
 /* ---- gapping ladder ---- */
 function txGapping(sel){
   const el=$id('tx-gap'),rows=tmAll().filter(r=>r.carry!=null).sort((a,b)=>b.carry-a.carry);
@@ -5410,14 +5432,14 @@ function crsGreenDims(h,tee){
 }
 const crsSide=v=>Math.abs(v)<2?'centre':Math.abs(Math.round(v))+' m '+(v<0?'left':'right');
 
-/* ---- your on-course shots, from Garmin Golf (world metres, same frame as PAC_GEO; holes in skip were split or closed that day) ---- */
+/* ---- your on-course shots, from Garmin Golf. Pacific rounds are in world metres (same frame as PAC_GEO; holes in skip were split or closed that day); away rounds (ll) keep latitude and longitude ---- */
 const GARMIN_ROUNDS=[];
 const CRS_LAY0={tee:true,appr:true,path:false,sd1:true,sd2:true,plan:true,dist:true};
 const crsLayOf=st=>Object.assign({},CRS_LAY0,st.lay||{});
 function crsMyShots(n){
   const out=[],H=CRS.H[n],tmp=H&&H.temp,base=tmp?H.base:+n,sibs=tmp?Object.values(CRS.H).filter(x=>x.temp&&x.base===base):[];
   const mine=x=>{if(!tmp)return true;const p=[x[3],x[4]];let b=null,bd=1e9;sibs.forEach(t=>{const d=CRS.lineD(p,t.line);if(d<bd){bd=d;b=t;}});return b===H;};
-  GARMIN_ROUNDS.forEach(r=>{const sk=(r.skip||[]).includes(base);if(tmp?!sk:sk)return;const ph=r.holes.find(x=>x[0]==base);let pin=ph?[ph[4],ph[5]]:null;
+  GARMIN_ROUNDS.forEach(r=>{if(r.course&&r.course!=='Pacific')return;const sk=(r.skip||[]).includes(base);if(tmp?!sk:sk)return;const ph=r.holes.find(x=>x[0]==base);let pin=ph?[ph[4],ph[5]]:null;
     if(tmp&&(!pin||Math.hypot(pin[0]-H.gc[0],pin[1]-H.gc[1])>25))pin=H.gc;
     r.shots.filter(x=>x[0]==base&&mine(x)).sort((a,b)=>a[1]-b[1]).forEach((x,i)=>{
       const o={date:r.date,club:x[2],a:[x[3],x[4]],b:[x[6],x[7]],lb:x[8],m:x[9],type:x[10],pin};
