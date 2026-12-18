@@ -2087,8 +2087,8 @@ const SOCIAL=[
  {label:'17 Nov',course:'Brookwater',tee:'gold',holes:18,gross:88,out:42,inn:46,par:73,slope:141,pts:36,strokes:[4,5,6,6,3,5,3,6,4,4,5,5,8,5,5,3,5,6],note:'Played with a plus-2 (he shot +12). Seven pars on the front. H13: driver 280 off the elevated tee, punched a 4 iron from a downslope into the trees and lost it. 36 pts per MiScore (≈12.6 differential); not registered with GA.'},
  {label:'7 Sep',tee:'white',holes:9,nine:'front',gross9:42,putts:19,gir:null,girOf:null,mizuno:true,pts:18,note:'Social front 9. 18 pts / 9 holes = 36-pt 18-hole pace — strong. 19 putts (a touch high), no pickups. White tees.'}
 ];
-const HCP_HISTORY=[{before:true,hcp:18},{after:'25 Jun',hcp:17},{after:'29 Aug',hcp:14.9},{after:'26 Sep',hcp:13.9},{after:'01 Oct',hcp:13.8},{after:'10 Oct',hcp:14.1},{after:'31 Oct',hcp:13.6},{after:'12 Nov',hcp:13.4},{after:'28 Nov',hcp:13.3},{after:'07 Dec',hcp:12.7},{after:'17 Dec',hcp:11.8}];
-const HCP_FILE=11.8; // GA, after 17 Dec
+const HCP_HISTORY=[{before:true,hcp:18},{after:'25 Jun',hcp:17},{after:'29 Aug',hcp:14.9},{after:'26 Sep',hcp:13.9},{after:'01 Oct',hcp:13.8},{after:'10 Oct',hcp:14.1},{after:'31 Oct',hcp:13.6},{after:'12 Nov',hcp:13.4},{after:'28 Nov',hcp:13.3},{after:'07 Dec',hcp:12.7},{after:'17 Dec',hcp:11.8},{after:'18 Dec',hcp:12.1}];
+const HCP_FILE=12.1; // GA, after 18 Dec (Wynnum 86)
 /* a synced index that matches an older GA index in the file is stale: the file's newer one wins */
 const hcpPick=raw=>{const v=parseFloat(raw);if(isNaN(v))return HCP_FILE;return v!==HCP_FILE&&HCP_HISTORY.slice(0,-1).some(x=>x.hcp===v)?HCP_FILE:v;};
 let HCP_CURRENT=(()=>{try{return hcpPick(localStorage.getItem('pe_hcp'));}catch(e){return HCP_FILE;}})();
