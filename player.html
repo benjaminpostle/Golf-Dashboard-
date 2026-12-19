@@ -4297,14 +4297,14 @@ function txCompare(all){
     return`<tr><td class="lbl">${k}</td><td>${fx(b)}</td><td><b>${fx(a)}</b></td><td class="${good==null||Math.abs(d)<Math.pow(10,-dp)?'':good?'good':'bad'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(dp)}</td></tr>`;}).join('')}</tbody></table></div>`;
 }
 
-/* ---- on-course distances by club (Garmin), next to Trackman carry + roll ----
+/* ---- on-course distances by club (Garmin), next to Trackman carry + roll (holes in a round's ignore list are left out: the watch can't follow 15A-L / 15B) ----
    A shot measures to where the next one was hit; the last full shot on a hole measures to the pin.
    Only full swings count, worked out automatically: chips, putts and recoveries are dropped, and so is any shot
    outside 85–120% of the club's Trackman carry + roll (punch-outs, bump-and-runs, shanks, or the watch merging shots).
    Clubs with no Trackman number use 85–120% of their own on-course median. */
 function ocClubs(){
   const tm=(()=>{try{return crsClubs();}catch(e){return {};}})(),by={};
-  GARMIN_ROUNDS.forEach(r=>r.shots.forEach(x=>{const club=x[2],m=x[9],type=x[10];
+  GARMIN_ROUNDS.forEach(r=>r.shots.forEach(x=>{if((r.ignore||[]).includes(x[0]))return;const club=x[2],m=x[9],type=x[10];
     if(!club||club==='Putter'||['CHIP','PUTT','RECOVERY'].includes(type)||m<40)return;
     const t=tm[club],o=by[club]||(by[club]={club,all:[],full:[],short:[],tm:t?Math.round(t.carry+t.roll):null,carry:t?Math.round(t.carry):null});
     o.all.push({m,where:r.course||'Pacific',date:r.date});}));
