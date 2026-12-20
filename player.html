@@ -1387,24 +1387,45 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
 .hud-hgrid button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:8px 0;font:inherit;cursor:pointer}
 .hud-hgrid button b{display:block;font-size:17px}.hud-hgrid button small{font-size:10.5px;opacity:.7}
 .hud-hgrid button.on{background:var(--accent);color:#14200f;border-color:var(--accent)}
-.ocl{margin-top:10px;font-variant-numeric:tabular-nums}
-.ocl-h,.ocl-r{display:grid;grid-template-columns:minmax(58px,1fr) 52px 34px 36px minmax(96px,1.6fr);align-items:center;column-gap:8px}
-.ocl-h{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:0 0 6px;border-bottom:1px solid var(--line)}
-.ocl-h span:nth-child(2),.ocl-h span:nth-child(3),.ocl-h span:nth-child(4){text-align:right}
-.ocl-r{padding:9px 0;border-bottom:1px solid var(--line)}
-.ocl-c{font-size:14px;font-weight:600}
-.ocl-n{text-align:right;line-height:1.05}.ocl-n b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}.ocl-n small{font-size:10.5px;color:var(--ink3)}
-.ocl-t{text-align:right;font-size:14px;color:var(--ink3)}
-.ocl-d{text-align:right;font-size:13px;font-weight:600;color:var(--ink3)}.ocl-d.neg{color:#E8876E}.ocl-d.pos{color:var(--accent-text,var(--accent))}
-.ocl-s{width:100%;height:24px;display:block;overflow:visible}
-.ocl-s .b{stroke:var(--line);stroke-width:1}
-.ocl-s .t{fill:none;stroke:var(--ink3);stroke-opacity:.7;stroke-width:1}
-.ocl-s .k{stroke:var(--ink);stroke-opacity:.55;stroke-width:1.5}
-.ocl-s .m{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.ocl-s .m.neg{stroke:#E8876E}.ocl-s .m.pos{stroke:var(--accent)}
-.ocl-x{display:grid;grid-template-columns:minmax(58px,1fr) 52px 34px 36px minmax(96px,1.6fr);column-gap:8px;font-size:10.5px;color:var(--ink3);padding-top:5px}
-.ocl-x span{grid-row:1;grid-column:5}.ocl-x span:nth-child(1){justify-self:start}.ocl-x span:nth-child(2){justify-self:center}.ocl-x span:nth-child(3){justify-self:end}
-.ocl-s .z{stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 2}
-.ocl-f{margin-top:10px}
+.cd-key{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px;color:var(--ink3)}.cd-key span{display:inline-flex;align-items:center;gap:6px}
+.cd-k-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.cd-k-rng{width:22px;height:8px;border-radius:4px;background:var(--accent);opacity:.3}
+.cd-k-sim{width:2px;height:14px;background:var(--ink);border-radius:1px}
+.cd{margin-top:6px;font-variant-numeric:tabular-nums}
+.cd-r{padding:12px 0 10px;border-top:1px solid var(--line)}
+.cd-top{display:flex;justify-content:space-between;align-items:baseline}
+.cd-c{font-size:15px;font-weight:600}
+.cd-v{font-size:13px;color:var(--ink3)}.cd-v b{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-right:1px}
+.cd-bar{position:relative;height:22px;margin:8px 0 6px}
+.cd-bar:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:1px;background:var(--fill-2)}
+.cd-g{position:absolute;top:4px;bottom:4px;width:1px;background:var(--grid)}
+.cd-rng{position:absolute;top:5px;height:12px;border-radius:6px;background:var(--accent);opacity:.28;min-width:12px;transform:translateX(0)}
+.cd-sim{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.cd-dot{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--panel),0 2px 6px rgba(0,0,0,.35)}
+.cd-r.short .cd-dot{background:#F08A6A}.cd-r.short .cd-rng{background:#F08A6A}
+.cd-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.cd-r.short .cd-gap{color:#F08A6A;font-weight:600}.cd-r.long .cd-gap{color:var(--accent-text,var(--accent));font-weight:600}.cd-r.ok .cd-gap{color:var(--ink2)}
+.cd-axis{position:relative;height:18px;border-top:1px solid var(--line);margin-top:2px}.cd-axis span{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;color:var(--ink3)}
+.cd-f{margin-top:8px}
+.hud-map .cm-nav,.hud-map .ph-n{display:none}
+.hb-top{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:8px;z-index:3}
+.hb-nav{flex:none;width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(12,17,14,.78);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-tap-highlight-color:transparent}
+.hb-nav:active{transform:scale(.96);background:rgba(30,38,33,.9)}
+.hb-id{flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(12,17,14,.78);color:#fff;font:inherit;text-align:left;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hb-no{font-size:26px;font-weight:750;letter-spacing:-.02em;min-width:30px}
+.hb-meta{display:flex;flex-direction:column;line-height:1.15;min-width:0}.hb-meta b{font-size:14px;font-weight:650;white-space:nowrap}.hb-meta small{font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap}
+.hb-stats{position:absolute;left:10px;top:66px;display:flex;gap:4px;z-index:3;pointer-events:none}
+.hb-stats span{padding:5px 9px;border-radius:999px;background:rgba(12,17,14,.72);border:1px solid rgba(255,255,255,.08);font-size:11.5px;color:rgba(255,255,255,.75);white-space:nowrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hb-stats b{color:#fff;font-weight:700;margin-right:3px}.hb-stats em{font-style:normal;margin-right:3px;font-weight:650}.hb-stats em.g{color:var(--accent)}.hb-stats em.b{color:#ff9b7a}
+.hb-bot{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.hb-plan{align-self:flex-start;display:flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px;border-radius:999px;background:rgba(12,17,14,.78);border:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hb-plan i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.hb-plan b{color:#fff}
+.hb-bar{display:flex;align-items:stretch;gap:4px;padding:4px;border-radius:18px;background:rgba(12,17,14,.82);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hb-t{flex:1;min-width:0;height:44px;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.55);font:inherit;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hb-t svg{width:20px;height:20px}.hb-t.on{background:rgba(197,243,107,.14);color:var(--accent)}.hb-view{color:#fff}
+.hb-club{flex:1.3;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-size:12px;font-weight:650}.hb-club span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-club select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.hud-sheet .cm-lay button{min-height:36px}
 .cm-lay{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.cm-lay>span{font-size:11.5px;color:var(--ink3);width:38px}
 .cm-lay button{border:1px solid var(--bd);background:var(--panel2);color:var(--ink3);font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}.cm-lay button.on{background:var(--panel3);color:var(--ink);border-color:var(--ink3)}
 .cm-my{stroke:#fff}.cm-my.tee{fill:#ffb020}.cm-my.appr{fill:#4fc3ff}.cm-my-path{fill:none;stroke:#fff;stroke-opacity:.8}
@@ -4316,33 +4337,32 @@ function ocClubs(){
 }
 function txOnCourse(){
   const el=$id('tx-oc');if(!el)return;
-  const tm=(()=>{try{return crsClubs();}catch(e){return {};}})();
   const rows=ocClubs().filter(o=>o.full.length&&o.tm!=null);if(!rows.length){el.innerHTML='';return;}
   const rounds=GARMIN_ROUNDS.length;
-  rows.forEach(o=>{const t=tm[o.club];o.tsd=t?Math.round(t.cSD):0;o.d=Math.round(o.med-o.tm);});
-  // the spread strip is centred on each club's Trackman number, ±30 m either side
-  const R=30,P=v=>((Math.max(-R,Math.min(R,v))+R)/(2*R)*100).toFixed(2)+'%';
+  rows.forEach(o=>{const v=o.full.map(x=>x.m);o.lo=Math.min(...v);o.hi=Math.max(...v);o.d=Math.round(o.med-o.tm);});
+  // one shared distance scale across every club, so the bars line up like a gapping chart
+  const A=Math.floor((Math.min(...rows.map(o=>Math.min(o.lo,o.tm)))-8)/25)*25,B=Math.ceil((Math.max(...rows.map(o=>Math.max(o.hi,o.tm)))+8)/25)*25;
+  const P=v=>((v-A)/(B-A)*100).toFixed(2)+'%';
   const name=c=>c==='3 Wood'?'3 wood':/ Iron$/.test(c)?c.replace(' Iron',' iron'):c;
-  el.innerHTML=`<div class="ch"><h3>Club distances</h3><span class="sub">On course vs Trackman · ${rounds} round${rounds>1?'s':''}</span></div>
-  <div class="ocl">
-    <div class="ocl-h"><span>Club</span><span>Course</span><span>Sim</span><span></span><span>Spread</span></div>
-    ${rows.map(o=>{const cls=o.d<=-8?'neg':o.d>=8?'pos':'';
-      return`<div class="ocl-r">
-        <span class="ocl-c">${esc(name(o.club))}</span>
-        <span class="ocl-n"><b>${Math.round(o.med)}</b><small>${o.full.length} shot${o.full.length>1?'s':''}</small></span>
-        <span class="ocl-t">${o.tm}</span>
-        <span class="ocl-d ${cls}">${o.d===0?'0':(o.d>0?'+':'−')+Math.abs(o.d)}</span>
-        <svg class="ocl-s" role="img" aria-label="${esc(o.club)}: course shots against Trackman">
-          <line x1="0" x2="100%" y1="50%" y2="50%" class="b"/>
-          <rect x="${P(-o.tsd)}" width="${(Math.max(2,2*Math.min(o.tsd,R))/(2*R)*100).toFixed(2)}%" y="5" height="14" rx="7" class="t"><title>Trackman ${o.tm} m ±${o.tsd}</title></rect>
-          <line x1="50%" x2="50%" y1="3" y2="21" class="z"/>
-          ${o.full.map(x=>`<line x1="${P(x.m-o.tm)}" x2="${P(x.m-o.tm)}" y1="7" y2="17" class="k"><title>${Math.round(x.m)} m · ${esc(x.where)} ${x.date.slice(8)}/${x.date.slice(5,7)}</title></line>`).join('')}
-          <line x1="${P(o.d)}" x2="${P(o.d)}" y1="1" y2="23" class="m ${cls}"/>
-        </svg>
+  const ticks=[];for(let v=Math.ceil(A/50)*50;v<=B;v+=50)ticks.push(v);
+  el.innerHTML=`<div class="ch"><h3>Club distances</h3><span class="sub">${rounds} Garmin round${rounds>1?'s':''} vs your Trackman</span></div>
+  <div class="cd-key"><span><i class="cd-k-dot"></i>On course</span><span><i class="cd-k-rng"></i>Course range</span><span><i class="cd-k-sim"></i>Sim</span></div>
+  <div class="cd">
+    ${rows.map(o=>{const cls=Math.abs(o.d)<10?'ok':o.d<0?'short':'long';
+      const words=Math.abs(o.d)<3?'same as the sim':`${Math.abs(o.d)} m ${o.d<0?'shorter':'longer'} than the sim`;
+      return`<div class="cd-r ${cls}">
+        <div class="cd-top"><span class="cd-c">${esc(name(o.club))}</span><span class="cd-v"><b>${Math.round(o.med)}</b> m</span></div>
+        <div class="cd-bar" title="${esc(o.club)}: course ${Math.round(o.lo)}–${Math.round(o.hi)} m, median ${Math.round(o.med)} m from ${o.full.length} full swings; sim ${o.tm} m">
+          ${ticks.map(v=>`<i class="cd-g" style="left:${P(v)}"></i>`).join('')}
+          <span class="cd-rng" style="left:${P(o.lo)};width:calc(${P(o.hi)} - ${P(o.lo)})"></span>
+          <span class="cd-sim" style="left:${P(o.tm)}"></span>
+          <span class="cd-dot" style="left:${P(o.med)}"></span>
+        </div>
+        <div class="cd-sub"><span class="cd-gap">${words}</span><span>${o.full.length} shot${o.full.length>1?'s':''}${o.full.length>1?` · ${Math.round(o.lo)}–${Math.round(o.hi)}`:''}</span></div>
       </div>`;}).join('')}
-    <div class="ocl-x"><span>−30</span><span>sim</span><span>+30</span></div>
+    <div class="cd-axis">${ticks.map(v=>`<span style="left:${P(v)}">${v}</span>`).join('')}</div>
   </div>
-  <p class="note ocl-f">Course is your median full swing, with roll, from Garmin. The spread is centred on your sim number: each tick is a course shot, the outline is the sim's normal spread (±1 SD), the long tick is your course median. Punch-outs and mishits are left out.</p>`;
+  <p class="note cd-f">Full swings only, with roll. Punch-outs, bump-and-runs and mishits are left out automatically.</p>`;
 }
 /* ---- gapping ladder ---- */
 function txGapping(sel){
@@ -5351,9 +5371,7 @@ function crsArtSvg(h,tee,top,st,clubs){
   const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
   const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat(),...h.fw.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  let x0=Math.min(...xs,-62)-34,x1=Math.max(...xs,62)+34;const y0=Math.min(...ys)-30,y1=Math.max(...ys)+(st.d3?64:34);
-  // as wide as the screen it fills
-  {const ar=window.CRS_AR||0;if(ar&&(x1-x0)<(y1-y0)*ar){const c=(x0+x1)/2,w=(y1-y0)*ar;x0=c-w/2;x1=c+w/2;}}
+  const {x0,x1,y0,y1}=crsFrame(xs.concat([-62,62]),ys.concat(st.d3?[Math.max(...ys)+40]:[]),34);
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const poly=P=>'M'+P.map(S).map(q=>q.join(',')).join('L')+'Z';
@@ -5376,7 +5394,7 @@ function crsArtSvg(h,tee,top,st,clubs){
     g+=`<ellipse cx="${ex}" cy="${ey}" rx="${(2*top.m.sSD*sp).toFixed(1)}" ry="${(2*top.m.cSD*sp*.9).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${ex} ${ey})" fill="url(#cm-eg)"/>`;
     const bend=Math.max(-14,Math.min(14,-(top.m.sMean||0)*0.6-6)),cxq=(tS[0]+lx)/2+bend,cyq=(tS[1]+ly)/2;
     g+=`<path class="cm-tsh" d="M${tS[0]},${tS[1]}Q${cxq.toFixed(1)},${cyq.toFixed(1)} ${lx},${ly}"/>`;
-    g+=sim.pts.filter((_,i)=>i%3===0).map(({p,lie},i)=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.6"/>`;}).join('');
+    if(!(LY.sd1||LY.sd2))g+=sim.pts.filter((_,i)=>i%3===0).map(({p,lie},i)=>{const [x,y]=S(p);return`<circle class="cm-ld ${lie}" cx="${x}" cy="${y}" r="1.6"/>`;}).join('');
     g+=`<circle class="cm-ring" cx="${lx}" cy="${ly}" r="6.5"/><circle cx="${lx}" cy="${ly}" r="1.6" fill="#fff"/>`;
     g+=lbl(lx+10,ly+3.6,`${sh(top.m.club)} ${Math.round(A.carry)}`,'big');
     const left=Math.round(Math.hypot(gc[0]-land[0],gc[1]-land[1]));
@@ -5403,15 +5421,24 @@ function crsMeasure(svg,ev){
   svg.querySelector('#cm-meas').innerHTML=`<path class="cm-ms" d="M${a},${b}L${q.x.toFixed(1)},${q.y.toFixed(1)}L${c},${d}"/><circle class="cm-mp" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="4"/><text class="cm-lbl big" x="${(q.x+7).toFixed(1)}" y="${(q.y-2).toFixed(1)}">${dT} m</text><text class="cm-lbl" x="${(q.x+7).toFixed(1)}" y="${(q.y+9).toFixed(1)}">${dG} to pin</text>`;
 }
 // photo view: satellite imagery full bleed, clean overlays (pills with leader lines, glass cards, compass)
+/* frame a hole for the full-screen map: the hole sits in the clear band between the top and bottom panels,
+   and the frame matches the screen's shape so nothing gets cropped off the sides */
+function crsFrame(xs,ys,padX){
+  const ar=window.CRS_AR||0.55,hp=window.CRS_HPX||760,I=window.CRS_INSET||{t:0,b:0};
+  let x0=Math.min(...xs)-padX,x1=Math.max(...xs)+padX,c0=Math.min(...ys)-22,c1=Math.max(...ys)+22;
+  const free=Math.max(200,hp-I.t-I.b),mpp=(c1-c0)/free;
+  let y0=c0-I.b*mpp,y1=c1+I.t*mpp;
+  if(x1-x0<(y1-y0)*ar){const c=(x0+x1)/2,w=(y1-y0)*ar;x0=c-w/2;x1=c+w/2;}
+  else{const need=(x1-x0)/ar,extra=need-(y1-y0);y0-=extra*(I.b+.5*free)/hp;y1+=extra*(I.t+.5*free)/hp;}
+  return{x0,x1,y0,y1};
+}
 function crsPhotoSvg(h,tee,top,st,clubs){
   const gc=h.gc,ang=Math.atan2(gc[0]-tee[0],gc[1]-tee[1]),ca=Math.cos(ang),sa=Math.sin(ang);
   const R=p=>{const x=p[0]-tee[0],y=p[1]-tee[1];return[x*ca-y*sa,x*sa+y*ca];};
   const line=[tee].concat(h.line.slice(1)),len=crsLen(line);
   const all=[tee,...line,...h.green,...h.bunkers.flat(),...h.water.flat()].map(R);
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
-  let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-105,y1=Math.max(...ys)+95;
-  // portrait frame, never narrower than 0.46 of its height
-  const minW=(y1-y0)*Math.max(0.46,window.CRS_AR||0);if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;}
+  const {x0,x1,y0,y1}=crsFrame(xs,ys,40);
   const W=x1-x0,H=y1-y0;
   const S=p=>{const q=R(p);return[+(q[0]-x0).toFixed(1),+(y1-q[1]).toFixed(1)];};
   const inv=(sx,sy)=>{const qx=sx+x0,qy=y1-sy;return[tee[0]+ca*qx+sa*qy,tee[1]-sa*qx+ca*qy];};
@@ -5506,26 +5533,31 @@ const crsShort=t=>({'Driver':'Dr','3 Wood':'3W','5 Wood':'5W','4 Hybrid':'4H'}[t
 function crsLayersSvg(h,tee,S,ang,k,st,clubs,top){
   const L=crsLayOf(st),lc=st.lc||'All';
   const vis=crsMyShots(h.n).filter(x=>(lc==='All'||x.club===lc)&&((x.kind==='tee'&&L.tee)||(x.kind==='appr'&&L.appr)));
-  let g='';
-  if(L.path)g+=vis.map(x=>{const [a,b]=S(x.a),[c,d]=S(x.b);return`<path d="M${a},${b}L${c},${d}" class="cm-my-path" stroke-width="${(.9*k).toFixed(2)}" stroke-dasharray="${(3*k).toFixed(1)} ${(3*k).toFixed(1)}"/>`;}).join('');
-  // a heat glow once there are enough shots of a kind; dots always
+  let g=`<defs><radialGradient id="cm-simg"><stop offset="0" stop-color="#C5F36B" stop-opacity=".42"/><stop offset=".75" stop-color="#C5F36B" stop-opacity=".14"/><stop offset="1" stop-color="#C5F36B" stop-opacity="0"/></radialGradient>
+    <filter id="cm-tr" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${(1*k).toFixed(1)}" stdDeviation="${(1.4*k).toFixed(1)}" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
+  // heat under the shots once a kind has six or more
   ['tee','appr'].forEach(kind=>{const pts=vis.filter(x=>x.kind===kind);if(pts.length<6)return;
-    g+=`<g filter="url(#cm-heat2)" opacity=".8">${pts.map(x=>{const [a,b]=S(x.b);return`<circle cx="${a}" cy="${b}" r="${(14*k).toFixed(1)}" fill="${kind==='tee'?'#ffb020':'#4fc3ff'}" fill-opacity=".3"/>`;}).join('')}</g>`;});
-  // Trackman average with 1 and 2 SD for the chosen club, or the plan's club
+    g+=`<g filter="url(#cm-heat2)" opacity=".7">${pts.map(x=>{const [a,b]=S(x.b);return`<circle cx="${a}" cy="${b}" r="${(16*k).toFixed(1)}" fill="${kind==='tee'?'#C5F36B':'#7cc8ff'}" fill-opacity=".3"/>`;}).join('')}</g>`;});
+  // Trackman zone: a soft glow for where the club usually finishes, a fine outline at 1 SD, a dotted one at 2 SD
   const zc=lc!=='All'?lc:top&&top.m.club,zm=zc&&clubs[zc];
   if(zm&&(L.sd1||L.sd2)){
-    // with the plan on and the same club, the zone sits where the plan lands (that's where it's aimed); otherwise aimed at the middle
     let z=crsTmZone(h,tee,zm);
     if(top&&L.plan&&top.m.club===zc){const A=crsAdj(top.m,st),sp=st.spread||1.2,dx=top.aim[0]-tee[0],dy=top.aim[1]-tee[1],D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,sd=top.m.sMean*sp*0.6+A.drift,r_=A.carry+A.roll;
       z={c:[tee[0]+ux*r_+uy*sd,tee[1]+uy*r_-ux*sd],ux,uy};}
     const [cx,cy]=S(z.c),rot=(Math.atan2(z.ux,z.uy)-ang)*180/Math.PI,tf=`transform="rotate(${rot.toFixed(1)} ${cx} ${cy})"`;
-    if(L.sd2)g+=`<ellipse class="cm-tm2" cx="${cx}" cy="${cy}" rx="${(2*zm.sSD).toFixed(1)}" ry="${(2*zm.cSD).toFixed(1)}" ${tf} stroke-width="${(.9*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(4*k).toFixed(1)}"/>`;
-    if(L.sd1)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} fill="url(#cm-tmg)"/><ellipse class="cm-tm1" cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} stroke-width="${(.9*k).toFixed(2)}"/>`;
-    // label: a small dark chip beside the zone, on the open side
-    // label: a small dark chip just below the zone, clear of the plan label beside it
-    const rr=rot*Math.PI/180,ey=(L.sd2?2:1)*(zm.sSD*Math.abs(Math.sin(rr))+zm.cSD*Math.abs(Math.cos(rr))),t=`TM ${crsShort(zc)}`,fs=10.5*k,w=(t.length*6.2+14)*k,hh=18*k,by=cy+ey+5*k;
-    g+=`<g class="cm-chip"><rect x="${(cx-w/2).toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(by+hh/2+fs*.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text></g>`;}
-  g+=vis.map(x=>{const [a,b]=S(x.b);return`<circle class="cm-my ${x.kind}" cx="${a}" cy="${b}" r="${(4.2*k).toFixed(1)}" stroke-width="${(1.1*k).toFixed(2)}"><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></circle>`;}).join('');
+    g+=`<ellipse cx="${cx}" cy="${cy}" rx="${(2*zm.sSD).toFixed(1)}" ry="${(2*zm.cSD).toFixed(1)}" ${tf} fill="url(#cm-simg)"/>`;
+    if(L.sd2)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${(2*zm.sSD).toFixed(1)}" ry="${(2*zm.cSD).toFixed(1)}" ${tf} fill="none" stroke="#C5F36B" stroke-opacity=".55" stroke-width="${(1*k).toFixed(2)}" stroke-dasharray="${(.1*k).toFixed(2)} ${(4*k).toFixed(1)}" stroke-linecap="round"/>`;
+    g+=`<ellipse cx="${cx}" cy="${cy}" rx="${zm.sSD.toFixed(1)}" ry="${zm.cSD.toFixed(1)}" ${tf} fill="none" stroke="#C5F36B" stroke-opacity=".9" stroke-width="${(1.2*k).toFixed(2)}"/>`;
+    const rr=rot*Math.PI/180,ey=2*(zm.sSD*Math.abs(Math.sin(rr))+zm.cSD*Math.abs(Math.cos(rr))),t=`Sim · ${crsShort(zc)}`,fs=10.5*k,w=(t.length*6+16)*k,hh=19*k,by=cy+ey+4*k;
+    g+=`<g class="cm-chip"><rect x="${(cx-w/2).toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(by+hh/2+fs*.36).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(t)}</text></g>`;}
+  // your shots: a tracer arc from where you hit to where it finished, and a marker naming the club
+  const arcs=[],marks=[];
+  vis.forEach(x=>{const [a,b]=S(x.a),[c,d]=S(x.b),dx=c-a,dy=d-b,D=Math.hypot(dx,dy)||1,bend=Math.min(D*.12,22*k),mx=(a+c)/2-dy/D*bend,my=(b+d)/2+dx/D*bend,col=x.kind==='tee'?'#C5F36B':'#7cc8ff';
+    arcs.push(`<path d="M${a},${b}Q${mx.toFixed(1)},${my.toFixed(1)} ${c},${d}" fill="none" stroke="${col}" stroke-opacity=".9" stroke-width="${(1.6*k).toFixed(2)}" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="${(2*k).toFixed(1)}" fill="${col}" fill-opacity=".8"/>`);
+    const lab=x.club?crsShort(x.club).replace('°',''):'?',r=8.5*k;
+    marks.push(`<g class="cm-mk"><circle cx="${c}" cy="${d}" r="${r.toFixed(1)}" fill="${col}" stroke="#0b120d" stroke-width="${(1.4*k).toFixed(2)}"/><text x="${c}" y="${(d+3.4*k).toFixed(1)}" font-size="${(9*k).toFixed(1)}" text-anchor="middle" fill="#0b120d" font-weight="750">${esc(lab)}</text><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></g>`);});
+  g+=`<g filter="url(#cm-tr)">${arcs.join('')}</g>`;
+  g+=`<g filter="url(#cm-tr)">${marks.join('')}</g>`;
   return g;
 }
 function crsMineNote(h,st,clubs,top){
@@ -5552,7 +5584,7 @@ function crsHoleStats(n,par){
 }
 function renderCourse(){
   const pg=$id('page-course');if(!pg)return;
-  window.CRS_HPX=innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120;window.CRS_AR=Math.max(.42,Math.min(1.4,Math.min(innerWidth,1136)/Math.max(420,innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120)));
+  window.CRS_HPX=innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120;window.CRS_INSET={t:118,b:122};window.CRS_AR=Math.max(.42,Math.min(1.4,Math.min(innerWidth,1136)/Math.max(420,innerWidth>=900?Math.min(860,innerHeight-140):innerHeight-120)));
   const st=crsState(),clubs=crsClubs(),ids=Object.keys(CRS.H).sort(crsHoleOrder);st.wind=0;st.cross=0;
   if(!CRS.H[st.hole])st.hole='1';
   const h=CRS.H[st.hole],ti=Math.min(st.tee[st.hole]||0,h.tees.length-1),tP=h.tees[ti],tee=CRS.cen(tP);tee._P=tP;
@@ -5568,41 +5600,37 @@ function renderCourse(){
   <div class="hud${st.sat?' photo':' drawn'}" id="cm-hud">
     <div class="hud-map">${st.sat?`<div class="cm-mapwrap">${crsPhotoSvg(h,tee,top,st,clubs)}<div class="cm-artfb">${crsArtSvg(h,tee,top,Object.assign({},st,{d3:false}),clubs)}</div></div>`:crsArtSvg(h,tee,top,st,clubs)}</div>
     <div class="hud-shade"></div>
-    <div class="hud-top">
-      <div class="hud-card hud-id">
-        <div class="hud-club"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M2 15C10 4 22 3 38 9" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><path d="M4 19C13 11 24 10 36 14" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" opacity=".75"/></svg><span>PACIFIC<small>GOLF CLUB</small></span></div>
-        <div class="hud-no"><b>${esc(h.n)}</b><small>PAR ${h.par}</small></div>
-        <div class="hud-tees">${h.tees.map((T,i)=>{const c=CRS.cen(T.length>2?T:[T[0],T[0],T[0]]);const d=Math.round(crsLen([c].concat(h.line.slice(1))));return`<button data-tsel="${i}" class="${i===ti?'on':''}"><i></i>${d} m</button>`;}).join('')}</div>
+    <div class="hb-top">
+      <button class="hb-nav" data-step="-1" aria-label="Previous hole"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="hb-id" id="hud-pick" aria-label="Choose a hole">
+        <span class="hb-no">${esc(h.n)}</span>
+        <span class="hb-meta"><b>Par ${h.par} · ${(()=>{const T=h.tees[ti]||h.tees[0],c=CRS.cen(T.length>2?T:[T[0],T[0],T[0]]);return Math.round(crsLen([c].concat(h.line.slice(1))));})()} m</b><small>Pacific · tap for holes</small></span>
+      </button>
+      <button class="hb-nav" data-step="1" aria-label="Next hole"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    ${(()=>{const S=crsHoleStats(h.n,h.par);if(!S.n)return'';const vs=S.avg-h.par;
+      return`<div class="hb-stats"><span><b>${S.avg.toFixed(1)}</b><em class="${vs<=0.3?'g':vs>=1?'b':''}">${vs>=0?'+':''}${vs.toFixed(1)}</em> avg</span>${h.par>3&&S.fw!=null?`<span><b>${Math.round(S.fw*100)}%</b> fairways</span>`:''}${S.gir!=null?`<span><b>${Math.round(S.gir*100)}%</b> greens</span>`:''}<span class="hb-n">${S.n} rds</span></div>`;})()}
+    <div class="hb-bot">
+      ${top?`<div class="hb-plan"><i></i><span><b>${esc(top.m.club)}</b> ${Math.abs(top.off)<3?'at the middle':`${crsSide(top.off)} of centre`}${leave&&h.par>3?` · leaves ${leave} m`:''}</span></div>`:''}
+      <div class="hb-bar">
+        ${(()=>{const L=crsLayOf(st);const tg=(k,on,label,icon)=>`<button class="hb-t${on?' on':''}" data-tg="${k}" aria-pressed="${on}">${icon}<span>${label}</span></button>`;
+          const ic={shots:'<svg viewBox="0 0 20 20"><path d="M3 16C6 6 13 4 17 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="5" r="2.4" fill="currentColor"/></svg>',
+            sim:'<svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="7" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/><ellipse cx="10" cy="10" rx="3.5" ry="2.5" fill="currentColor"/></svg>',
+            plan:'<svg viewBox="0 0 20 20"><path d="M4 17L14 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+            dist:'<svg viewBox="0 0 20 20"><path d="M10 3v14M6 6h8M6 14h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'};
+          return tg('shots',L.tee||L.appr,'Shots',ic.shots)+tg('sim',L.sd1||L.sd2,'Sim',ic.sim)+tg('plan',L.plan,'Plan',ic.plan)+tg('dist',L.dist,'Yards',ic.dist).replace('Yards','Dist');})()}
+        ${(()=>{const lc=st.lc||'All',used=[...new Set(crsMyShots(h.n).map(x=>x.club).filter(Boolean))];
+          const opts=[...new Set(['All',...Object.values(clubs).sort((a,b)=>b.carry-a.carry).map(m=>m.club),...used.filter(c=>!clubs[c])])];
+          return`<label class="hb-club"><span>${lc==='All'?'Clubs':esc(crsShort(lc))}</span><select id="hb-club" aria-label="Club">${opts.map(c=>`<option value="${esc(c)}"${c===lc?' selected':''}>${c==='All'?'All clubs':esc(c)}${used.includes(c)?' ●':''}</option>`).join('')}</select><svg viewBox="0 0 12 8" width="10" height="7"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></label>`;})()}
+        <button class="hb-t hb-view" data-hud="view" aria-label="Switch map">${st.sat?'<svg viewBox="0 0 20 20"><path d="M3 5l4-2 6 2 4-2v12l-4 2-6-2-4 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Map</span>':'<svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="9" r="1.6" fill="currentColor"/><path d="M4 15l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Photo</span>'}</button>
       </div>
-      <button class="hud-pill" id="hud-pick">Hole ${esc(h.n)} <svg viewBox="0 0 12 8" width="11" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    </div>
-    ${(()=>{const S=crsHoleStats(h.n,h.par);if(!S.n)return`<div class="hud-stats"><div class="hud-stat"><b>–</b><span>No rounds on this hole yet</span></div></div>`;
-      const vs=S.avg-h.par;
-      return`<div class="hud-stats">
-        <div class="hud-stat"><b>${S.avg.toFixed(1)}</b><span>Avg score</span><em class="${vs<=0.3?'g':vs>=1?'b':''}">${vs>=0?'+':''}${vs.toFixed(1)} vs par</em><em>${S.n} rounds</em></div>
-        ${h.par>3?`<div class="hud-stat"><b>${S.fw==null?'–':Math.round(S.fw*100)+'<sup>%</sup>'}</b><span>Fairways</span>${S.fwn?`<em>${S.fwh} of ${S.fwn}</em>`:''}</div>`:''}
-        <div class="hud-stat"><b>${S.gir==null?'–':Math.round(S.gir*100)+'<sup>%</sup>'}</b><span>Greens</span>${S.girn?`<em>${S.girh} of ${S.girn}</em>`:''}</div>
-      </div>`;})()}
-    ${top?`<div class="hud-card hud-strat"><div class="hud-k"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="6.5" r="4.5" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M6 13.5h4" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></svg>STRATEGY</div>
-      <p>${esc(top.m.club)} ${Math.abs(top.off)<3?'at the middle':`aimed ${crsSide(top.off)} of centre`}${h.par===3?'':`, ${pct(top,'fw')}% fairway`}.${leave&&h.par>3?` Leaves ${leave} m${leave>235?'':appr?` · ${esc(appr.club)}`:''}.`:''}</p></div>`:''}
-    <div class="hud-btns">
-      <button data-hud="layers" aria-label="Layers"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l9 5-9 5-9-5 9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
-      <button data-hud="view" aria-label="Switch map">${st.sat?'Map':'Photo'}</button>
-    </div>
-    <div class="hud-sheet" id="hud-layers" hidden>
-      <div class="hud-sh-h"><b>Layers</b><button data-hud="close" aria-label="Close">✕</button></div>
-      ${st.sat?`<div class="cm-lay"><span>Photo</span><button data-img="qld" class="${st.img==='esri'?'':'on'}">Aerial · sharper</button><button data-img="esri" class="${st.img==='esri'?'on':''}">Satellite · newer</button></div>`:`<div class="cm-lay"><span>View</span><button data-v="top" class="${st.d3?'':'on'}">Flat</button><button data-v="d3" class="${st.d3?'on':''}">3D</button></div>`}
-      ${(()=>{const L=crsLayOf(st),lc=st.lc||'All',used=[...new Set(crsMyShots(h.n).map(x=>x.club).filter(Boolean))];
-        const opts=[...new Set(['All',...Object.values(clubs).sort((a,b)=>b.carry-a.carry).map(m=>m.club).filter(c=>used.includes(c)||(top&&c===top.m.club)),...used.filter(c=>!clubs[c]),...(lc!=='All'?[lc]:[])])];
-        return`<div class="cm-lay"><span>Show</span>${[['tee','Your tee shots'],['appr','Your approaches'],['path','Shot lines'],['sd1','Trackman 1 SD'],['sd2','Trackman 2 SD'],['plan','Plan'],['dist','Distances']].map(([k_,t])=>`<button data-lay="${k_}" class="${L[k_]?'on':''}">${t}</button>`).join('')}</div>
-        <div class="cm-lay"><span>Club</span>${opts.map(c=>`<button data-lc="${esc(c)}" class="${lc===c?'on':''}">${c==='All'?'All':esc(c==='Driver'?'Driver':crsShort(c))}</button>`).join('')}</div>
-        <p class="note" style="margin-top:10px">${crsMineNote(h,st,clubs,top)}</p>
-        <p class="note">Orange dots are your tee shots, blue your approaches, the lime rings Trackman's average with 1 and 2 SD. Tap the map to measure.</p>`;})()}
-      ${st.sat?`<p class="note">${st.img==='esri'?'Imagery Esri, Maxar':'Imagery © State of Queensland, CC BY 4.0'} · © OpenStreetMap</p>`:''}
     </div>
     <div class="hud-sheet hud-holes" id="cm-holes" hidden>
       <div class="hud-sh-h"><b>Holes</b><button data-hud="close" aria-label="Close">✕</button></div>
       <div class="hud-hgrid">${ids.map(n=>`<button class="${n===st.hole?'on':''}" data-h="${n}"><b>${n}</b><small>Par ${CRS.H[n].par}</small></button>`).join('')}</div>
+      ${h.tees.length>1?`<div class="hud-sh-h" style="margin-top:12px"><b>Tee</b></div><div class="cm-lay">${h.tees.map((T,i)=>{const c=CRS.cen(T.length>2?T:[T[0],T[0],T[0]]);return`<button data-tsel="${i}" class="${i===ti?'on':''}">${Math.round(crsLen([c].concat(h.line.slice(1))))} m</button>`;}).join('')}</div>`:''}
+      ${st.sat?`<div class="hud-sh-h" style="margin-top:12px"><b>Photo</b></div><div class="cm-lay"><button data-img="qld" class="${st.img==='esri'?'':'on'}">Aerial · sharper</button><button data-img="esri" class="${st.img==='esri'?'on':''}">Satellite · newer</button></div>`:''}
+      <p class="note" style="margin-top:10px">${crsMineNote(h,st,clubs,top)}</p>
     </div>
   </div>
   <div class="grid" style="margin-top:14px">
@@ -5626,11 +5654,20 @@ function renderCourse(){
   </div>`;
   // wiring
   const hud=$id('cm-hud'),sheet=id=>{hud.querySelectorAll('.hud-sheet').forEach(x=>x.hidden=x.id!==id||!x.hidden);};
-  hud.querySelectorAll('[data-hud]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.hud;if(k==='layers')sheet('hud-layers');else if(k==='close')sheet(null);else if(k==='view'){st.sat=!st.sat;crsSave(st);renderCourse();}});
+  hud.querySelectorAll('[data-hud]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.hud;if(k==='close')sheet(null);else if(k==='view'){st.sat=!st.sat;crsSave(st);renderCourse();}});
+  // one tap per layer group; the club list filters your shots and picks the sim zone
+  hud.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const L=crsLayOf(st),k=b.dataset.tg,on=b.getAttribute('aria-pressed')!=='true';
+    if(k==='shots'){L.tee=on;L.appr=on;}else if(k==='sim'){L.sd1=on;L.sd2=on;}else L[k]=on;st.lay=L;crsSave(st);renderCourse();});
+  const cs=$id('hb-club');if(cs)cs.onchange=()=>{st.lc=cs.value;crsSave(st);renderCourse();};
+  const go=d=>{const i=ids.indexOf(st.hole);st.hole=ids[(i+d+ids.length)%ids.length];crsSave(st);renderCourse();};
+  hud.querySelectorAll('.hb-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.step);});
+  // swipe the map sideways to change hole
+  {const m=hud.querySelector('.hud-map');let sx=null,sy=null;m.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+    m.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);},{passive:true});}
   $id('hud-pick').onclick=e=>{e.stopPropagation();sheet('cm-holes');};
   hud.querySelectorAll('[data-tsel]').forEach(b=>b.onclick=()=>{st.tee[st.hole]=+b.dataset.tsel;crsSave(st);renderCourse();});
   if(window._crsSheet){const x=$id(window._crsSheet);if(x)x.hidden=false;window._crsSheet=null;}
-  hud.querySelectorAll('#hud-layers button[data-lay],#hud-layers button[data-lc],#hud-layers button[data-img],#hud-layers button[data-v]').forEach(b=>b.addEventListener('click',()=>{window._crsSheet='hud-layers';},true));
+  hud.querySelectorAll('#cm-holes button[data-tsel],#cm-holes button[data-img]').forEach(b=>b.addEventListener('click',()=>{window._crsSheet='cm-holes';},true));
   pg.querySelectorAll('#cm-holes [data-h]').forEach(b=>b.onclick=()=>{st.hole=b.dataset.h;crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-vt button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='d3'||v==='top')st.d3=v==='d3';else st.sat=v==='sat';crsSave(st);renderCourse();});
   pg.querySelectorAll('.cm-stage.art .cm-svg,.ph-svg').forEach(sv=>sv.addEventListener('click',e=>{if(e.target.closest('.cm-tee'))return;crsMeasure(sv,e);const t=pg.querySelector('.cm-tip');if(t)t.remove();}));
