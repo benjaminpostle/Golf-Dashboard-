@@ -5554,8 +5554,7 @@ function crsLayersSvg(h,tee,S,ang,k,st,clubs,top){
   const arcs=[],marks=[];
   vis.forEach(x=>{const [a,b]=S(x.a),[c,d]=S(x.b),dx=c-a,dy=d-b,D=Math.hypot(dx,dy)||1,bend=Math.min(D*.12,22*k),mx=(a+c)/2-dy/D*bend,my=(b+d)/2+dx/D*bend,col=x.kind==='tee'?'#C5F36B':'#7cc8ff';
     arcs.push(`<path d="M${a},${b}Q${mx.toFixed(1)},${my.toFixed(1)} ${c},${d}" fill="none" stroke="${col}" stroke-opacity=".9" stroke-width="${(1.6*k).toFixed(2)}" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="${(2*k).toFixed(1)}" fill="${col}" fill-opacity=".8"/>`);
-    const lab=x.club?crsShort(x.club).replace('°',''):'?',r=8.5*k;
-    marks.push(`<g class="cm-mk"><circle cx="${c}" cy="${d}" r="${r.toFixed(1)}" fill="${col}" stroke="#0b120d" stroke-width="${(1.4*k).toFixed(2)}"/><text x="${c}" y="${(d+3.4*k).toFixed(1)}" font-size="${(9*k).toFixed(1)}" text-anchor="middle" fill="#0b120d" font-weight="750">${esc(lab)}</text><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></g>`);});
+    marks.push(`<g class="cm-mk"><circle cx="${c}" cy="${d}" r="${(3.4*k).toFixed(1)}" fill="${col}" stroke="#0b120d" stroke-width="${(1.2*k).toFixed(2)}"/><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></g>`);});
   g+=`<g filter="url(#cm-tr)">${arcs.join('')}</g>`;
   g+=`<g filter="url(#cm-tr)">${marks.join('')}</g>`;
   return g;
