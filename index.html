@@ -190,6 +190,15 @@ a{color:var(--accent-text);}
 .iconbtn svg{width:19px;height:19px;}
 .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;}
 :root{--rv-them:#6FB7F2}:root[data-theme="light"]{--rv-them:#2A72C4}
+.rv-years{margin:-4px 0 12px}.rv-yseg{display:inline-flex}
+.rv-tugs{display:grid;gap:16px;margin:6px 0 14px}.rv-tug-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.rv-tug-top .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}.rv-tug-top .t{font-size:12px;color:var(--ink2)}
+.rv-tug-n{display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:baseline;gap:8px;margin-bottom:7px}.rv-tug-n b{font-size:34px;font-weight:650;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.rv-tug-n span{font-size:12.5px;color:var(--ink2)}.rv-tug-n .r{text-align:right}
+.rv-tug-bar{display:flex;gap:2px;height:8px}.rv-tug-bar i{display:block;height:100%;border-radius:2px}.rv-tug-bar i:first-child{border-radius:4px 2px 2px 4px}.rv-tug-bar i:last-child{border-radius:2px 4px 4px 2px}.rv-tug-bar i:only-child{border-radius:4px}
+.rv-tug-bar .me{background:var(--accent-text)}.rv-tug-bar .them{background:var(--rv-them)}.rv-tug-bar .hv{background:var(--line2)}
+.rv-tot{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px;font-variant-numeric:tabular-nums}.rv-tot span{font-size:12.5px;color:var(--ink2);flex-basis:100%;margin-bottom:2px}.rv-tot b{font-size:22px;font-weight:650;letter-spacing:-.03em}.rv-tot i{font-style:normal;color:var(--ink3);font-size:13px}.rv-tot em{font-style:normal;font-size:12.5px;color:var(--ink2);margin-left:auto}
+.rv-sub{font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:2px}
+.rv-bar:hover path{opacity:.8}
+.rv-hchg{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}.rv-hchg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.rv-hchg b{color:var(--ink);font-weight:650;margin-left:3px}
 .rv-empty{display:grid;gap:4px;padding:18px 16px;border-radius:12px;background:var(--fill);font-size:13px;color:var(--ink2)}.rv-empty b{color:var(--ink);font-size:14px}
 .rv-score{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 12px}.rv-score>div{display:grid;gap:2px}.rv-score .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}.rv-score b{font-size:38px;font-weight:650;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}.rv-score b.sm{font-size:24px;line-height:1.6}.rv-score b i{font-style:normal;color:var(--ink3);margin:0 5px;font-weight:400;font-size:.7em}.rv-score .t{font-size:12.5px;color:var(--ink2)}
 .rv-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:6px}.rv-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
@@ -1602,6 +1611,7 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
         </div>
 
         <div class="view" id="view-rival">
+          <div class="rv-years" id="rv-years"></div>
           <div class="grid">
             <div class="panel s12" id="rv-h2h"></div>
             <div class="panel s6" id="rv-money"></div>
@@ -4634,72 +4644,103 @@ function rvTogether(){
 }
 function rvEmpty(what){return `<div class="rv-empty"><b>Waiting on ${esc(RIVAL.name)}'s scores</b><span>${what}</span></div>`;}
 const rvShort=d=>`${d.getDate()} ${d.toLocaleString('en-AU',{month:'short'})}`;
+let RV_YEAR=null;
+function rvYears(){const ys=new Set();rvMine().forEach(x=>ys.add(x.d.getFullYear()));rvTheirs().forEach(x=>ys.add(x.d.getFullYear()));return [...ys].sort((a,b)=>b-a);}
+function rvStep(pts,x0,x1){ // a stepped series clipped to [x0,x1]
+  const p=pts.slice().sort((a,b)=>a.d-b.d);if(!p.length)return [];
+  let v0=p[0].v;p.forEach(q=>{if(q.d<=x0)v0=q.v;});
+  return [{d:x0,v:v0},...p.filter(q=>q.d>x0&&q.d<=x1)];
+}
+function rvTug(k,w,l,h,nm){
+  const n=w+l+h||1,pw=w/n*100,ph=h/n*100;
+  return `<div class="rv-tug"><div class="rv-tug-top"><span class="k">${k}</span><span class="t">${w>l?'You lead':w<l?`${nm} leads`:'All square'}${h?` · ${h} halved`:''}</span></div>
+    <div class="rv-tug-n"><b>${w}</b><span>You</span><span class="r">${nm}</span><b>${l}</b></div>
+    <div class="rv-tug-bar">${w?`<i class="me" style="width:${pw}%"></i>`:''}${h?`<i class="hv" style="width:${ph}%"></i>`:''}${l?`<i class="them" style="flex:1"></i>`:''}</div></div>`;
+}
+function rvMarginChart(tg,nm){
+  const n=tg.length,Wd=340,L=8,Rr=Wd-8,ms=tg.map(x=>x.them.gross-x.me.gross);
+  // one scale for both directions, sized to the biggest wins each way, so the chart only takes the room it needs
+  const up=Math.max(2,...ms),dn=Math.max(2,...ms.map(m=>-m)),u=Math.min(9,130/(up+dn)),top=16,mid=top+up*u,bot=mid+dn*u+12,Y=v=>mid-v*u;
+  const slot=(Rr-L)/n,bw=Math.max(6,Math.min(18,slot*.62)),X=i=>L+slot*(i+.5);
+  let g='';
+  g+=`<line x1="${L}" x2="${Rr}" y1="${mid}" y2="${mid}" style="stroke:var(--line2);stroke-width:1"/>`;
+  tg.forEach((x,i)=>{const m=x.them.gross-x.me.gross,cx=X(i),hw=bw/2,r=Math.min(4,hw);
+    const tip=`<title>${rvShort(x.d)}, ${esc(x.course)}: you ${x.me.gross}, ${nm} ${x.them.gross}</title>`;
+    if(m===0){g+=`<g><circle cx="${cx}" cy="${mid}" r="3.5" style="fill:var(--panel,var(--bg));stroke:var(--ink3);stroke-width:1.5"/><text x="${cx}" y="${mid-8}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">=</text>${tip}<rect x="${cx-slot/2}" y="${top}" width="${slot}" height="${bot-top}" fill="transparent"/></g>`;return;}
+    const up=m>0,y=Y(m),y0=up?mid-1:mid+1;
+    const d=up?`M${cx-hw},${y0}V${y+r}Q${cx-hw},${y} ${cx-hw+r},${y}H${cx+hw-r}Q${cx+hw},${y} ${cx+hw},${y+r}V${y0}Z`:`M${cx-hw},${y0}V${y-r}Q${cx-hw},${y} ${cx-hw+r},${y}H${cx+hw-r}Q${cx+hw},${y} ${cx+hw},${y-r}V${y0}Z`;
+    g+=`<g class="rv-bar"><path d="${d}" style="fill:${up?'var(--accent-text)':'var(--rv-them)'}"/><text x="${cx}" y="${up?y-5:y+12}" text-anchor="middle" style="font-size:10.5px;font-weight:650;fill:var(--ink2)">${Math.abs(m)}</text>${tip}<rect x="${cx-slot/2}" y="${top}" width="${slot}" height="${bot-top}" fill="transparent"/></g>`;});
+  const step=Math.max(1,Math.ceil(n/5));
+  tg.forEach((x,i)=>{if(i!==n-1&&(i%step||n-1-i<step))return;g+=`<text x="${X(i)}" y="${bot+28}" text-anchor="${i===0&&n>1?'start':i===n-1&&n>1?'end':'middle'}" dx="${i===0&&n>1?-bw/2:i===n-1&&n>1?bw/2:0}" style="font-size:10px;fill:var(--ink3)">${rvShort(x.d)}</text>`;});
+  return `<svg viewBox="0 0 ${Wd} ${bot+36}" style="width:100%;max-width:640px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Winning margin in each of ${n} rounds together">${g}</svg>`;
+}
 function viewRival(){
-  const nm=esc(RIVAL.name),tg=rvTogether(),themAll=rvTheirs(),them=themAll.filter(x=>x.gross!=null),me=rvMine();
-  $id('stats-sub').textContent=`You and ${RIVAL.name} in 2026: rounds together, money games, and how the year went for each of you.`;
+  const nm=esc(RIVAL.name),yrs=rvYears(),thisY=new Date().getFullYear();
+  if(RV_YEAR==null||(RV_YEAR!=='all'&&!yrs.includes(RV_YEAR)))RV_YEAR=yrs.includes(thisY)?thisY:(yrs[0]||thisY);
+  const inY=d=>RV_YEAR==='all'||d.getFullYear()===RV_YEAR,yl=RV_YEAR==='all'?'All time':String(RV_YEAR);
+  const tg=rvTogether().filter(x=>inY(x.d)),themAll=rvTheirs(),them=themAll.filter(x=>x.gross!=null&&inY(x.d)),me=rvMine().filter(x=>inY(x.d));
+  $id('stats-sub').textContent=`You and ${RIVAL.name}: rounds together, money games, and how the year is going for each of you.`;
+  $id('rv-years').innerHTML=`<div class="seg rv-yseg" aria-label="Year">${yrs.map(y=>`<button data-ry="${y}" class="${RV_YEAR===y?'on':''}">${y}</button>`).join('')}<button data-ry="all" class="${RV_YEAR==='all'?'on':''}">All time</button></div>`;
+  $id('rv-years').querySelectorAll('[data-ry]').forEach(b=>b.onclick=()=>{RV_YEAR=b.dataset.ry==='all'?'all':+b.dataset.ry;viewRival();});
   /* head to head */
   const h2h=$id('rv-h2h');
-  if(!tg.length){h2h.innerHTML=`<div class="ch"><h3>Head to head</h3></div>${rvEmpty(`Once his Golf Australia record is in, every round you played together shows here with both scores, who won, the running tally and your total strokes.`)}`;}
+  if(!tg.length){h2h.innerHTML=`<div class="ch"><h3>Head to head</h3><span class="sub">${yl}</span></div>${RIVAL.rounds.length?`<div class="rv-empty"><b>No rounds together in ${yl}</b><span>Rounds you both play on the same day at the same course show up here.</span></div>`:rvEmpty(`Once his Golf Australia record is in, every round you played together shows here.`)}`;}
   else{
-    const W=k=>tg.filter(x=>x[k]===1).length,Lw=k=>tg.filter(x=>x[k]===-1).length,T=k=>tg.filter(x=>x[k]===0).length,netN=tg.filter(x=>x.n!=null).length;
-    const lead=(w,l)=>w>l?'You lead':w<l?`${nm} leads`:'All square';
-    const sm=tg.reduce((a,x)=>a+x.me.gross,0),st=tg.reduce((a,x)=>a+x.them.gross,0);
-    const n=tg.length,Wd=340,L=30,Rr=Wd-10,top=12,ph=150,xs=i=>n===1?(L+Rr)/2:L+14+i*(Rr-L-28)/(n-1);
-    const all=tg.flatMap(x=>[x.me.gross,x.them.gross]),lo=Math.floor((Math.min(...all)-2)/5)*5,hi=Math.ceil((Math.max(...all)+2)/5)*5,Y=v=>top+(hi-v)/(hi-lo)*ph;
-    let g='';for(let v=lo;v<=hi;v+=5){g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">${v}</text>`;}
-    tg.forEach((x,i)=>{const X=xs(i),a=Y(x.me.gross),b=Y(x.them.gross);
-      g+=`<line x1="${X}" x2="${X}" y1="${a}" y2="${b}" style="stroke:var(--line2);stroke-width:1.5"/>`;
-      const dot=(y,col,won)=>`<circle cx="${X}" cy="${y}" r="4.5" style="fill:${won?col:'var(--panel,var(--bg))'};stroke:${col};stroke-width:1.8"/>`;
-      g+=`<g>${dot(b,'var(--rv-them)',x.g===-1)}${dot(a,'var(--accent-text)',x.g===1)}<rect x="${X-9}" y="${top}" width="18" height="${ph}" fill="transparent"><title>${rvShort(x.d)}, ${esc(x.course)}: you ${x.me.gross}, ${nm} ${x.them.gross}</title></rect></g>`;});
-    const step=Math.max(1,Math.ceil(n/6));tg.forEach((x,i)=>{if(i!==n-1&&(i%step||n-1-i<step))return;g+=`<text x="${xs(i)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${rvShort(x.d)}</text>`;});
-    const svg=`<svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:620px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Gross scores for ${n} rounds together">${g}</svg>`;
+    const c=k=>[tg.filter(x=>x[k]===1).length,tg.filter(x=>x[k]===-1).length,tg.filter(x=>x[k]===0).length],netN=tg.filter(x=>x.n!=null).length;
+    const sm=tg.reduce((a,x)=>a+x.me.gross,0),st=tg.reduce((a,x)=>a+x.them.gross,0),n=tg.length;
     const res=x=>x.g===0?'Halved':x.g===1?`You by ${x.them.gross-x.me.gross}`:`${nm} by ${x.me.gross-x.them.gross}`;
     const rows=tg.slice().reverse().map(x=>`<div class="rv-row"><span class="d">${rvShort(x.d)}<small>${esc(x.course)}</small></span><span class="s${x.g===1?' w':''}">${x.me.gross}</span><span class="s${x.g===-1?' w them':''}">${x.them.gross}</span><span class="r">${res(x)}</span></div>`).join('');
-    h2h.innerHTML=`<div class="ch"><h3>Head to head</h3><span class="sub">${n} round${n===1?'':'s'} together</span></div>
-      <div class="rv-score">
-        <div><span class="k">Gross</span><b>${W('g')}<i>–</i>${Lw('g')}</b><span class="t">${lead(W('g'),Lw('g'))}${T('g')?`, ${T('g')} halved`:''}</span></div>
-        ${netN?`<div><span class="k">Net</span><b>${W('n')}<i>–</i>${Lw('n')}</b><span class="t">${lead(W('n'),Lw('n'))}${T('n')?`, ${T('n')} halved`:''}</span></div>`:''}
-        <div><span class="k">Total strokes</span><b class="sm">${sm.toLocaleString()}<i>v</i>${st.toLocaleString()}</b><span class="t">${sm===st?'Dead level':sm<st?`You're ${st-sm} better`:`${nm} is ${sm-st} better`}</span></div>
-      </div>
-      <div class="rv-key"><span><i style="background:var(--accent-text)"></i>You</span><span><i style="background:var(--rv-them)"></i>${nm}</span><span class="muted">Filled dot won the round</span></div>
-      ${svg}
+    h2h.innerHTML=`<div class="ch"><h3>Head to head</h3><span class="sub">${n} round${n===1?'':'s'} together · ${yl}</span></div>
+      <div class="rv-tugs">${rvTug('Gross',...c('g'),nm)}${netN?rvTug('Net',...c('n'),nm):''}</div>
+      <div class="rv-tot"><span>Total strokes together</span><b>${sm.toLocaleString()}</b><i>v</i><b class="them">${st.toLocaleString()}</b><em>${sm===st?'dead level':sm<st?`you're ${st-sm} better`:`${nm} ${sm-st} better`}</em></div>
+      <div class="rv-sub">Winning margin, round by round</div>
+      <div class="rv-hchg"><span><i style="background:var(--accent-text)"></i>You won by</span><span><i style="background:var(--rv-them)"></i>${nm} won by</span></div>
+      ${rvMarginChart(tg,nm)}
       <div class="rv-list"><div class="rv-row h"><span></span><span>You</span><span>${nm}</span><span></span></div>${rows}</div>
-      <p class="note" style="margin-top:8px">Rounds you both played on the same day at the same course. Gross is total strokes; ${nm}'s are worked out from his Golf Australia record, so a blow-up hole counts as net double bogey. Net uses stableford points when you both have them, otherwise gross minus each of your daily handicaps.</p>`;
+      <p class="note" style="margin-top:8px">Rounds you both played in the same comp. ${nm}'s strokes are worked out from his Golf Australia record, so a blow-up hole counts as net double bogey. Net uses stableford points when you both have them, otherwise gross minus each daily handicap.</p>`;
   }
   rvMoney();
   /* handicaps */
-  const hc=$id('rv-hcp');
-  const y0=new Date(2026,0,1),y1=new Date(),day=864e5;
-  const mine=[{d:y0,v:HCP_HISTORY[0].hcp}];HCP_HISTORY.forEach(h=>{if(h.after){const d=rDate({label:h.after});if(d)mine.push({d,v:h.hcp});}});
-  if(Math.abs(mine[mine.length-1].v-HCP_CURRENT)>0.05)mine.push({d:new Date(y1-day),v:HCP_CURRENT});
-  // his index after each round is the one he took into the next; the line starts at what he took into his first round of the year
-  const pr=themAll.filter(x=>x.pre!=null),theirs=[];
-  if(pr.length){theirs.push({d:y0,v:pr[0].pre});pr.forEach((x,i)=>{const v=i<pr.length-1?pr[i+1].pre:RIVAL.now;if(v!=null)theirs.push({d:x.d,v});});}
   {
-    const Wd=340,L=28,Rr=Wd-62,top=10,ph=140,X=d=>L+(d-y0)/(y1-y0)*(Rr-L);
-    const vs=[...mine,...theirs].map(p=>p.v),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1),Y=v=>top+(hi-v)/(hi-lo)*ph;
-    let g='';const stepY=hi-lo>12?4:2;for(let v=Math.ceil(lo/stepY)*stepY;v<=hi;v+=stepY)g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">${v}</text>`;
+    const mineH=[];HCP_HISTORY.forEach(h=>{const d=h.before?new Date(2026,0,1):rDate({label:h.after});if(d)mineH.push({d,v:h.hcp});});
+    const today=new Date();today.setHours(0,0,0,0);
+    if(Math.abs(mineH[mineH.length-1].v-HCP_CURRENT)>0.05)mineH.push({d:today,v:HCP_CURRENT});
+    const pr=themAll.filter(x=>x.pre!=null),theirsH=[];
+    if(pr.length){theirsH.push({d:new Date(pr[0].d.getFullYear(),0,1),v:pr[0].pre});pr.forEach((x,i)=>{const v=i<pr.length-1?pr[i+1].pre:RIVAL.now;if(v!=null)theirsH.push({d:x.d,v});});}
+    const first=[...mineH,...theirsH].reduce((m,p)=>p.d<m?p.d:m,today);
+    const x0=RV_YEAR==='all'?first:new Date(RV_YEAR,0,1),x1=RV_YEAR==='all'||RV_YEAR===today.getFullYear()?today:new Date(RV_YEAR,11,31);
+    const A=rvStep(mineH,x0,x1),B=rvStep(theirsH,x0,x1);
+    const Wd=340,L=26,Rr=Wd-66,top=14,ph=150,X=d=>L+(d-x0)/(x1-x0||1)*(Rr-L);
+    const vs=[...A,...B].map(p=>p.v),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1),Y=v=>top+(hi-v)/(hi-lo)*ph;
+    let g=`<defs><linearGradient id="rv-ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent-text)" stop-opacity=".16"/><stop offset="1" stop-color="var(--accent-text)" stop-opacity="0"/></linearGradient><linearGradient id="rv-gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rv-them)" stop-opacity=".16"/><stop offset="1" stop-color="var(--rv-them)" stop-opacity="0"/></linearGradient></defs>`;
+    const stepY=hi-lo>12?4:2;for(let v=Math.ceil(lo/stepY)*stepY;v<=hi;v+=stepY)g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-7}" y="${Y(v)+3.5}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">${v}</text>`;
+    const span=(x1-x0)/864e5,mstep=span>500?6:span>200?2:1;
+    for(let d=new Date(x0.getFullYear(),x0.getMonth()+1,1);d<=x1;d=new Date(d.getFullYear(),d.getMonth()+mstep,1)){const xx=X(d);g+=`<text x="${xx}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${d.toLocaleString('en-AU',{month:'short'})}${d.getMonth()===0||mstep>=6?` ${String(d.getFullYear()).slice(2)}`:''}</text>`;}
     const path=pts=>{let d='';pts.forEach((p,i)=>{d+=i?`H${X(p.d).toFixed(1)}V${Y(p.v).toFixed(1)}`:`M${X(p.d).toFixed(1)},${Y(p.v).toFixed(1)}`;});return d+`H${Rr}`;};
-    const end=(pts,col,lab,other)=>{const v=pts[pts.length-1].v;let y=Y(v)+3.5;if(other!=null&&Math.abs(Y(other)-Y(v))<13)y+=(Y(v)>=Y(other)?7:-7);return `<text x="${Rr+6}" y="${y}" style="font-size:11px;font-weight:650;fill:${col}">${lab} ${v.toFixed(1)}</text>`;};
-    const lastT=theirs.length?theirs[theirs.length-1].v:null,lastM=mine[mine.length-1].v;
-    g+=`<path d="${path(mine)}" style="fill:none;stroke:var(--accent-text);stroke-width:2;stroke-linejoin:round"/>`+end(mine,'var(--accent-text)','You',lastT);
-    if(theirs.length)g+=`<path d="${path(theirs)}" style="fill:none;stroke:var(--rv-them);stroke-width:2;stroke-linejoin:round"/>`+end(theirs,'var(--rv-them)',nm,lastM);
-    for(let m=0;m<12;m+=2){const d=new Date(2026,m,1);if(d>y1)break;g+=`<text x="${X(d)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${d.toLocaleString('en-AU',{month:'short'})}</text>`;}
-    hc.innerHTML=`<div class="ch"><h3>Handicap through 2026</h3></div><svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:620px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Handicap index through 2026">${g}</svg>
-      ${theirs.length?'':`<p class="note" style="margin-top:6px">${nm}'s line appears once his scores are in.</p>`}`;
+    const area=(pts,id)=>`<path d="${path(pts)}V${top+ph}H${X(pts[0].d).toFixed(1)}Z" fill="url(#${id})"/>`;
+    const lastA=A.length?A[A.length-1].v:null,lastB=B.length?B[B.length-1].v:null;
+    const lab=(v,col,txt,other)=>{let y=Y(v)+4;if(other!=null&&Math.abs(Y(other)-Y(v))<16)y+=(Y(v)>=Y(other)?8:-8);return `<circle cx="${Rr}" cy="${Y(v)}" r="3.5" style="fill:${col};stroke:var(--panel,var(--bg));stroke-width:2"/><text x="${Rr+9}" y="${y}" style="font-size:11px;fill:var(--ink2)">${txt} <tspan style="font-weight:700;fill:var(--ink)">${v.toFixed(1)}</tspan></text>`;};
+    if(B.length)g+=area(B,'rv-gb');if(A.length)g+=area(A,'rv-ga');
+    if(B.length)g+=`<path d="${path(B)}" style="fill:none;stroke:var(--rv-them);stroke-width:2;stroke-linejoin:round"/>`;
+    if(A.length)g+=`<path d="${path(A)}" style="fill:none;stroke:var(--accent-text);stroke-width:2;stroke-linejoin:round"/>`;
+    if(A.length)g+=lab(lastA,'var(--accent-text)','You',lastB);if(B.length)g+=lab(lastB,'var(--rv-them)',nm,lastA);
+    const dA=A.length?lastA-A[0].v:null,dB=B.length?lastB-B[0].v:null,fmt=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+    $id('rv-hcp').innerHTML=`<div class="ch"><h3>Handicap</h3><span class="sub">${yl}</span></div>
+      <div class="rv-hchg"><span><i style="background:var(--accent-text)"></i>You <b>${fmt(dA)}</b></span><span><i style="background:var(--rv-them)"></i>${nm} <b>${fmt(dB)}</b></span></div>
+      <svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:640px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Handicap index, ${yl}">${g}</svg>`;
   }
   /* the year side by side */
-  const stats=(rs,i0,i1)=>{const gs=rs.map(x=>x.gross);return{n:rs.length,tot:gs.length?gs.reduce((a,b)=>a+b,0):null,avg:gs.length?gs.reduce((a,b)=>a+b,0)/gs.length:null,best:gs.length?Math.min(...gs):null,i0,i1};};
-  const A=stats(me,mine[0].v,HCP_CURRENT),B=stats(them,theirs.length?theirs[0].v:null,theirs.length?theirs[theirs.length-1].v:null);
-  const f=(v,dp)=>v==null?'<span class="muted">—</span>':dp===0&&v>=1000?v.toLocaleString():v.toFixed(dp);
-  const chg=s=>s.i0==null||s.i1==null?null:s.i1-s.i0;
-  const rowsY=[['Rounds',A.n,B.n||null,0],['Total strokes',A.tot,B.tot,0],['Average score',A.avg,B.avg,1,true],['Best round',A.best,B.best,0,true],['Handicap, start of year',A.i0,B.i0,1],['Handicap now',A.i1,B.i1,1,true],['Change',chg(A),chg(B),1,true]];
-  const better=(r,w)=>{if(!r[4]||r[1]==null||r[2]==null||r[1]===r[2])return false;return w===0?r[1]<r[2]:r[2]<r[1];};
-  const sg=(r,v)=>r[0]==='Change'&&v!=null&&v>0?'+':'';const fm=(r,v)=>{const t=f(v,r[3]);return r[0]==='Change'&&v!=null&&v<0?t.replace('-','−'):t;};
-  $id('rv-year').innerHTML=`<div class="ch"><h3>2026 side by side</h3></div>
-    <div class="rv-yr"><div class="h"><span></span><span>You</span><span>${nm}</span></div>
-    ${rowsY.map(r=>`<div><span class="k">${r[0]}</span><span class="${better(r,0)?'b':''}">${sg(r,r[1])}${fm(r,r[1])}</span><span class="${better(r,1)?'b':''}">${sg(r,r[2])}${fm(r,r[2])}</span></div>`).join('')}</div>
-    <p class="note" style="margin-top:8px">Every 18-hole round each of you played this year, social rounds left out. ${them.length?`${nm}'s come from his Golf Australia record${RIVAL.now==null&&theirs.length?', and his handicap now is the one he took into his last round':''}.`:`${nm}'s column fills in from his Golf Australia record.`}</p>`;
+  {
+    const st=rs=>{const gs=rs.map(x=>x.gross);return{n:rs.length,tot:gs.length?gs.reduce((a,b)=>a+b,0):null,avg:gs.length?gs.reduce((a,b)=>a+b,0)/gs.length:null,best:gs.length?Math.min(...gs):null};};
+    const A=st(me),B=st(them);
+    const f=(v,dp)=>v==null?'<span class="muted">—</span>':dp===0&&v>=1000?v.toLocaleString():v.toFixed(dp);
+    const rowsY=[['Rounds',A.n,B.n,0],['Total strokes',A.tot,B.tot,0],['Average score',A.avg,B.avg,1,true],['Best round',A.best,B.best,0,true]];
+    const better=(r,w)=>{if(!r[4]||r[1]==null||r[2]==null||r[1]===r[2])return false;return w===0?r[1]<r[2]:r[2]<r[1];};
+    $id('rv-year').innerHTML=`<div class="ch"><h3>${RV_YEAR==='all'?'All time':`${RV_YEAR}`} side by side</h3></div>
+      <div class="rv-yr"><div class="h"><span></span><span>You</span><span>${nm}</span></div>
+      ${rowsY.map(r=>`<div><span class="k">${r[0]}</span><span class="${better(r,0)?'b':''}">${f(r[1],r[3])}</span><span class="${better(r,1)?'b':''}">${f(r[2],r[3])}</span></div>`).join('')}</div>
+      <p class="note" style="margin-top:8px">Every 18-hole round each of you played, social rounds left out. Handicap changes are on the chart.</p>`;
+  }
 }
 
 /* ---------- money games: so much a hole ---------- */
