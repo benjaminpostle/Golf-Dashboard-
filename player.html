@@ -839,8 +839,8 @@ button,a,[data-jump]{-webkit-tap-highlight-color:transparent;}
 .cm-lbl{font:800 9.6px var(--font);fill:#10231a;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;font-variant-numeric:tabular-nums;pointer-events:none}
 .cm-lbl.big{font-size:12px}.cm-lbl.hz{font-size:8.4px;fill:#6b4f12}
 .cm-mk{fill:#fff;stroke:#10231a;stroke-width:1}
-.cm-tsh{stroke:#C5F36B;stroke-width:2;stroke-dasharray:5.5 3.5;fill:none;stroke-linecap:round}
-.cm-nsh{stroke:#fff;stroke-width:1.5;stroke-dasharray:1.2 3.2;fill:none;stroke-linecap:round}
+.cm-tsh{stroke:#C5F36B;stroke-width:1;stroke-dasharray:4 3;fill:none;stroke-linecap:round}
+.cm-nsh{stroke:#fff;stroke-width:.9;stroke-dasharray:1.2 3.2;fill:none;stroke-linecap:round}
 .cm-ring{fill:none;stroke:var(--accent);stroke-width:1.8}
 .cm-ld{stroke:rgba(10,30,15,.55);stroke-width:.5;fill:#fff}.cm-ld.fw,.cm-ld.green,.cm-ld.fringe{fill:var(--accent)}.cm-ld.sand{fill:#e7c983}.cm-ld.water,.cm-ld.trees{fill:#ff5a4f}
 .cm-flg line{stroke:#10231a;stroke-width:1.1}.cm-flg path{fill:var(--accent);stroke:#10231a;stroke-width:.5}.cm-flg circle{fill:#10231a}
@@ -5465,7 +5465,7 @@ function crsPhotoSvg(h,tee,top,st,clubs){
     const land=[tee[0]+dx/L*(A.carry+A.roll)+dy/L*sd,tee[1]+dy/L*(A.carry+A.roll)-dx/L*sd],[lx,ly]=S(land),[tx,ty]=S(tee);PL=[lx,ly];
     const [gx,gy]=S(gc);
     g+=`<path d="M${lx},${ly}L${gx},${gy}" class="ph-line" stroke-width="${(1*k).toFixed(2)}" stroke-dasharray="${(4*k).toFixed(1)} ${(5*k).toFixed(1)}" filter="url(#ph-sh)"/>`;
-    g+=`<path d="M${tx},${ty}L${lx},${ly}" stroke="#C5F36B" stroke-width="${(5*k).toFixed(2)}" stroke-linecap="round" opacity=".2" filter="url(#ph-glow)"/><path class="ph-plan" d="M${tx},${ty}L${lx},${ly}" stroke-width="${(1.5*k).toFixed(2)}"/>`;
+    g+=`<path class="ph-plan" d="M${tx},${ty}L${lx},${ly}" stroke-width="${(.9*k).toFixed(2)}"/>`;
     g+=`<circle class="ph-ring" cx="${lx}" cy="${ly}" r="${(6.5*k).toFixed(1)}" stroke-width="${(1.2*k).toFixed(2)}"/><circle cx="${lx}" cy="${ly}" r="${(2*k).toFixed(1)}" fill="#fff"/><circle cx="${tx}" cy="${ty}" r="${(3*k).toFixed(1)}" fill="#C5F36B" stroke="#0d140f" stroke-width="${(1*k).toFixed(2)}"/>`;
     const pt=`${sh(top.m.club)} · ${Math.round(A.carry)}m`,pw=(pt.length*7.4+20+16)*k,wv=Math.min(innerWidth,1136)*k,xr=(W-wv)/2+wv-136*k;g+=pill(lx,ly,pt,lx+pw>xr?-1:1,'gold').replace('<circle','<circle style="display:none"');
   }
@@ -5553,9 +5553,9 @@ function crsLayersSvg(h,tee,S,ang,k,st,clubs,top){
   // your shots: a tracer arc from where you hit to where it finished, and a marker naming the club
   const arcs=[],marks=[];
   vis.forEach(x=>{const [a,b]=S(x.a),[c,d]=S(x.b),dx=c-a,dy=d-b,D=Math.hypot(dx,dy)||1,bend=Math.min(D*.12,22*k),mx=(a+c)/2-dy/D*bend,my=(b+d)/2+dx/D*bend,col=x.kind==='tee'?'#C5F36B':'#7cc8ff';
-    arcs.push(`<path d="M${a},${b}Q${mx.toFixed(1)},${my.toFixed(1)} ${c},${d}" fill="none" stroke="${col}" stroke-opacity=".9" stroke-width="${(1.6*k).toFixed(2)}" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="${(2*k).toFixed(1)}" fill="${col}" fill-opacity=".8"/>`);
+    arcs.push(`<path d="M${a},${b}Q${mx.toFixed(1)},${my.toFixed(1)} ${c},${d}" fill="none" stroke="${col}" stroke-opacity=".85" stroke-width="${(.8*k).toFixed(2)}" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="${(1.3*k).toFixed(1)}" fill="${col}" fill-opacity=".7"/>`);
     marks.push(`<g class="cm-mk"><circle cx="${c}" cy="${d}" r="${(3.4*k).toFixed(1)}" fill="${col}" stroke="#0b120d" stroke-width="${(1.2*k).toFixed(2)}"/><title>${esc(x.club||'Club not set')} ${Math.round(x.m)} m · ${x.date.slice(8)}/${x.date.slice(5,7)}</title></g>`);});
-  g+=`<g filter="url(#cm-tr)">${arcs.join('')}</g>`;
+  g+=`<g>${arcs.join('')}</g>`;
   g+=`<g filter="url(#cm-tr)">${marks.join('')}</g>`;
   return g;
 }
