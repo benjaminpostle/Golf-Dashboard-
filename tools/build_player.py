@@ -106,7 +106,7 @@ sub("mostly with 2-iron.", "lately.")
 s = _re.sub(r"const GARMIN_ROUNDS=\[.*?\];\n", "const GARMIN_ROUNDS=[];\n", s, count=1, flags=_re.S)
 assert "const GARMIN_ROUNDS=[];" in s, "GARMIN_ROUNDS not stripped"
 # the head-to-head mate and his scores are the owner's: players get the view switched off
-s = _re.sub(r"const RIVAL=\{.*?\]\};\n", "const RIVAL={name:'',on:false,startIdx:null,rounds:[]};\n", s, count=1, flags=_re.S)
+s = _re.sub(r"const RIVAL=\{.*?\]\};\n", "const RIVAL={name:'',on:false,now:null,rounds:[]};\n", s, count=1, flags=_re.S)
 assert "const RIVAL={name:'',on:false" in s, "RIVAL not stripped"
 sub("/* phone copies saved with a stale date (the old draft-date bug); the baked rounds r35_19nov and r37_05dec replace them */\nconst SUPERSEDED=new Set(['r35_12nov','r38_28nov']);", "const SUPERSEDED=new Set();")
 

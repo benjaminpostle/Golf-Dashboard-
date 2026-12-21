@@ -1988,10 +1988,13 @@ const RANGE=[];
 
 const SOCIAL=[];
 const HCP_HISTORY=[{before:true,hcp:18}];
-/* Head to head with a mate. His 2026 Golf Australia scoring record, one row per score:
-   date (YYYY-MM-DD), course, tee, gross, pts (stableford if it was a comp), dh (daily handicap), diff (GA differential), idx (his index after it).
-   with:true or false overrides the automatic same-day match with your rounds. startIdx is his index on 1 January. */
-const RIVAL={name:'',on:false,startIdx:null,rounds:[]};
+/* Head to head with a mate. His 2026 Golf Australia scoring record, one row per score (from his GA app, 22 Dec):
+   date, course, gross, pts (stableford), dh (daily handicap), diff (GA differential), pre (his GA index going into the round).
+   GA does not show gross, so gross is worked out from the differential and the course rating, checked against his points
+   (par 72 on the normal layout, par 70 on the temporary one). That makes it his adjusted gross: a blow-up hole counts as net double bogey.
+   The 2 Apr score has no points and does not fit either tee, so it has no gross. 5 Sep had no score.
+   with:true or false overrides the automatic same-day match with your rounds. now is his current index if known. */
+const RIVAL={name:'',on:false,now:null,rounds:[]};
 const HCP_FILE=18; // set your own index in Settings
 /* a synced index that matches an older GA index in the file is stale: the file's newer one wins */
 const hcpPick=raw=>{const v=parseFloat(raw);if(isNaN(v))return HCP_FILE;return v!==HCP_FILE&&HCP_HISTORY.slice(0,-1).some(x=>x.hcp===v)?HCP_FILE:v;};
@@ -4416,10 +4419,10 @@ function rvMine(){
     const dh=r.dh!=null?r.dh:t?Math.round((idxAt(r)*t.sl/113+(t.cr-parTot(r)))*0.93):null;
     return{d,label:r.label,course:r.away?(r.course||'Away'):(r.course||'Pacific'),gross:r.gross,pts:r.stableford!=null?r.stableford:r.pts!=null?r.pts:null,dh};}).filter(Boolean).sort((a,b)=>a.d-b.d);
 }
-function rvTheirs(){return RIVAL.rounds.map(x=>({...x,d:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.d)&&x.gross!=null).sort((a,b)=>a.d-b.d);}
+function rvTheirs(){return RIVAL.rounds.map(x=>({...x,d:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.d)).sort((a,b)=>a.d-b.d);}
 function rvTogether(){
   const me=rvMine(),same=(a,b)=>!a||!b||a.toLowerCase().slice(0,4)===b.toLowerCase().slice(0,4);
-  return rvTheirs().filter(x=>x.with!==false).map(x=>{const m=me.find(r=>r.d.getTime()===x.d.getTime()&&(x.with===true||same(r.course,x.course)));if(!m)return null;
+  return rvTheirs().filter(x=>x.with!==false&&x.gross!=null).map(x=>{const m=me.find(r=>r.d.getTime()===x.d.getTime()&&(x.with===true||same(r.course,x.course)));if(!m)return null;
     const g=Math.sign(x.gross-m.gross);let n=null;
     if(m.pts!=null&&x.pts!=null)n=Math.sign(m.pts-x.pts);else if(m.dh!=null&&x.dh!=null)n=Math.sign((x.gross-x.dh)-(m.gross-m.dh));
     return{d:x.d,course:x.course||m.course,me:m,them:x,g,n};}).filter(Boolean);
@@ -4427,7 +4430,7 @@ function rvTogether(){
 function rvEmpty(what){return `<div class="rv-empty"><b>Waiting on ${esc(RIVAL.name)}'s scores</b><span>${what}</span></div>`;}
 const rvShort=d=>`${d.getDate()} ${d.toLocaleString('en-AU',{month:'short'})}`;
 function viewRival(){
-  const nm=esc(RIVAL.name),tg=rvTogether(),them=rvTheirs(),me=rvMine();
+  const nm=esc(RIVAL.name),tg=rvTogether(),themAll=rvTheirs(),them=themAll.filter(x=>x.gross!=null),me=rvMine();
   $id('stats-sub').textContent=`You and ${RIVAL.name} in 2026: rounds together, money games, and how the year went for each of you.`;
   /* head to head */
   const h2h=$id('rv-h2h');
@@ -4443,7 +4446,7 @@ function viewRival(){
       g+=`<line x1="${X}" x2="${X}" y1="${a}" y2="${b}" style="stroke:var(--line2);stroke-width:1.5"/>`;
       const dot=(y,col,won)=>`<circle cx="${X}" cy="${y}" r="4.5" style="fill:${won?col:'var(--panel,var(--bg))'};stroke:${col};stroke-width:1.8"/>`;
       g+=`<g>${dot(b,'var(--rv-them)',x.g===-1)}${dot(a,'var(--accent-text)',x.g===1)}<rect x="${X-9}" y="${top}" width="18" height="${ph}" fill="transparent"><title>${rvShort(x.d)}, ${esc(x.course)}: you ${x.me.gross}, ${nm} ${x.them.gross}</title></rect></g>`;});
-    const step=Math.max(1,Math.ceil(n/6));tg.forEach((x,i)=>{if(i%step&&i!==n-1)return;g+=`<text x="${xs(i)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${rvShort(x.d)}</text>`;});
+    const step=Math.max(1,Math.ceil(n/6));tg.forEach((x,i)=>{if(i!==n-1&&(i%step||n-1-i<step))return;g+=`<text x="${xs(i)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${rvShort(x.d)}</text>`;});
     const svg=`<svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:620px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Gross scores for ${n} rounds together">${g}</svg>`;
     const res=x=>x.g===0?'Halved':x.g===1?`You by ${x.them.gross-x.me.gross}`:`${nm} by ${x.me.gross-x.them.gross}`;
     const rows=tg.slice().reverse().map(x=>`<div class="rv-row"><span class="d">${rvShort(x.d)}<small>${esc(x.course)}</small></span><span class="s${x.g===1?' w':''}">${x.me.gross}</span><span class="s${x.g===-1?' w them':''}">${x.them.gross}</span><span class="r">${res(x)}</span></div>`).join('');
@@ -4456,7 +4459,7 @@ function viewRival(){
       <div class="rv-key"><span><i style="background:var(--accent-text)"></i>You</span><span><i style="background:var(--rv-them)"></i>${nm}</span><span class="muted">Filled dot won the round</span></div>
       ${svg}
       <div class="rv-list"><div class="rv-row h"><span></span><span>You</span><span>${nm}</span><span></span></div>${rows}</div>
-      <p class="note" style="margin-top:8px">Gross is total strokes. Net uses stableford points when you both have them, otherwise gross minus each of your daily handicaps.</p>`;
+      <p class="note" style="margin-top:8px">Rounds you both played on the same day at the same course. Gross is total strokes; ${nm}'s are worked out from his Golf Australia record, so a blow-up hole counts as net double bogey. Net uses stableford points when you both have them, otherwise gross minus each of your daily handicaps.</p>`;
   }
   rvMoney();
   /* handicaps */
@@ -4464,8 +4467,9 @@ function viewRival(){
   const y0=new Date(2026,0,1),y1=new Date(),day=864e5;
   const mine=[{d:y0,v:HCP_HISTORY[0].hcp}];HCP_HISTORY.forEach(h=>{if(h.after){const d=rDate({label:h.after});if(d)mine.push({d,v:h.hcp});}});
   if(Math.abs(mine[mine.length-1].v-HCP_CURRENT)>0.05)mine.push({d:new Date(y1-day),v:HCP_CURRENT});
-  const theirs=them.filter(x=>x.idx!=null).map(x=>({d:x.d,v:x.idx}));
-  if(theirs.length)theirs.unshift({d:y0,v:RIVAL.startIdx!=null?RIVAL.startIdx:theirs[0].v});
+  // his index after each round is the one he took into the next; the line starts at what he took into his first round of the year
+  const pr=themAll.filter(x=>x.pre!=null),theirs=[];
+  if(pr.length){theirs.push({d:y0,v:pr[0].pre});pr.forEach((x,i)=>{const v=i<pr.length-1?pr[i+1].pre:RIVAL.now;if(v!=null)theirs.push({d:x.d,v});});}
   {
     const Wd=340,L=28,Rr=Wd-62,top=10,ph=140,X=d=>L+(d-y0)/(y1-y0)*(Rr-L);
     const vs=[...mine,...theirs].map(p=>p.v),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1),Y=v=>top+(hi-v)/(hi-lo)*ph;
@@ -4490,7 +4494,7 @@ function viewRival(){
   $id('rv-year').innerHTML=`<div class="ch"><h3>2026 side by side</h3></div>
     <div class="rv-yr"><div class="h"><span></span><span>You</span><span>${nm}</span></div>
     ${rowsY.map(r=>`<div><span class="k">${r[0]}</span><span class="${better(r,0)?'b':''}">${sg(r,r[1])}${fm(r,r[1])}</span><span class="${better(r,1)?'b':''}">${sg(r,r[2])}${fm(r,r[2])}</span></div>`).join('')}</div>
-    <p class="note" style="margin-top:8px">Every 18-hole round each of you played this year, social rounds left out. ${them.length?'':`${nm}'s column fills in from his Golf Australia record.`}</p>`;
+    <p class="note" style="margin-top:8px">Every 18-hole round each of you played this year, social rounds left out. ${them.length?`${nm}'s come from his Golf Australia record${RIVAL.now==null&&theirs.length?', and his handicap now is the one he took into his last round':''}.`:`${nm}'s column fills in from his Golf Australia record.`}</p>`;
 }
 
 /* ---------- money games: so much a hole ---------- */
