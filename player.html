@@ -189,6 +189,23 @@ a{color:var(--accent-text);}
 .iconbtn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;}
 .iconbtn svg{width:19px;height:19px;}
 .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;}
+:root{--rv-them:#6FB7F2}:root[data-theme="light"]{--rv-them:#2A72C4}
+.rv-empty{display:grid;gap:4px;padding:18px 16px;border-radius:12px;background:var(--fill);font-size:13px;color:var(--ink2)}.rv-empty b{color:var(--ink);font-size:14px}
+.rv-score{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 12px}.rv-score>div{display:grid;gap:2px}.rv-score .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}.rv-score b{font-size:38px;font-weight:650;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}.rv-score b.sm{font-size:24px;line-height:1.6}.rv-score b i{font-style:normal;color:var(--ink3);margin:0 5px;font-weight:400;font-size:.7em}.rv-score .t{font-size:12.5px;color:var(--ink2)}
+.rv-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:6px}.rv-key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.rv-list{margin-top:12px;border-top:1px solid var(--line)}.rv-row{display:grid;grid-template-columns:1fr 44px 44px 1fr;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rv-row.h{font-size:11px;color:var(--ink3);padding:6px 0}.rv-row .d small{display:block;color:var(--ink3);font-size:11px}.rv-row .s{text-align:center;font-variant-numeric:tabular-nums;color:var(--ink2)}.rv-row .s.w{color:var(--accent-text);font-weight:700}.rv-row .s.w.them{color:var(--rv-them)}.rv-row .r{text-align:right;color:var(--ink2)}.rv-row.h span{text-align:center}
+.rv-yr>div{display:grid;grid-template-columns:1fr 64px 64px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}.rv-yr>div>span:not(.k){text-align:right}.rv-yr .h{font-size:11px;color:var(--ink3);padding:4px 0}.rv-yr .k{color:var(--ink2)}.rv-yr .b{color:var(--good);font-weight:650}
+.soc-bal{display:grid;gap:3px;margin:2px 0 12px}.soc-bal b{font-size:26px;font-weight:650;letter-spacing:-.03em}.soc-bal span{font-size:12.5px;color:var(--ink2)}
+.soc-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.soc-btns .btn{min-height:44px}.soc-del{margin-left:auto;color:var(--loss)}
+.soc-list{margin-top:10px;border-top:1px solid var(--line)}.soc-row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.soc-row .d small{display:block;color:var(--ink3);font-size:11px}.soc-row .w{color:var(--ink2)}.soc-row .m{font-weight:650;font-variant-numeric:tabular-nums}.soc-row .m.up{color:var(--good)}.soc-row .m.dn{color:var(--loss)}.soc-row.paid{opacity:.55}
+.soc-ed{padding:12px;border-radius:14px;background:var(--fill);display:grid;gap:10px}.soc-edtop{display:flex;gap:12px;flex-wrap:wrap}.soc-edtop label{display:grid;gap:4px;font-size:11.5px;color:var(--ink3)}
+.soc-edtop input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel,var(--bg));border:1px solid var(--line2);border-radius:10px;height:42px;padding:0 10px}.soc-stake{display:flex;align-items:center;gap:4px;font-size:16px;color:var(--ink)}.soc-stake input{width:64px}
+.soc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.soc-h{all:unset;box-sizing:border-box;cursor:pointer;min-height:54px;border-radius:10px;border:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;-webkit-tap-highlight-color:transparent}
+.soc-h span{font-size:11px;color:var(--ink3)}.soc-h b{font-size:11.5px;font-weight:650;min-height:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}.soc-h small{font-size:10px;color:var(--ink3)}
+.soc-h.me{background:color-mix(in srgb,var(--accent-text) 18%,transparent);border-color:var(--accent-text)}.soc-h.me b{color:var(--accent-text)}.soc-h.them{background:color-mix(in srgb,var(--rv-them) 18%,transparent);border-color:var(--rv-them)}.soc-h.them b{color:var(--rv-them)}.soc-h.half{border-style:dashed}.soc-h.half b{color:var(--ink2)}
+.soc-sum{font-size:13px;color:var(--ink2)}
 .seg button{border:0;background:none;color:var(--ink3);font-size:13px;font-weight:600;padding:0 13px;min-height:34px;border-radius:9px;white-space:nowrap;}
 .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);}
 .inp{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:14px;border-radius:10px;padding:0 12px;min-height:40px;min-width:0;}
@@ -1560,7 +1577,7 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
       <!-- ================= STATS ================= -->
       <section class="page" id="page-stats" aria-label="Stats">
         <div class="ph"><div><h1>Stats</h1><p id="stats-sub"></p></div></div>
-        <div class="subnav"><div class="seg" id="stats-seg" aria-label="Stats view"><button data-v="sg" class="on">Strokes gained</button><button data-v="handicap">Handicap</button><button data-v="trackman">Trackman</button></div></div>
+        <div class="subnav"><div class="seg" id="stats-seg" aria-label="Stats view"><button data-v="sg" class="on">Strokes gained</button><button data-v="handicap">Handicap</button><button data-v="trackman">Trackman</button><button data-v="rival" id="seg-rival">Head to head</button></div></div>
 
         <div class="view" id="view-sg">
           <div class="grid">
@@ -1581,6 +1598,15 @@ body.viewing .js-add,body.viewing .fab,body.viewing [data-log],body.viewing .pr-
             <div class="panel s12" id="hc-diffs"></div>
             <div class="panel s6" id="hc-proj"></div>
             <div class="panel s6" id="hc-form"></div>
+          </div>
+        </div>
+
+        <div class="view" id="view-rival">
+          <div class="grid">
+            <div class="panel s12" id="rv-h2h"></div>
+            <div class="panel s6" id="rv-money"></div>
+            <div class="panel s6" id="rv-year"></div>
+            <div class="panel s12" id="rv-hcp"></div>
           </div>
         </div>
 
@@ -1962,6 +1988,10 @@ const RANGE=[];
 
 const SOCIAL=[];
 const HCP_HISTORY=[{before:true,hcp:18}];
+/* Head to head with a mate. His 2026 Golf Australia scoring record, one row per score:
+   date (YYYY-MM-DD), course, tee, gross, pts (stableford if it was a comp), dh (daily handicap), diff (GA differential), idx (his index after it).
+   with:true or false overrides the automatic same-day match with your rounds. startIdx is his index on 1 January. */
+const RIVAL={name:'',on:false,startIdx:null,rounds:[]};
 const HCP_FILE=18; // set your own index in Settings
 /* a synced index that matches an older GA index in the file is stale: the file's newer one wins */
 const hcpPick=raw=>{const v=parseFloat(raw);if(isNaN(v))return HCP_FILE;return v!==HCP_FILE&&HCP_HISTORY.slice(0,-1).some(x=>x.hcp===v)?HCP_FILE:v;};
@@ -3165,7 +3195,7 @@ function stockYardages(){
 }
 
 /* ---------- navigation ---------- */
-const VIEWS={sg:'Strokes gained',handicap:'Handicap',trackman:'Trackman'};
+const VIEWS={sg:'Strokes gained',handicap:'Handicap',trackman:'Trackman',...(RIVAL.on?{rival:'vs '+RIVAL.name}:{})};
 let CUR='home',STATS_VIEW='sg';
 function setPage(p,opts={}){
   let page=p;if(VIEWS[p]){STATS_VIEW=p;page='stats';}
@@ -3181,6 +3211,7 @@ function setPage(p,opts={}){
 }
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'home';const page=VIEWS[h]?'stats':h;if(page!==CUR||(page==='stats'&&h!==STATS_VIEW))setPage(h);});
 document.querySelectorAll('#stats-seg button').forEach(b=>b.onclick=()=>setPage(b.dataset.v,{keepScroll:true}));
+{const b=$id('seg-rival');if(b){if(RIVAL.on)b.textContent='vs '+RIVAL.name;else b.remove();}}
 document.querySelectorAll('.js-add').forEach(b=>b.onclick=()=>$id('open-add-round').click());
 // in-app navigation never relies on the address bar: the published page's frame does not pass link clicks through
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go],a[href^="#"]');if(!g)return;const t=g.dataset.go||g.getAttribute('href').slice(1);if(!t)return;e.preventDefault();setPage(t);},true);
@@ -4379,10 +4410,140 @@ function viewTrackman(){
   const run=(n,f)=>{try{f();}catch(e){console.error(n,e);}};
   run('shots',viewShots);run('wedge',wedgeMatrix);run('range',bsRange);
 }
+/* ---------- head to head with a mate ---------- */
+function rvMine(){
+  return fullRounds().map(r=>{const d=rDate(r);if(!d||r.gross==null||r.kind==='social')return null;const t=r.away?null:TEE_RATING[r.tee];
+    const dh=r.dh!=null?r.dh:t?Math.round((idxAt(r)*t.sl/113+(t.cr-parTot(r)))*0.93):null;
+    return{d,label:r.label,course:r.away?(r.course||'Away'):(r.course||'Pacific'),gross:r.gross,pts:r.stableford!=null?r.stableford:r.pts!=null?r.pts:null,dh};}).filter(Boolean).sort((a,b)=>a.d-b.d);
+}
+function rvTheirs(){return RIVAL.rounds.map(x=>({...x,d:new Date(x.date+'T00:00:00')})).filter(x=>!isNaN(x.d)&&x.gross!=null).sort((a,b)=>a.d-b.d);}
+function rvTogether(){
+  const me=rvMine(),same=(a,b)=>!a||!b||a.toLowerCase().slice(0,4)===b.toLowerCase().slice(0,4);
+  return rvTheirs().filter(x=>x.with!==false).map(x=>{const m=me.find(r=>r.d.getTime()===x.d.getTime()&&(x.with===true||same(r.course,x.course)));if(!m)return null;
+    const g=Math.sign(x.gross-m.gross);let n=null;
+    if(m.pts!=null&&x.pts!=null)n=Math.sign(m.pts-x.pts);else if(m.dh!=null&&x.dh!=null)n=Math.sign((x.gross-x.dh)-(m.gross-m.dh));
+    return{d:x.d,course:x.course||m.course,me:m,them:x,g,n};}).filter(Boolean);
+}
+function rvEmpty(what){return `<div class="rv-empty"><b>Waiting on ${esc(RIVAL.name)}'s scores</b><span>${what}</span></div>`;}
+const rvShort=d=>`${d.getDate()} ${d.toLocaleString('en-AU',{month:'short'})}`;
+function viewRival(){
+  const nm=esc(RIVAL.name),tg=rvTogether(),them=rvTheirs(),me=rvMine();
+  $id('stats-sub').textContent=`You and ${RIVAL.name} in 2026: rounds together, money games, and how the year went for each of you.`;
+  /* head to head */
+  const h2h=$id('rv-h2h');
+  if(!tg.length){h2h.innerHTML=`<div class="ch"><h3>Head to head</h3></div>${rvEmpty(`Once his Golf Australia record is in, every round you played together shows here with both scores, who won, the running tally and your total strokes.`)}`;}
+  else{
+    const W=k=>tg.filter(x=>x[k]===1).length,Lw=k=>tg.filter(x=>x[k]===-1).length,T=k=>tg.filter(x=>x[k]===0).length,netN=tg.filter(x=>x.n!=null).length;
+    const lead=(w,l)=>w>l?'You lead':w<l?`${nm} leads`:'All square';
+    const sm=tg.reduce((a,x)=>a+x.me.gross,0),st=tg.reduce((a,x)=>a+x.them.gross,0);
+    const n=tg.length,Wd=340,L=30,Rr=Wd-10,top=12,ph=150,xs=i=>n===1?(L+Rr)/2:L+14+i*(Rr-L-28)/(n-1);
+    const all=tg.flatMap(x=>[x.me.gross,x.them.gross]),lo=Math.floor((Math.min(...all)-2)/5)*5,hi=Math.ceil((Math.max(...all)+2)/5)*5,Y=v=>top+(hi-v)/(hi-lo)*ph;
+    let g='';for(let v=lo;v<=hi;v+=5){g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">${v}</text>`;}
+    tg.forEach((x,i)=>{const X=xs(i),a=Y(x.me.gross),b=Y(x.them.gross);
+      g+=`<line x1="${X}" x2="${X}" y1="${a}" y2="${b}" style="stroke:var(--line2);stroke-width:1.5"/>`;
+      const dot=(y,col,won)=>`<circle cx="${X}" cy="${y}" r="4.5" style="fill:${won?col:'var(--panel,var(--bg))'};stroke:${col};stroke-width:1.8"/>`;
+      g+=`<g>${dot(b,'var(--rv-them)',x.g===-1)}${dot(a,'var(--accent-text)',x.g===1)}<rect x="${X-9}" y="${top}" width="18" height="${ph}" fill="transparent"><title>${rvShort(x.d)}, ${esc(x.course)}: you ${x.me.gross}, ${nm} ${x.them.gross}</title></rect></g>`;});
+    const step=Math.max(1,Math.ceil(n/6));tg.forEach((x,i)=>{if(i%step&&i!==n-1)return;g+=`<text x="${xs(i)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${rvShort(x.d)}</text>`;});
+    const svg=`<svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:620px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Gross scores for ${n} rounds together">${g}</svg>`;
+    const res=x=>x.g===0?'Halved':x.g===1?`You by ${x.them.gross-x.me.gross}`:`${nm} by ${x.me.gross-x.them.gross}`;
+    const rows=tg.slice().reverse().map(x=>`<div class="rv-row"><span class="d">${rvShort(x.d)}<small>${esc(x.course)}</small></span><span class="s${x.g===1?' w':''}">${x.me.gross}</span><span class="s${x.g===-1?' w them':''}">${x.them.gross}</span><span class="r">${res(x)}</span></div>`).join('');
+    h2h.innerHTML=`<div class="ch"><h3>Head to head</h3><span class="sub">${n} round${n===1?'':'s'} together</span></div>
+      <div class="rv-score">
+        <div><span class="k">Gross</span><b>${W('g')}<i>–</i>${Lw('g')}</b><span class="t">${lead(W('g'),Lw('g'))}${T('g')?`, ${T('g')} halved`:''}</span></div>
+        ${netN?`<div><span class="k">Net</span><b>${W('n')}<i>–</i>${Lw('n')}</b><span class="t">${lead(W('n'),Lw('n'))}${T('n')?`, ${T('n')} halved`:''}</span></div>`:''}
+        <div><span class="k">Total strokes</span><b class="sm">${sm.toLocaleString()}<i>v</i>${st.toLocaleString()}</b><span class="t">${sm===st?'Dead level':sm<st?`You're ${st-sm} better`:`${nm} is ${sm-st} better`}</span></div>
+      </div>
+      <div class="rv-key"><span><i style="background:var(--accent-text)"></i>You</span><span><i style="background:var(--rv-them)"></i>${nm}</span><span class="muted">Filled dot won the round</span></div>
+      ${svg}
+      <div class="rv-list"><div class="rv-row h"><span></span><span>You</span><span>${nm}</span><span></span></div>${rows}</div>
+      <p class="note" style="margin-top:8px">Gross is total strokes. Net uses stableford points when you both have them, otherwise gross minus each of your daily handicaps.</p>`;
+  }
+  rvMoney();
+  /* handicaps */
+  const hc=$id('rv-hcp');
+  const y0=new Date(2026,0,1),y1=new Date(),day=864e5;
+  const mine=[{d:y0,v:HCP_HISTORY[0].hcp}];HCP_HISTORY.forEach(h=>{if(h.after){const d=rDate({label:h.after});if(d)mine.push({d,v:h.hcp});}});
+  if(Math.abs(mine[mine.length-1].v-HCP_CURRENT)>0.05)mine.push({d:new Date(y1-day),v:HCP_CURRENT});
+  const theirs=them.filter(x=>x.idx!=null).map(x=>({d:x.d,v:x.idx}));
+  if(theirs.length)theirs.unshift({d:y0,v:RIVAL.startIdx!=null?RIVAL.startIdx:theirs[0].v});
+  {
+    const Wd=340,L=28,Rr=Wd-62,top=10,ph=140,X=d=>L+(d-y0)/(y1-y0)*(Rr-L);
+    const vs=[...mine,...theirs].map(p=>p.v),lo=Math.floor(Math.min(...vs)-1),hi=Math.ceil(Math.max(...vs)+1),Y=v=>top+(hi-v)/(hi-lo)*ph;
+    let g='';const stepY=hi-lo>12?4:2;for(let v=Math.ceil(lo/stepY)*stepY;v<=hi;v+=stepY)g+=`<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end" style="font-size:10px;fill:var(--ink3)">${v}</text>`;
+    const path=pts=>{let d='';pts.forEach((p,i)=>{d+=i?`H${X(p.d).toFixed(1)}V${Y(p.v).toFixed(1)}`:`M${X(p.d).toFixed(1)},${Y(p.v).toFixed(1)}`;});return d+`H${Rr}`;};
+    const end=(pts,col,lab,other)=>{const v=pts[pts.length-1].v;let y=Y(v)+3.5;if(other!=null&&Math.abs(Y(other)-Y(v))<13)y+=(Y(v)>=Y(other)?7:-7);return `<text x="${Rr+6}" y="${y}" style="font-size:11px;font-weight:650;fill:${col}">${lab} ${v.toFixed(1)}</text>`;};
+    const lastT=theirs.length?theirs[theirs.length-1].v:null,lastM=mine[mine.length-1].v;
+    g+=`<path d="${path(mine)}" style="fill:none;stroke:var(--accent-text);stroke-width:2;stroke-linejoin:round"/>`+end(mine,'var(--accent-text)','You',lastT);
+    if(theirs.length)g+=`<path d="${path(theirs)}" style="fill:none;stroke:var(--rv-them);stroke-width:2;stroke-linejoin:round"/>`+end(theirs,'var(--rv-them)',nm,lastM);
+    for(let m=0;m<12;m+=2){const d=new Date(2026,m,1);if(d>y1)break;g+=`<text x="${X(d)}" y="${top+ph+16}" text-anchor="middle" style="font-size:10px;fill:var(--ink3)">${d.toLocaleString('en-AU',{month:'short'})}</text>`;}
+    hc.innerHTML=`<div class="ch"><h3>Handicap through 2026</h3></div><svg viewBox="0 0 ${Wd} ${top+ph+22}" style="width:100%;max-width:620px;display:block;overflow:visible;font-family:var(--font)" role="img" aria-label="Handicap index through 2026">${g}</svg>
+      ${theirs.length?'':`<p class="note" style="margin-top:6px">${nm}'s line appears once his scores are in.</p>`}`;
+  }
+  /* the year side by side */
+  const stats=(rs,i0,i1)=>{const gs=rs.map(x=>x.gross);return{n:rs.length,tot:gs.length?gs.reduce((a,b)=>a+b,0):null,avg:gs.length?gs.reduce((a,b)=>a+b,0)/gs.length:null,best:gs.length?Math.min(...gs):null,i0,i1};};
+  const A=stats(me,mine[0].v,HCP_CURRENT),B=stats(them,theirs.length?theirs[0].v:null,theirs.length?theirs[theirs.length-1].v:null);
+  const f=(v,dp)=>v==null?'<span class="muted">—</span>':dp===0&&v>=1000?v.toLocaleString():v.toFixed(dp);
+  const chg=s=>s.i0==null||s.i1==null?null:s.i1-s.i0;
+  const rowsY=[['Rounds',A.n,B.n||null,0],['Total strokes',A.tot,B.tot,0],['Average score',A.avg,B.avg,1,true],['Best round',A.best,B.best,0,true],['Handicap, start of year',A.i0,B.i0,1],['Handicap now',A.i1,B.i1,1,true],['Change',chg(A),chg(B),1,true]];
+  const better=(r,w)=>{if(!r[4]||r[1]==null||r[2]==null||r[1]===r[2])return false;return w===0?r[1]<r[2]:r[2]<r[1];};
+  const sg=(r,v)=>r[0]==='Change'&&v!=null&&v>0?'+':'';const fm=(r,v)=>{const t=f(v,r[3]);return r[0]==='Change'&&v!=null&&v<0?t.replace('-','−'):t;};
+  $id('rv-year').innerHTML=`<div class="ch"><h3>2026 side by side</h3></div>
+    <div class="rv-yr"><div class="h"><span></span><span>You</span><span>${nm}</span></div>
+    ${rowsY.map(r=>`<div><span class="k">${r[0]}</span><span class="${better(r,0)?'b':''}">${sg(r,r[1])}${fm(r,r[1])}</span><span class="${better(r,1)?'b':''}">${sg(r,r[2])}${fm(r,r[2])}</span></div>`).join('')}</div>
+    <p class="note" style="margin-top:8px">Every 18-hole round each of you played this year, social rounds left out. ${them.length?'':`${nm}'s column fills in from his Golf Australia record.`}</p>`;
+}
+
+/* ---------- money games: so much a hole ---------- */
+const SOC_KEY='pe_social_v1';
+function socState(){const s=store.get(SOC_KEY,null)||{};return{games:Array.isArray(s.games)?s.games:[],settled:Array.isArray(s.settled)?s.settled:[],del:Array.isArray(s.del)?s.del:[],stake:s.stake||5};}
+function socSave(s){store.set(SOC_KEY,s);}
+function socTally(g){const v=Object.values(g.h||{});const w=v.filter(x=>x===1).length,l=v.filter(x=>x===-1).length,hv=v.filter(x=>x===0).length;return{w,l,hv,n:v.length,net:(w-l)*(g.stake||5)};}
+let SOC_EDIT=null; // the game being entered or edited
+function rvMoney(){
+  const el=$id('rv-money');if(!el)return;
+  const nm=esc(RIVAL.name),s=socState(),live=s.games.filter(g=>!s.del.includes(g.id)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.t||0)-(a.t||0));
+  const lastSet=s.settled.reduce((m,x)=>Math.max(m,x.t||0),0),lastSetRow=s.settled.find(x=>(x.t||0)===lastSet);
+  const open=live.filter(g=>(g.t||0)>lastSet),bal=open.reduce((a,g)=>a+socTally(g).net,0),yr=live.reduce((a,g)=>a+socTally(g).net,0);
+  const money=v=>`$${Math.abs(v)}`;
+  const head=bal===0?`<b>All square</b>`:bal>0?`<b>${nm} owes you ${money(bal)}</b>`:`<b>You owe ${nm} ${money(bal)}</b>`;
+  let ed='';
+  if(SOC_EDIT){
+    const g=SOC_EDIT,t=socTally(g),my=fullRounds().find(r=>r.kind==='social'&&rDate(r)&&isoDay(rDate(r))===g.date);
+    const cell=n=>{const v=g.h[n];const c=v===1?'me':v===-1?'them':v===0?'half':'';return `<button class="soc-h ${c}" data-sh="${n}" aria-label="Hole ${n}"><span>${n}</span><b>${v===1?'You':v===-1?nm:v===0?'Half':''}</b>${my&&my.strokes&&my.strokes[n-1]?`<small>${my.strokes[n-1]}</small>`:''}</button>`;};
+    ed=`<div class="soc-ed">
+      <div class="soc-edtop"><label>Date <input type="date" id="soc-date" value="${g.date}"></label><label>A hole <span class="soc-stake">$<input type="number" id="soc-stake" min="1" step="1" value="${g.stake}" inputmode="numeric"></span></label></div>
+      <p class="note">Tap a hole for who won it: once for you, twice for halved, three times for ${nm}. Leave holes you didn't play blank.${my?' Your score from the social round you logged is under each hole.':''}</p>
+      <div class="soc-grid">${[...Array(18)].map((_,i)=>cell(i+1)).join('')}</div>
+      <div class="soc-sum">${t.n?`You ${t.w}, ${nm} ${t.l}${t.hv?`, ${t.hv} halved`:''} · <b>${t.net===0?'square':t.net>0?`you win ${money(t.net)}`:`${nm} wins ${money(t.net)}`}</b>`:'No holes yet'}</div>
+      <div class="soc-btns"><button class="btn pri" id="soc-save">Save game</button><button class="btn" id="soc-cancel">Cancel</button>${s.games.some(x=>x.id===g.id)?'<button class="btn soc-del" id="soc-del">Delete</button>':''}</div>
+    </div>`;
+  }
+  const list=live.slice(0,12).map(g=>{const t=socTally(g),d=new Date(g.date+'T00:00:00'),paid=(g.t||0)<=lastSet;
+    return `<button class="soc-row${paid?' paid':''}" data-sg="${g.id}"><span class="d">${rvShort(d)}<small>${t.n} hole${t.n===1?'':'s'} at $${g.stake}</small></span><span class="w">You ${t.w} · ${nm} ${t.l}${t.hv?` · ${t.hv} halved`:''}</span><span class="m ${t.net>0?'up':t.net<0?'dn':''}">${t.net===0?'$0':(t.net>0?'+':'−')+money(t.net)}</span></button>`;}).join('');
+  el.innerHTML=`<div class="ch"><h3>$${s.stake} a hole</h3><span class="sub">Social games with ${nm}</span></div>
+    <div class="soc-bal">${head}<span>${open.length?`${open.length} game${open.length===1?'':'s'} since ${lastSetRow?`you settled up on ${rvShort(new Date(lastSetRow.date+'T00:00:00'))}`:'you started'}`:lastSetRow?`Settled up on ${rvShort(new Date(lastSetRow.date+'T00:00:00'))}`:'No games yet'}${live.length?` · ${yr===0?'square':yr>0?`up ${money(yr)}`:`down ${money(yr)}`} for the year`:''}</span></div>
+    ${ed||`<div class="soc-btns"><button class="btn pri" id="soc-add">Add a game</button>${bal!==0?`<button class="btn" id="soc-settle">Settle up</button>`:''}</div>`}
+    ${list?`<div class="soc-list">${list}</div>`:''}`;
+  /* wiring */
+  const re=()=>rvMoney();
+  const add=$id('soc-add');if(add)add.onclick=()=>{SOC_EDIT={id:'g'+Date.now().toString(36),date:isoDay(new Date()),stake:s.stake,h:{}};re();};
+  const stl=$id('soc-settle');if(stl)stl.onclick=()=>{if(stl.dataset.sure!=='1'){stl.dataset.sure='1';stl.textContent=bal>0?`${RIVAL.name} paid ${money(bal)}?`:`Paid ${money(bal)}?`;return;}
+    const n=socState();n.settled.push({date:isoDay(new Date()),t:Date.now(),amt:bal});socSave(n);toast('Settled up');re();};
+  el.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const g=s.games.find(x=>x.id===b.dataset.sg);if(g){SOC_EDIT=JSON.parse(JSON.stringify(g));re();el.scrollIntoView({block:'start',behavior:'smooth'});}});
+  if(SOC_EDIT){
+    el.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const n=b.dataset.sh,v=SOC_EDIT.h[n],nx=v===undefined?1:v===1?0:v===0?-1:undefined;if(nx===undefined)delete SOC_EDIT.h[n];else SOC_EDIT.h[n]=nx;re();});
+    $id('soc-date').onchange=e=>{SOC_EDIT.date=e.target.value||SOC_EDIT.date;re();};
+    $id('soc-stake').onchange=e=>{const v=Math.max(1,Math.round(+e.target.value||5));SOC_EDIT.stake=v;re();};
+    $id('soc-cancel').onclick=()=>{SOC_EDIT=null;re();};
+    $id('soc-save').onclick=()=>{if(!Object.keys(SOC_EDIT.h).length){toast('Tap at least one hole');return;}const n=socState(),old=n.games.find(x=>x.id===SOC_EDIT.id);
+      const g={...SOC_EDIT,t:old?old.t:Date.now(),e:Date.now()};n.games=n.games.filter(x=>x.id!==g.id).concat(g);n.stake=g.stake;socSave(n);SOC_EDIT=null;toast('Game saved');re();};
+    const dl=$id('soc-del');if(dl)dl.onclick=()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Delete it?';return;}const n=socState();n.del=[...new Set([...n.del,SOC_EDIT.id])];n.games=n.games.filter(x=>x.id!==SOC_EDIT.id);socSave(n);SOC_EDIT=null;toast('Game deleted');re();};
+  }
+}
 function renderStats(){
   document.querySelectorAll('#page-stats .view').forEach(v=>v.classList.toggle('on',v.id==='view-'+STATS_VIEW));
   const run=(n,f)=>{try{f();}catch(e){console.error(n,e);}};
-  if(STATS_VIEW==='sg')run('sg',viewSG);else if(STATS_VIEW==='handicap')run('hc',viewHandicap);else run('tm',viewTrackman);
+  if(STATS_VIEW==='sg')run('sg',viewSG);else if(STATS_VIEW==='handicap')run('hc',viewHandicap);else if(STATS_VIEW==='rival')run('rv',viewRival);else run('tm',viewTrackman);
 }
 
 /* =====================================================================
@@ -5696,7 +5857,7 @@ if(window.claude&&typeof window.claude.use==='function'){
    One copy of your data in Netlify Blobs, shared by every device.
    Redeploying the page never touches it.
    ===================================================================== */
-const SYNC_KEYS=['pe_rounds_v1','pe_practice_v1','pe_wedges_v1','pe_hcp','postle_layouts_v1','pe_deleted_v1','pe_trackman_v1'];
+const SYNC_KEYS=['pe_rounds_v1','pe_practice_v1','pe_wedges_v1','pe_hcp','postle_layouts_v1','pe_deleted_v1','pe_trackman_v1','pe_social_v1'];
 const PLAYER=!!window.PE_PLAYER; // a player's own copy: signs in with a username and password, data stored under their name
 const SYNC_META='pe_sync_meta', SYNC_SECRET=PLAYER?'pe_player_token':'pe_sync_key', SYNC_LAST='pe_sync_last';
 const SYNC_URL=PLAYER?'/api/player/data':'/api/data';
@@ -5739,6 +5900,12 @@ function syncMerge(k,L,C){ /* L,C = {d:string|null,t:number} */
     const n=J(newer.d)||{}, o=J(older.d)||{}, del=[...new Set([...(o.del||[]),...(n.del||[])])], m=new Map();
     [...(o.sessions||[]),...(n.sessions||[])].forEach(x=>{if(x&&x.id&&!del.includes(x.id))m.set(x.id,x);});
     return JSON.stringify({sessions:[...m.values()],del,map:Object.assign({},o.map,n.map)});
+  }
+  if(k==='pe_social_v1'){
+    const n=J(newer.d)||{}, o=J(older.d)||{}, del=[...new Set([...(o.del||[]),...(n.del||[])])], m=new Map(), st=new Map();
+    [...(o.games||[]),...(n.games||[])].forEach(g=>{if(!g||!g.id||del.includes(g.id))return;const p=m.get(g.id);if(!p||(g.e||g.t||0)>=(p.e||p.t||0))m.set(g.id,g);});
+    [...(o.settled||[]),...(n.settled||[])].forEach(x=>{if(x&&x.t)st.set(x.t,x);});
+    return JSON.stringify({games:[...m.values()],settled:[...st.values()],del,stake:n.stake||o.stake||5});
   }
   return newer.d; /* index, layouts: last change wins */
 }
