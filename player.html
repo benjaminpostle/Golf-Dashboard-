@@ -3463,11 +3463,13 @@ function prepRound(r){
   r.blow=r.strokes.reduce((a,s,i)=>a+Math.max(0,(s||0)-parOf(r,i)-1),0);return r;
 }
 const SUPERSEDED=new Set();
+/* corrected copies of phone rounds (social and away rounds never go through R, so they are fixed here by key) */
+const DEVICE_FIX={};
 function syncDeviceRounds(){
   for(let i=R.length-1;i>=0;i--)if(R[i]._device)R.splice(i,1);
   SOCIAL_R.length=0;AWAY_R.length=0;
   const saved=store.get(ROUNDS_KEY,[]);
-  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key||SUPERSEDED.has(r.key))return;if(r.away){r._device=true;AWAY_R.push(prepRound(r));return;}if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
+  if(Array.isArray(saved))saved.forEach(r=>{if(!r||!r.key||SUPERSEDED.has(r.key))return;if(DEVICE_FIX[r.key])r=JSON.parse(JSON.stringify(DEVICE_FIX[r.key]));if(r.away){r._device=true;AWAY_R.push(prepRound(r));return;}if(r.kind==='social'){r._device=true;SOCIAL_R.push(prepRound(r));return;}if(!R.some(x=>x.key===r.key)){r._device=true;R.push(prepRound(r));}});
   R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
 }
 const teeName=t=>t?t[0].toUpperCase()+t.slice(1):'';
