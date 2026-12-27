@@ -110,6 +110,8 @@ s = _re.sub(r"const RIVAL=\{.*?\]\};\n", "const RIVAL={name:'',on:false,now:null
 assert "const RIVAL={name:'',on:false" in s, "RIVAL not stripped"
 s = _re.sub(r"const DEVICE_FIX=\{.*?\n\};", "const DEVICE_FIX={};", s, count=1, flags=_re.S)
 assert "const DEVICE_FIX={};" in s, "DEVICE_FIX not stripped"
+s = _re.sub(r"const BAKED_AWAY=\[.*?\n\];", "const BAKED_AWAY=[];", s, count=1, flags=_re.S)
+assert "const BAKED_AWAY=[];" in s, "BAKED_AWAY not stripped"
 sub("/* phone copies saved with a stale date (the old draft-date bug); the baked rounds r35_19nov and r37_05dec replace them */\nconst SUPERSEDED=new Set(['r35_12nov','r38_28nov']);", "const SUPERSEDED=new Set();")
 
 # guard: nothing personal may survive
