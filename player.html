@@ -2331,7 +2331,8 @@ const B80={start:'2026-10-06',end:'2026-12-25',goal:79,
     {by:'2026-12-25',label:'Christmas',best:79,txt:'Shoot 79 or better'}
   ]};
 const MON3={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-function rDate(r){const m=String(r.label).match(/(\d{1,2})\s+([A-Za-z]{3})/);return m?new Date(2026,MON3[m[2]],+m[1]):null;}
+function rDate(r){const dm=r&&typeof r.date==='string'&&r.date.match(/^(\d{4})-(\d\d)-(\d\d)/);if(dm&&dm[1]!=='2026')return new Date(+dm[1],+dm[2]-1,+dm[3]); /* rounds from other years carry their own date */
+  const m=String(r.label).match(/(\d{1,2})\s+([A-Za-z]{3})/);return m?new Date(2026,MON3[m[2]],+m[1]):null;}
 function b80Stats(rs){
   const g=rs.map(r=>r.strokes.reduce((a,b)=>a+b,0));
   const a=v=>v.length?v.reduce((x,y)=>x+y,0)/v.length:null;
