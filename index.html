@@ -6133,6 +6133,7 @@ function renderPage(p){try{tmMergeImported();}catch(e){console.error('tm import'
 function refreshAll(){renderPage(CUR);}
 applyTheme();
 R.forEach(prepRound);R.sort((a,b)=>(rDate(a)||0)-(rDate(b)||0));
+try{syncDeviceRounds();}catch(e){console.error('syncDeviceRounds',e);} /* applies DEVICE_FIX and BAKED_AWAY on every load, not only after a cloud change */
 try{coachInit();}catch(e){console.error('coachInit',e);}
 setPage(location.hash.slice(1)||'home',{keepScroll:true});
 let _rsz,_lastW=innerWidth;window.addEventListener('resize',()=>{clearTimeout(_rsz);_rsz=setTimeout(()=>{if(Math.abs(innerWidth-_lastW)<40)return;_lastW=innerWidth;refreshAll();},220);});
